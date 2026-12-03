@@ -348,7 +348,7 @@ button.primary { background: var(--accent); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; font-size: 13px; }
 .footer-grid p { margin: 6px 0 0; max-width: 420px; }
 .footer-brand { color: #fff; font-weight: 800; font-size: 15px; }
-.footer-head { color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; margin-bottom: 6px; }
+.footer-head { color: #fff; font-weight: 700; font-size: 11px; margin-bottom: 6px; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .header-row { padding-top: 10px; } .brand-title { font-size: 17px; } }
 
@@ -715,12 +715,12 @@ a.back { padding: 4px 0; }
 .sheet { max-width: 900px; margin: 0 auto; }
 .sheet-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .sheet-head { border-bottom: 3px solid var(--text); padding-bottom: 10px; margin-bottom: 16px; }
-.sheet-kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 4px; }
+.sheet-kicker { font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 4px; }
 .sheet-head h1 { margin: 0 0 4px; }
 .sheet-party { font-size: .55em; font-weight: 600; color: var(--muted); vertical-align: middle; }
 .sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
 .sheet-grid section.wide { grid-column: 1 / -1; }
-.sheet-grid h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--border); padding-bottom: 4px; margin: 0 0 6px; }
+.sheet-grid h2 { font-size: 15px; border-bottom: 1px solid var(--border); padding-bottom: 4px; margin: 0 0 6px; }
 .sheet-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .sheet-table th, .sheet-table td { padding: 4px 0; border-bottom: 1px dotted var(--border); text-align: left; vertical-align: top; font-weight: 400; background: none; position: static; text-transform: none; letter-spacing: 0; color: var(--text); white-space: normal; }
 .sheet-table th[scope=row] { color: var(--muted); padding-right: 12px; width: 46%; }
@@ -778,7 +778,7 @@ a.back { padding: 4px 0; }
   display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: thin;
   margin: 4px 0 18px; padding: 8px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
-.jumpbar .jb-label { flex: none; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
+.jumpbar .jb-label { flex: none; font-size: 11px; font-weight: 700; color: var(--muted); margin-right: 4px; }
 .jumpbar button {
   flex: none; font: inherit; font-size: 13px; line-height: 1.2; padding: 7px 11px; min-height: 32px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--border); background: var(--surface); color: var(--text); white-space: nowrap;
