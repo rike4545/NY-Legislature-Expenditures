@@ -35,7 +35,7 @@ It's built for voters, reporters, civic groups and legislative staff. Every numb
 
 **Actual spending** means payroll, office expenses (maintenance & operations) and travel. Each office's share of centrally paid postage, supplies and mail is counted separately as **allocated** costs, because both chambers say those figures are for information only.
 
-| | Apr – Sep 2025 | Oct 2025 – Mar 2026 | Change |
+| | Apr to Sep 2025 | Oct 2025 to Mar 2026 | Change |
 |---|---:|---:|---:|
 | **Legislature, actual spending** | $124.79M | $132.69M | +6.3% |
 | Assembly | $71.24M | $75.49M | +6.0% |
@@ -45,7 +45,7 @@ It's built for voters, reporters, civic groups and legislative staff. Every numb
 
 "Typical" is the median: half of offices spent more, half spent less.
 
-| Oct 2025 – Mar 2026 | Payroll | Office expenses | Travel |
+| Oct 2025 to Mar 2026 | Payroll | Office expenses | Travel |
 |---|---:|---:|---:|
 | Assembly | $58.06M | $16.28M | $1.16M |
 | Senate | $42.67M | $14.10M | $0.43M |
@@ -94,7 +94,7 @@ Payroll is about three-quarters of what each chamber spends.
 
 **Pay**
 - 💵 **Salaries.** Everyone's regular pay as a yearly rate, searchable, with ranges by title. Example: a member paid $70,999.98 for 182 days works out to exactly $142,000, the legislative base salary.
-- 📋 **Senate payroll history.** Every biweekly Senate payroll report published as a spreadsheet, 2010–2026, with each person's pay history.
+- 📋 **Senate payroll history.** Every biweekly Senate payroll report published as a spreadsheet, 2010-2026, with each person's pay history.
 
 **Maps and districts**
 - 🗺️ **District maps** on the 2024 Assembly and Senate lines, with a New York City close-up. Keyboard and touch friendly.
@@ -124,7 +124,7 @@ The site's look and writing rules live in [`DESIGN.md`](DESIGN.md), written in t
 | Source | Used for |
 |---|---|
 | [NYS Assembly Expenditure Reports](https://assembly.ny.gov/expenditure/) | Every Assembly spending line (`data/raw/assembly/`, unmodified) |
-| [Assembly Expenditure Reports, 2019–2025](https://nyassembly.gov/expenditure/) | Spending over the years (`data/raw/assembly/history/`, `scripts/build_history.py`) |
+| [Assembly Expenditure Reports, 2019-2025](https://nyassembly.gov/expenditure/) | Spending over the years (`data/raw/assembly/history/`, `scripts/build_history.py`) |
 | [NYS Senate Open Data: Expenditure Reports](https://www.nysenate.gov/open-data) | Every Senate spending line, the per-trip member travel detail, and the biweekly payroll reports (`data/raw/senate/`, unmodified) |
 | [NYS Comptroller Travel Manual](https://www.osc.ny.gov/files/state-agencies/travel/pdf/agencies-travel-manual-attachment.pdf), [IRS mileage rates](https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents) | Travel rules and benchmarks on the About page; implied miles |
 | [City & State](https://www.cityandstateny.com/politics/2026/11/where-do-all-key-new-york-state-legislative-races-stand/417054/), [Greenberg Traurig](https://www.gtlaw.com/-/media/files/insights/alerts/2026/11/gt-alert_new-york-state-2026-election-update.pdf), Wikipedia | 2026 election outcomes for each seat (`data/elections/`, unofficial) |
@@ -132,12 +132,12 @@ The site's look and writing rules live in [`DESIGN.md`](DESIGN.md), written in t
 | [Ballotpedia](https://ballotpedia.org/Main_Page): current [Assembly](https://ballotpedia.org/New_York_State_Assembly) and [Senate](https://ballotpedia.org/New_York_State_Senate) members | Profile links for each member (`data/ballotpedia/`, retrieved 2026-11-12) |
 | [NYS Board of Elections: enrollment by Assembly and Senate district](https://elections.ny.gov/enrollment-assembly-district), Nov 1, 2026 | Registered voters (active, inactive and by party) and turnout per district (`data/raw/elections/`, `scripts/build_enrollment.py`) |
 | [NYS Board of Elections: Public Campaign Finance candidate list](https://publicreporting.elections.ny.gov/PCFBCandidateRegList/PCFBCandidateRegList), 2026 | Which candidates took part in public financing, their status and the matching funds they received; also ties committees to candidates (`scripts/build_public_financing.py`) |
-| [State Board of Elections: expenditures (schedule F)](https://data.ny.gov/d/ajsb-8pni), with the Senate payroll and Assembly expenditure reports | Campaign staff: people each candidate's committees paid for campaign work in 2025–26, and whether they're also on a legislative payroll, matched by name (`scripts/build_campaign_staff.py`) |
+| [State Board of Elections: expenditures (schedule F)](https://data.ny.gov/d/ajsb-8pni), with the Senate payroll and Assembly expenditure reports | Campaign staff: people each candidate's committees paid for campaign work in 2025-26, and whether they're also on a legislative payroll, matched by name (`scripts/build_campaign_staff.py`) |
 | [State Board of Elections: independent expenditures](https://publicreporting.elections.ny.gov/IESchedRSupportOppose/IESchedRSupportOppose) | Outside money for and against candidates (`scripts/build_outside_money.py`) |
 | [State Board of Elections: 2026 contribution limits](https://elections.ny.gov/contribution-limits) | Per-donor and family limits by district (`scripts/build_limits.py`) |
 | [State ethics commission (COELIG): financial disclosure statements](https://ethics.ny.gov/financial-disclosure-statements-elected-officials) | A link to each member's 2025 annual financial disclosure statement; 177 of 212 sitting members so far (`data/raw/disclosures/fds_2025_links.tsv`, attached by `scripts/build_members.py`) |
-| [Lobbyist Bi-Monthly Reports](https://data.ny.gov/d/t9kf-dqbc) (COELIG) | Organizations that reported lobbying each legislator in 2025–26 (`scripts/fetch_lobbying.py`, `scripts/build_lobbying.py`) |
-| [NY Open Legislation](https://legislation.nysenate.gov) | Bills each member sponsored in the 2025–26 session and how far they got, compared with their prior terms and with the district's previous member (2017–18 to 2023–24, fetched once by `.github/workflows/legislation-history.yml`). `scripts/fetch_legislation.py` needs a free API key in `NYSENATE_API_KEY`; then `scripts/build_legislation.py` |
+| [Lobbyist Bi-Monthly Reports](https://data.ny.gov/d/t9kf-dqbc) (COELIG) | Organizations that reported lobbying each legislator in 2025-26 (`scripts/fetch_lobbying.py`, `scripts/build_lobbying.py`) |
+| [NY Open Legislation](https://legislation.nysenate.gov) | Bills each member sponsored in the 2025-26 session and how far they got, compared with their prior terms and with the district's previous member (2017-18 to 2023-24, fetched once by `.github/workflows/legislation-history.yml`). `scripts/fetch_legislation.py` needs a free API key in `NYSENATE_API_KEY`; then `scripts/build_legislation.py` |
 | NYS ITS Geospatial Services: [Assembly](https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Assembly_Districts/MapServer) and [Senate](https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Senate_Districts/MapServer) districts | District boundaries (2024 lines), member names and party |
 | [NYS GIS district boundaries](https://gis.ny.gov) | Which Senate districts overlap each Assembly district, and the reverse, by share of land area (`scripts/build_district_overlap.py`, needs `shapely`) |
 
@@ -145,10 +145,10 @@ The site's look and writing rules live in [`DESIGN.md`](DESIGN.md), written in t
 
 | Chamber | Period | Source file | Lines | Actual spending | Allocated |
 |---|---|---|---:|---:|---:|
-| Assembly | Oct 1, 2025 – Mar 31, 2026 | `cad00251-20260331.csv` | 13,607 | $75,494,885.73 | $5,569,722.57 |
-| Assembly | Apr 1, 2025 – Sep 30, 2025 | `674cb5b2-20250930.csv` | 14,742 | $71,242,039.20 | $2,664,899.24 |
-| Senate | Oct 1, 2025 – Mar 31, 2026 | `nysenate_expenditures_20260331.csv` | 5,067 | $57,191,676.63 | $5,152,383.10 |
-| Senate | Apr 1, 2025 – Sep 30, 2025 | `nysenate_expenditures_20250930.csv` | 4,926 | $53,547,054.14 | $1,932,370.88 |
+| Assembly | Oct 1, 2025 to Mar 31, 2026 | `cad00251-20260331.csv` | 13,607 | $75,494,885.73 | $5,569,722.57 |
+| Assembly | Apr 1, 2025 to Sep 30, 2025 | `674cb5b2-20250930.csv` | 14,742 | $71,242,039.20 | $2,664,899.24 |
+| Senate | Oct 1, 2025 to Mar 31, 2026 | `nysenate_expenditures_20260331.csv` | 5,067 | $57,191,676.63 | $5,152,383.10 |
+| Senate | Apr 1, 2025 to Sep 30, 2025 | `nysenate_expenditures_20250930.csv` | 4,926 | $53,547,054.14 | $1,932,370.88 |
 
 ### How the data is handled
 
