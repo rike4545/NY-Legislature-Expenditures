@@ -98,7 +98,7 @@
   const GLOSSARY = {
     "M&O": "Maintenance and operations: rent, supplies, postage, phones, equipment and outside services. Everything except salaries and travel.",
     "allocated": "Shared costs (like bulk mail or phones) that the report assigns to an office for information. They aren't added to the office's actual spending.",
-    "actual spending": "Money actually paid out in the period: salaries, office expenses (M&O) and travel.",
+    "actual spending": "Money paid out in the period: salaries, office expenses (M&O) and travel.",
     "typical": "The middle office (the median): half of offices spent more and half spent less.",
     "payroll": "Salaries and wages paid to the member's staff (and the member's own pay, for central offices).",
     "vouchered": "Paid on a bill (a voucher) with a date, which lets the spending be shown by month. Payroll has no voucher date.",
@@ -481,8 +481,8 @@
         const dNow = cnt(now, "D"), rNow = cnt(now, "R"), dA = cnt(after, "D") + cnt(after, "D?"), rA = cnt(after, "R") + cnt(after, "R?");
         return `<div class="makeupchamber"><h3>${esc(c.title || c.name)} <span class="summary">${m.seats} seats · ${m.majority} for a majority</span></h3>
           <div class="hemis">
-            ${hemicycle(now, rows, m.majority, `Now, 2025–26: ${describeSeats(now)}. ${m.majority} seats make a majority.`, [`${dNow}–${rNow}`, "D–R"])}
-            ${hemicycle(after, rows, m.majority, `After Nov 3, unofficial: ${describeSeats(after)}. ${m.majority} seats make a majority.`, [`${dA}–${rA}`, "D–R incl. leading"])}
+            ${hemicycle(now, rows, m.majority, `Now, 2025-26: ${describeSeats(now)}. ${m.majority} seats make a majority.`, [`${dNow}-${rNow}`, "D-R"])}
+            ${hemicycle(after, rows, m.majority, `After Nov 3, unofficial: ${describeSeats(after)}. ${m.majority} seats make a majority.`, [`${dA}-${rA}`, "D-R incl. leading"])}
           </div>
           <p class="makeup-sum"><span class="pd">Democrats ${dNow} → ${cnt(after, "D")}${cnt(after, "D?") ? ` + ${cnt(after, "D?")} leading` : ""}</span> · <span class="pr">Republicans ${rNow} → ${cnt(after, "R")}${cnt(after, "R?") ? ` + ${cnt(after, "R?")} leading` : ""}</span>${cnt(now, "V") ? ` · ${cnt(now, "V")} vacant now` : ""} · ${flips.length} seats change party (${toD} to D, ${toR} to R)</p></div>`;
       }).join("")}</div>
@@ -535,7 +535,7 @@
       ${metrics.map(([label, get, fmt]) => {
         const rows = sets.map((x) => ({ c: x.c, d: describe(get(x.db)) })).filter((r) => r.d);
         if (!rows.length) return "";
-        return `<section class="card stat"><div class="card-head"><h2>${esc(label)}</h2><span class="summary">box = middle half (25th–75th percentile) · line = median · dot = mean · whiskers = 10th–90th</span></div>
+        return `<section class="card stat"><div class="card-head"><h2>${esc(label)}</h2><span class="summary">box = middle half (25th-75th percentile) · line = median · dot = mean · whiskers = 10th-90th</span></div>
           ${box(rows, fmt)}
           <div class="table-wrap"><table><caption class="sr-only">${esc(label)}: descriptive statistics by chamber</caption>
             <thead><tr><th scope="col">Chamber</th>${cols.map(([, l]) => `<th scope="col" class="num">${l}</th>`).join("")}</tr></thead>
@@ -569,11 +569,11 @@
     return `<h1>Senate payroll</h1>
       <p class="lede">Every biweekly payroll report the Senate has published as a spreadsheet: ${int.format(pr.reports.length)} reports from ${esc(fmtRepDay(pr, 0))} to ${esc(fmtRepDay(pr, pr.last))}, ${int.format(Object.keys(pr.people).length)} people. The latest covers the pay period ending ${esc(fmtDay(rep[0]))}${rep[1] ? `, paid ${esc(fmtDay(rep[1]))}` : ""}.</p>
       <form class="filters" id="paySearch" role="search" aria-label="Find a person in the Senate payroll"><label class="wide">Find a person<input type="search" id="payq" value="${esc(params.q || "")}" placeholder="Last name, first name" autocomplete="off"></label></form>
-      ${q ? `<section class="card"><div class="card-head"><h2>${int.format(found.length)}${found.length === 40 ? "+" : ""} matching ${found.length === 1 ? "person" : "people"}</h2></div>${found.length ? `<ul class="plainlist cols3">${found.map((n) => { const segs = pr.people[n], g = segs[segs.length - 1]; return `<li><a href="${buildHash("person", { name: n })}">${esc(n)}</a> <span class="summary">· ${esc(titleCase(pr.titles[g[1]]))}, ${esc(fmtRepDay(pr, segs[0][4]).slice(-4))}–${g[5] === pr.last ? "now" : esc(fmtRepDay(pr, g[5]).slice(-4))}</span></li>`; }).join("")}</ul>` : `<p class="empty">No one by that name.</p>`}</section>` : ""}
+      ${q ? `<section class="card"><div class="card-head"><h2>${int.format(found.length)}${found.length === 40 ? "+" : ""} matching ${found.length === 1 ? "person" : "people"}</h2></div>${found.length ? `<ul class="plainlist cols3">${found.map((n) => { const segs = pr.people[n], g = segs[segs.length - 1]; return `<li><a href="${buildHash("person", { name: n })}">${esc(n)}</a> <span class="summary">· ${esc(titleCase(pr.titles[g[1]]))}, ${esc(fmtRepDay(pr, segs[0][4]).slice(-4))}-${g[5] === pr.last ? "now" : esc(fmtRepDay(pr, g[5]).slice(-4))}</span></li>`; }).join("")}</ul>` : `<p class="empty">No one by that name.</p>`}</section>` : ""}
       <div class="grid kpis">
         ${kpi("On the latest report", int.format(cur.length), `${int.format(sal.length)} salaried · ${int.format(te.length)} hourly`)}
         ${kpi("Salaried payroll, yearly rate", compact(annual.reduce((a, b) => a + b, 0)), "latest biweekly rates × 26")}
-        ${kpi("Median salary", d ? money0(d.median) : "—", d ? `middle half ${money0(d.p25)}–${money0(d.p75)}` : "")}
+        ${kpi("Median salary", d ? money0(d.median) : "—", d ? `middle half ${money0(d.p25)}-${money0(d.p75)}` : "")}
         ${kpi("Median hourly rate", te.length ? money(median(te.map((x) => x.g[2]))) : "—", `${int.format(te.length)} temporary staff`)}
       </div>
       ${payrollReportsCard(pr, params)}
@@ -684,7 +684,7 @@
   }
 
   /* ---------- period comparison helpers ---------- */
-  function periodName(db) { return `${fmtShort(db.meta.period.start)} – ${fmtShort(db.meta.period.end)}`; }
+  function periodName(db) { return `${fmtShort(db.meta.period.start)} to ${fmtShort(db.meta.period.end)}`; }
   function fmtShort(iso) { const [y, m] = iso.split("-").map(Number); return `${MONTH_NAMES[m - 1]} ${y}`; }
   function change(cur, prev) {
     if (prev == null) return null;
@@ -739,7 +739,7 @@
   const ELECTION_LABEL = {
     retiring: ["Not seeking re-election", "change"], other_office: ["Ran for another office", "change"],
     lost_primary: ["Lost June primary", "change"], lost_general: ["Lost Nov 3 (unofficial)", "change"],
-    trailing: ["Trailing — not yet decided", "maybe"], leading_close: ["Leading — too close to call", "maybe"],
+    trailing: ["Trailing, not yet decided", "maybe"], leading_close: ["Leading, too close to call", "maybe"],
     held: ["Re-elected (unofficial)", "same"], not_on_ballot: ["Not on the Nov 3 ballot", "change"],
   };
   function memberInfo(s) { return s && s.kind === "member" ? (MEMBERS[CH.id] || {})[s.name] || {} : {}; }
@@ -788,7 +788,7 @@
   /* ---------- The chambers' own rules, shown where they bear on the numbers ---------- */
   const RULEBOOK = {
     assembly: { name: "Assembly Rules", url: "https://www.assembly.state.ny.us/Rules/rules_2026.pdf" },
-    senate: { name: "Senate Rules, 2025–26", url: "https://www.nysenate.gov/sites/default/files/admin/structure/media/manage/filefile/a/2025-02/rules-of-the-senate-2025-26.pdf" },
+    senate: { name: "Senate Rules, 2025-26", url: "https://www.nysenate.gov/sites/default/files/admin/structure/media/manage/filefile/a/2025-02/rules-of-the-senate-2025-26.pdf" },
   };
   const RULES = {
     assembly: {
@@ -800,7 +800,7 @@
       outside: { cite: "Joint Rule V", text: "A member paid more than $5,000 a year for outside work must ask the Legislative Ethics Commission for an advisory opinion on whether it complies with the Public Officers Law; a new member, within 30 days of taking office." },
     },
     senate: {
-      allowance: { cite: "Rule IX §§8–10", text: "Every Senator gets the same base staffing allocation, with more for committee and leadership posts; minority central staff get at least 30% of central staff funds. District office rent is set by local commercial rates." },
+      allowance: { cite: "Rule IX §§8-10", text: "Every Senator gets the same base staffing allocation, with more for committee and leadership posts; minority central staff get at least 30% of central staff funds. District office rent is set by local commercial rates." },
       community: { cite: "Rule IX §11", text: "Member-directed money for community projects is split 71% to the majority conference and 29% to the minority." },
       reports: { cite: "Rule XIII §2; Rule XIV §1", text: "Expenditure reports are published in a set form, and the Senate must keep a searchable, sortable public database of payroll and expenditure reports, votes and attendance." },
       mail: { cite: "Rule IX §12", text: "Senate-paid newsletters and mass mailings with a candidate's name or likeness are barred in the 30 days before a local, special, primary or general election, in the area where the member is running. The Senate keeps a public file of every newsletter." },
@@ -833,7 +833,7 @@
     for (const r of records) if (r.u === s.id && types[r.t].allocated && /NEWS ?LETTER|BULK/i.test(descs[r.d] || "")) mass += r.amt;
     const win = blackoutsIn(DB.meta.period.start, DB.meta.period.end, CH.id);
     return `<div class="mailnote"><p>${mass ? `Newsletter and bulk mail postage charged to this office in ${esc(periodName(DB))}: <strong>${money0(mass)}</strong>.` : `No newsletter or bulk mail postage was charged to this office in ${esc(periodName(DB))}.`}
-      ${win.length ? `This report overlaps the mail blackout before ${win.map((w) => `the ${fmtDay(w.day)} ${w.kind} election (${fmtDay(w.from)} – ${fmtDay(w.day)})`).join(" and ")}, which applies when the member is on that ballot.` : ""}
+      ${win.length ? `This report overlaps the mail blackout before ${win.map((w) => `the ${fmtDay(w.day)} ${w.kind} election (${fmtDay(w.from)} to ${fmtDay(w.day)})`).join(" and ")}, which applies when the member is on that ballot.` : ""}
       The report lists postage as one charge for the whole half-year, so it can't show when a mailing went out; the chamber's public newsletter file can.</p>
       ${ruleNote("mail")}</div>`;
   }
@@ -846,7 +846,7 @@
     const all = DB.members.map((x) => legFor(x)).filter(Boolean);
     const med = (k) => { const v = all.map((x) => x[k]).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : 0; };
     const url = (no) => L.billUrl.replace("{session}", L.session).replace("{printNo}", no);
-    const sess = (y) => `${y}–${String(y + 1).slice(2)}`;
+    const sess = (y) => `${y}-${String(y + 1).slice(2)}`;
     const cmpRow = (label, x) => `<tr><th scope="row">${label}</th><td class="num">${int.format(x.introduced)}</td>${[x.reported, x.passedChamber, x.passedBoth, x.signed].map((v) => `<td class="num">${int.format(v)}${x.introduced ? ` <span class="summary">${pctf(v / x.introduced)}</span>` : ""}</td>`).join("")}</tr>`;
     const hist = L.history || [];
     const comparison = hist.length ? `<h3 class="mini" style="margin-top:16px">Compared with the prior term and the previous member</h3>
@@ -856,7 +856,7 @@
           ${r.prior ? cmpRow(`<span class="cf-name">${esc(r.name)}</span>, ${sess(r.prior.session)}<br><span class="summary">prior term${String(r.prior.district) !== String(legDistrict) ? `, then representing district ${esc(String(r.prior.district))}` : ""}</span>`, r.prior) : ""}
           ${r.predecessor ? cmpRow(`<span class="cf-name">${esc(r.predecessor.name)}</span>, ${sess(r.predecessor.session)}<br><span class="summary">previous member for district ${esc(String(r.predecessor.district))}</span>`, r.predecessor) : ""}</tbody></table></div>
       <p class="summary">${r.prior ? "" : `No earlier term for ${esc(r.name)} in the ${esc(CH.name)} in the sessions on file (${hist.map(sess).join(", ")}). `}${r.predecessor ? "" : `No one else sponsored bills for this district in those sessions, so the previous member is from before ${sess(hist[hist.length - 1])}. `}Percentages are of bills introduced. A session runs two years; the Governor can act on bills passed this session through year's end, so the newest row may still grow. District lines were redrawn for 2023${CH.id === "assembly" ? " and again for 2025" : ""}, so the same district number may have covered a different area, and a member's party and whether it held the majority matter more than anything here.</p>` : "";
-    return `<section class="card"><div class="card-head"><h2>Legislation, ${L.session}–${String(L.session + 1).slice(2)} session</h2><span class="summary">bills ${esc(r.name)} introduced as prime sponsor · Open Legislation, as of ${esc(fmtDay(L.fetched))}</span></div>
+    return `<section class="card"><div class="card-head"><h2>Legislation, ${L.session}-${String(L.session + 1).slice(2)} session</h2><span class="summary">bills ${esc(r.name)} introduced as prime sponsor · Open Legislation, as of ${esc(fmtDay(L.fetched))}</span></div>
       <ul class="bars funnel">${steps.map(([l, v]) => `<li><span class="name">${l}</span><span class="amt">${int.format(v)}${r.introduced && l !== "Introduced" ? ` · ${pctf(v / r.introduced)}` : ""}</span><span class="track"><span class="fill" style="width:${(v / Math.max(1, r.introduced) * 100).toFixed(1)}%"></span></span></li>`).join("")}</ul>
       <p class="summary">A typical ${esc(CH.name)} member introduced ${med("introduced")} bills and had ${med("signed")} signed. ${r.vetoed ? `${r.vetoed} of this member's bills were vetoed. ` : ""}${r.resolutions ? `Also ${r.resolutions} resolutions (not counted above). ` : ""}Majority-party members usually pass far more bills, so compare within a party.</p>
       ${comparison}
@@ -870,24 +870,24 @@
     const x = lb && lb.districts[String(district)];
     if (!x) return "";
     const maxS = Math.max(1, ...x.subjects.map((s) => s[1]));
-    return `<section class="card lobby"><div class="card-head"><h2>Who lobbied ${esc(x.member)}, 2025–26</h2><span class="summary">lobbyists' bi-monthly reports to the state ethics commission</span></div>
+    return `<section class="card lobby"><div class="card-head"><h2>Who lobbied ${esc(x.member)}, 2025-26</h2><span class="summary">lobbyists' bi-monthly reports to the state ethics commission</span></div>
       <div class="grid kpis small">
         ${kpi("Organizations that lobbied", int.format(x.clients), x.staffOnly ? `${int.format(x.staffOnly)} only through the office's staff` : "named the legislator directly")}
-        ${kpi("Also donated to the campaign", int.format(x.donors.length), x.donors.length ? money0(x.donors.reduce((a, d) => a + d[1], 0)) + " to the member's committees, 2025–26" : "no matches by organization name")}
+        ${kpi("Also donated to the campaign", int.format(x.donors.length), x.donors.length ? money0(x.donors.reduce((a, d) => a + d[1], 0)) + " to the member's committees, 2025-26" : "no matches by organization name")}
       </div>
       <div class="grid two">
         <div><h3 class="mini">Most active clients</h3><ul class="plainlist lobby-list">${x.top.slice(0, 12).map(([c, subs]) => `<li><strong>${esc(c)}</strong>${subs.length ? `<br><span class="summary">${subs.slice(0, 3).map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ul></div>
         <div><h3 class="mini">Subjects, by number of organizations</h3><ul class="bars">${x.subjects.slice(0, 10).map(([sub, n]) => `<li><span class="name">${esc(sub)}</span><span class="amt">${int.format(n)}</span><span class="track"><span class="fill alt" style="width:${(n / maxS * 100).toFixed(1)}%"></span></span></li>`).join("")}</ul>
           ${x.donors.length ? `<h3 class="mini" style="margin-top:14px">Lobbied and donated</h3><table class="mini-results"><tbody>${x.donors.slice(0, 10).map(([c, a]) => `<tr><td>${esc(c)}</td><td class="num">${money0(a)}</td></tr>`).join("")}</tbody></table>` : ""}</div>
       </div>
-      <p class="summary">An organization counts when a lobbyist's report for it names this legislator, or their staff, among the people lobbied. "Lobbied and donated" matches the client's name to organizations that gave to the member's own campaign committees in 2025–26; it doesn't include gifts from the lobbyists or the organization's employees. Source: <a href="${escUrl(lb.source)}" target="_blank" rel="noopener">Lobbyist Bi-Monthly Reports</a>, data.ny.gov${lb.fetched ? `, fetched ${esc(fmtDay(lb.fetched))}` : ""}.</p>
+      <p class="summary">An organization counts when a lobbyist's report for it names this legislator, or their staff, among the people lobbied. "Lobbied and donated" matches the client's name to organizations that gave to the member's own campaign committees in 2025-26; it doesn't include gifts from the lobbyists or the organization's employees. Source: <a href="${escUrl(lb.source)}" target="_blank" rel="noopener">Lobbyist Bi-Monthly Reports</a>, data.ny.gov${lb.fetched ? `, fetched ${esc(fmtDay(lb.fetched))}` : ""}.</p>
     </section>`;
   }
   function outsideBlock(district) {
     const om = OUTSIDE[CH.id];
     if (!om) return "";
     const list = om.districts[String(district)] || [];
-    if (!list.length) return `<p class="pfline"><strong>Outside money:</strong> no independent expenditures for or against a candidate here were reported to the State Board for 2025–26.</p>`;
+    if (!list.length) return `<p class="pfline"><strong>Outside money:</strong> no independent expenditures for or against a candidate here were reported to the State Board for 2025-26.</p>`;
     const tot = list.reduce((a, c) => a + c.support + c.oppose, 0);
     return `<h3 class="mini" style="margin-top:16px">Outside money: ${money0(tot)} in independent expenditures</h3>
       <div class="table-wrap"><table class="cf-table om-table stack-sm"><caption class="sr-only">Independent expenditures for and against candidates in ${CH.abbr} ${esc(String(district))}</caption>
@@ -911,7 +911,7 @@
     const extra = list.filter((p) => !p.filerId || !ids.has(p.filerId));
     const inProg = rows.filter((c) => pfFor(district, c)).length;
     const total = list.reduce((a, p) => a + p.received, 0);
-    return `<p class="pfline"><strong>Public financing:</strong> ${list.length ? `${list.length} ${list.length === 1 ? "candidate" : "candidates"} here registered for New York's 2026 public matching-funds program${total ? `, receiving ${money0(total)} in all` : ""}${rows.length ? ` (${inProg} of the ${rows.length} listed above)` : ""}.` : "no candidate here registered for New York's 2026 public matching-funds program."}${extra.length ? ` Also in the program: ${extra.map((p) => `${esc(p.name)}${p.received ? ` (${money0(p.received)})` : ""}`).join(", ")}.` : ""} <span class="summary">As listed by the State Board on ${esc(fmtDay(pf.retrieved))}; status by election: ${list.map((p) => `${esc(p.name)} — ${esc(pfStatus(p))}`).join("; ") || "none"}.</span></p>`;
+    return `<p class="pfline"><strong>Public financing:</strong> ${list.length ? `${list.length} ${list.length === 1 ? "candidate" : "candidates"} here registered for New York's 2026 public matching-funds program${total ? `, receiving ${money0(total)} in all` : ""}${rows.length ? ` (${inProg} of the ${rows.length} listed above)` : ""}.` : "no candidate here registered for New York's 2026 public matching-funds program."}${extra.length ? ` Also in the program: ${extra.map((p) => `${esc(p.name)}${p.received ? ` (${money0(p.received)})` : ""}`).join(", ")}.` : ""} <span class="summary">As listed by the State Board on ${esc(fmtDay(pf.retrieved))}; status by election: ${list.map((p) => `${esc(p.name)}: ${esc(pfStatus(p))}`).join("; ") || "none"}.</span></p>`;
   }
   /* People each candidate's committees paid for campaign work, and whether they're on a legislative payroll. */
   function staffBlock(district, linked) {
@@ -921,7 +921,7 @@
     const cands = linked.filter((c) => byFiler[c.filerId]);
     const pa = st.payrollAsOf || {};
     const asOf = { senate: pa.senate ? fmtDay(pa.senate) : "", assembly: pa.assembly ? fmtDay(pa.assembly) : "" };
-    if (!cands.length) return `<p class="pfline"><strong>Campaign staff:</strong> no 2025–26 payments to individuals for campaign work were reported by a committee linked to a candidate here.</p>`;
+    if (!cands.length) return `<p class="pfline"><strong>Campaign staff:</strong> no 2025-26 payments to individuals for campaign work were reported by a committee linked to a candidate here.</p>`;
     const officeName = (m) => m.ch === "senate" ? titleCase(m.office.replace(/^SENATOR\s+/, "")) + (/^SENATOR\s/.test(m.office) ? " (Senate office)" : " (Senate)") : titleCase(m.office) + (/,/.test(m.office) ? " (Assembly office)" : " (Assembly)");
     const link = (m) => m.ch === "senate" ? buildHash("person", { c: "senate", p: "", name: m.key }) : buildHash("salaries", { c: "assembly", p: "", q: `"${m.key.toLowerCase()}"` });
     const payrollCell = (m) => {
@@ -933,15 +933,15 @@
         ? `<strong>Yes</strong> · <a href="${link(m)}">${t}</a>, ${where} <span class="summary">(as of ${esc(asOf[m.ch])})</span>`
         : `Formerly · <a href="${link(m)}">${t}</a>, ${where} <span class="summary">(until ${esc(fmtDay(m.to))})</span>`;
     };
-    const dates = (a, b) => a === b ? fmtDay(a) : `${fmtDay(a)} – ${fmtDay(b)}`;
+    const dates = (a, b) => a === b ? fmtDay(a) : `${fmtDay(a)} to ${fmtDay(b)}`;
     return `<h3 class="mini" style="margin-top:16px">Campaign staff: who the committees paid, and whether they're on a legislative payroll</h3>
       ${cands.map((c) => { const x = byFiler[c.filerId]; const ppl = x.people; const tot = ppl.reduce((a, r) => a + r[1], 0); const now = ppl.filter((r) => r[6] && r[6].v && r[6].cur).length;
         return `<details class="yeartable"><summary>${esc(c.name)}: ${int.format(ppl.length)} ${ppl.length === 1 ? "person" : "people"} paid ${money0(tot)}${now ? `, ${now} now on a legislative payroll` : ""}${x.processor ? ` · plus ${money0(x.processor)} through a payroll company` : ""}</summary>
-        ${ppl.length ? `<div class="table-wrap"><table class="cf-table stack-sm"><caption class="sr-only">People ${esc(c.name)}'s committees paid for campaign work, 2025–26</caption>
+        ${ppl.length ? `<div class="table-wrap"><table class="cf-table stack-sm"><caption class="sr-only">People ${esc(c.name)}'s committees paid for campaign work, 2025-26</caption>
           <thead><tr><th scope="col">Paid to</th><th scope="col" class="num">Amount</th><th scope="col">For</th><th scope="col">When</th><th scope="col">On a legislative payroll?</th></tr></thead>
           <tbody>${ppl.map((r) => `<tr><th scope="row"><span class="cf-name">${esc(r[0])}</span></th><td class="num">${money0(r[1])}${r[2] > 1 ? `<br><span class="summary">${int.format(r[2])} payments</span>` : ""}</td><td>${esc(r[5])}</td><td class="nowrap">${r[3] ? esc(dates(r[3], r[4])) : "—"}</td><td>${payrollCell(r[6])}</td></tr>`).join("")}</tbody></table></div>` : ""}
         ${x.processor ? `<p class="summary">${money0(x.processor)} was paid through a payroll company or as payroll taxes, so the filings don't name those workers.</p>` : ""}</details>`; }).join("")}
-      <p class="summary">Payments from each candidate's committees to individuals, as itemized in their State Board of Elections expenditure filings for 2025–26 (<a href="https://data.ny.gov/d/ajsb-8pni" target="_blank" rel="noopener">data.ny.gov</a>), with purposes of wages, campaign workers' salaries, campaign consultant, petitioning, professional services, or other staff work. Businesses are left out by their names, and so are payments described as legal, accounting, printing, photography or reimbursements. Each person is looked up by name on the Senate payroll (as of ${esc(asOf.senate || "—")}) and on the Assembly's latest expenditure report (payroll through ${esc(asOf.assembly || "—")}). "Yes" needs the same first and last name, or a common short form like Chris for Christopher; a similar but different spelling is shown as unverified, and records that ended before 2024 aren't counted. A name match isn't proof it's the same person, and being paid by a campaign while on a legislative payroll isn't by itself improper: staff may do campaign work on their own time. Check the filing before relying on a match.</p>${CH.id === "assembly" ? ruleNote("staffCandidates") : ""}`;
+      <p class="summary">Payments from each candidate's committees to individuals, as itemized in their State Board of Elections expenditure filings for 2025-26 (<a href="https://data.ny.gov/d/ajsb-8pni" target="_blank" rel="noopener">data.ny.gov</a>), with purposes of wages, campaign workers' salaries, campaign consultant, petitioning, professional services, or other staff work. Businesses are left out by their names, and so are payments described as legal, accounting, printing, photography or reimbursements. Each person is looked up by name on the Senate payroll (as of ${esc(asOf.senate || "—")}) and on the Assembly's latest expenditure report (payroll through ${esc(asOf.assembly || "—")}). "Yes" needs the same first and last name, or a common short form like Chris for Christopher; a similar but different spelling is shown as unverified, and records that ended before 2024 aren't counted. A name match isn't proof it's the same person, and being paid by a campaign while on a legislative payroll isn't by itself improper: staff may do campaign work on their own time. Check the filing before relying on a match.</p>${CH.id === "assembly" ? ruleNote("staffCandidates") : ""}`;
   }
   function campaignCard(district, memberName) {
     const cf = CAMPAIGN[CH.id];
@@ -958,7 +958,7 @@
     const max = Math.max(1, ...linked.map(grand));
     const anyPf = linked.some((c) => pfAmt(c) > 0);
     const asOf = cf.asOf ? fmtDay(cf.asOf) : "";
-    return `<section class="card campaign"><div class="card-head"><h2>Campaign money in ${CH.abbr} ${esc(String(district))}, 2025–26</h2><span class="summary">raised and spent by each candidate's committees · State Board of Elections${asOf ? `, as of ${esc(asOf)}` : ""}</span></div>
+    return `<section class="card campaign"><div class="card-head"><h2>Campaign money in ${CH.abbr} ${esc(String(district))}, 2025-26</h2><span class="summary">raised and spent by each candidate's committees · State Board of Elections${asOf ? `, as of ${esc(asOf)}` : ""}</span></div>
       ${linked.length ? `<div class="table-wrap"><table class="cf-table stack-sm">
         <caption class="sr-only">Money raised and spent by candidates in ${CH.abbr} ${esc(String(district))}</caption>
         <thead><tr><th scope="col">Candidate</th><th scope="col" class="num">Raised</th>${hasPf ? `<th scope="col" class="num" title="Public matching funds received from the Public Campaign Finance Board for 2026">Public funds</th><th scope="col" class="num" title="Raised plus public matching funds. An estimate: the two sources are current to different dates">Total, est.</th>` : ""}<th scope="col">Where it came from</th><th scope="col" class="num" title="Itemized contributions from individuals of $250 or less">Gifts ≤ $250</th><th scope="col" class="num">Spent</th></tr></thead>
@@ -969,7 +969,7 @@
           <td class="cf-bar"><div class="stack cf-stack" style="width:${Math.max(2, (t + pa) / max * 100).toFixed(1)}%" role="img" aria-label="${esc(parts.filter(([k]) => v[k] > 0).map(([k, l]) => `${l} ${money0(v[k])}`).join(", ") || "nothing reported")}">${parts.map(([k, l, cls]) => v[k] > 0 ? `<span class="${cls}" style="flex:${v[k]}" title="${l}: ${money(v[k])}"></span>` : "").join("")}</div></td>
           <td class="num">${c.small[0] ? int.format(c.small[0]) : "—"}</td>
           <td class="num">${money0(c.spent)}</td></tr>`; }).join("")}</tbody></table></div>
-        <div class="legend"><span><i class="cf-a"></i>Individuals</span><span><i class="cf-b"></i>Corporations</span><span><i class="cf-c"></i>PACs, unions &amp; other</span><span><i class="cf-d"></i>In-kind</span><span><i class="cf-g"></i>Transfers in</span>${anyPf ? `<span><i class="cf-p"></i>Public matching funds</span>` : ""}</div>` : `<p class="summary">No 2025–26 contributions found for a committee we could link to a candidate in this district.</p>`}
+        <div class="legend"><span><i class="cf-a"></i>Individuals</span><span><i class="cf-b"></i>Corporations</span><span><i class="cf-c"></i>PACs, unions &amp; other</span><span><i class="cf-d"></i>In-kind</span><span><i class="cf-g"></i>Transfers in</span>${anyPf ? `<span><i class="cf-p"></i>Public matching funds</span>` : ""}</div>` : `<p class="summary">No 2025-26 contributions found for a committee we could link to a candidate in this district.</p>`}
       ${DONATIONS[CH.id] && DONATIONS[CH.id].districts[String(district)] ? `<p><a class="btn" href="${buildHash("donations/" + district, {})}">Donations in depth: donors, where they live, biggest organizational donors ${I.r}</a></p>` : ""}
       ${unlinked.length ? `<p class="summary">Also registered here, with no linked committee activity: ${unlinked.map((c) => esc(c.name)).join(", ")}.</p>` : ""}
       ${staffBlock(district, linked)}
@@ -1008,7 +1008,7 @@
       <p class="lede">Itemized monetary contributions to ${esc(CH.name)} candidates in 2025 and 2026, district by district: who gave, from where, and how much. Open a district for each candidate's donors, money by month and biggest organizational donors.</p>
       <div class="grid kpis">
         ${kpi("Itemized contributions", compact(all.m), `${rows.length} districts with reported money`)}
-        ${kpi("From individuals", pctf(all.m ? all.i / all.m : 0), `${int.format(all.dn)} donor–candidate pairs`)}
+        ${kpi("From individuals", pctf(all.m ? all.i / all.m : 0), `${int.format(all.dn)} donor-candidate pairs`)}
         ${kpi("Individual money from inside the district", pctf(all.i ? all.in / all.i : 0), "estimated from donor ZIP codes")}
         ${kpi("Individual money from out of state", pctf(all.i ? all.out / all.i : 0), "")}
         ${PUBFIN[CH.id] ? (() => { const L = Object.values(PUBFIN[CH.id].districts).flat(); return kpi("Public matching funds", compact(L.reduce((a, p) => a + p.received, 0)), `${L.length} candidates registered for the 2026 program`); })() : ""}
@@ -1023,7 +1023,7 @@
       <p class="summary">${donationsNote(dn)}</p>`;
   }
   function donationsNote(dn) {
-    return `Source: itemized monetary contributions (schedules A–C) filed with the <a href="https://publicreporting.elections.ny.gov/" target="_blank" rel="noopener">NYS Board of Elections</a> for 2025–26, from <a href="https://data.ny.gov/d/e9ss-239a" target="_blank" rel="noopener">data.ny.gov</a>, as of ${esc(fmtDay(dn.asOf))}. Committees are linked to candidates by name (see each district page). A donor is one name and ZIP code; "in the district" places the donor's ZIP code at its Census center point, so it's an estimate where ZIPs cross district lines. Shares of "$" are of money from individuals. Donor names aren't shown; organizations are. Unitemized contributions, transfers, in-kind gifts and public matching funds aren't included.`;
+    return `Source: itemized monetary contributions (schedules A-C) filed with the <a href="https://publicreporting.elections.ny.gov/" target="_blank" rel="noopener">NYS Board of Elections</a> for 2025-26, from <a href="https://data.ny.gov/d/e9ss-239a" target="_blank" rel="noopener">data.ny.gov</a>, as of ${esc(fmtDay(dn.asOf))}. Committees are linked to candidates by name (see each district page). A donor is one name and ZIP code; "in the district" places the donor's ZIP code at its Census center point, so it's an estimate where ZIPs cross district lines. Shares of "$" are of money from individuals. Donor names aren't shown; organizations are. Unitemized contributions, transfers, in-kind gifts and public matching funds aren't included.`;
   }
   function viewDonationDistrict(arg) {
     const dn = DONATIONS[CH.id];
@@ -1223,22 +1223,22 @@
             ${e && e.votes2026 ? row("Voter turnout", pctf(turnout(e))) : ""}</tbody></table>
             <p class="summary">Unofficial State Board count as of ${esc(boe.asOf)}${boe.reporting ? `, ${boe.reporting[0]} of ${boe.reporting[1]} election districts reporting` : ""}.</p>` : `<p class="summary">${s ? esc(electionState(s) ? electionState(s).label : "No result on file.") : "No result on file."}</p>`}
         </section>
-        <section><h2>Campaign money, 2025–26</h2>
+        <section><h2>Campaign money, 2025-26</h2>
           ${cands.length ? `<table class="sheet-table money"><thead><tr><th scope="col">Candidate</th><th scope="col" class="num">Raised</th><th scope="col" class="num">Public funds</th><th scope="col" class="num">Outside, for / against</th></tr></thead><tbody>
             ${cands.map((x) => `<tr><th scope="row">${esc(x.c.name)}</th><td class="num">${money0(x.raised)}</td><td class="num">${x.pf ? money0(x.pf) : "—"}</td><td class="num">${x.sup || x.opp ? `${x.sup ? money0(x.sup) : "—"} / ${x.opp ? money0(x.opp) : "—"}` : "—"}</td></tr>`).join("")}</tbody></table>` : `<p class="summary">No linked committee money.</p>`}
         </section>
-        ${s && legFor(s) ? (() => { const r = legFor(s); return `<section><h2>Legislation, 2025–26 session</h2><table class="sheet-table"><tbody>
+        ${s && legFor(s) ? (() => { const r = legFor(s); return `<section><h2>Legislation, 2025-26 session</h2><table class="sheet-table"><tbody>
             ${row("Bills introduced (prime sponsor)", int.format(r.introduced))}
             ${row("Out of committee", int.format(r.reported))}
             ${row(`Passed the ${esc(CH.name)}`, int.format(r.passedChamber))}
             ${row("Passed both houses", int.format(r.passedBoth))}
             ${row("Signed into law", `<strong>${int.format(r.signed)}</strong>${r.vetoed ? ` · ${r.vetoed} vetoed` : ""}`)}
           </tbody></table></section>`; })() : ""}
-        ${lb ? `<section class="wide"><h2>Who lobbied this legislator, 2025–26</h2>
+        ${lb ? `<section class="wide"><h2>Who lobbied this legislator, 2025-26</h2>
           <p>${int.format(lb.clients)} organizations reported lobbying ${esc(d.member)} or the office's staff. Most often: ${lb.top.slice(0, 8).map((x) => esc(x[0])).join("; ")}.</p>
           ${lb.subjects.length ? `<p class="summary">Top subjects: ${lb.subjects.slice(0, 6).map((x) => esc(x[0])).join(" · ")}</p>` : ""}</section>` : ""}
       </div>
-      <footer class="sheet-foot summary">Sources: ${esc(CH.name)} expenditure report (${esc(periodName(DB))}); U.S. Census Bureau ACS 2020–24; NYS Board of Elections enrollment, unofficial results, campaign finance and independent expenditure filings${PUBFIN[CH.id] ? ", Public Campaign Finance candidate list" : ""}${lb ? "; NYS Commission on Ethics and Lobbying in Government bi-monthly reports" : ""}${LEG[CH.id] ? "; NY Open Legislation" : ""}. More detail: ${esc(location.origin + location.pathname)}${esc(buildHash("district/" + num, {}))}</footer>
+      <footer class="sheet-foot summary">Sources: ${esc(CH.name)} expenditure report (${esc(periodName(DB))}); U.S. Census Bureau ACS 2020-24; NYS Board of Elections enrollment, unofficial results, campaign finance and independent expenditure filings${PUBFIN[CH.id] ? ", Public Campaign Finance candidate list" : ""}${lb ? "; NYS Commission on Ethics and Lobbying in Government bi-monthly reports" : ""}${LEG[CH.id] ? "; NY Open Legislation" : ""}. More detail: ${esc(location.origin + location.pathname)}${esc(buildHash("district/" + num, {}))}</footer>
     </div>`;
   }
   /* ---------- Search: one box for members, districts, ZIP codes, offices, people, vendors, candidates and spending lines ---------- */
@@ -1431,14 +1431,14 @@
   }
   /* ---------- Scorecard: how each member office did, on measures the site can verify ---------- */
   const SC_MEASURES = [
-    { key: "cost", group: "Office spending", label: "Cost per month", better: "low", fmt: (v) => money0(v), what: "What the office actually spent per month it was open", src: "expenditure report, this period", help: "Actual spending per month the office was active (lower ranks higher)" },
+    { key: "cost", group: "Office spending", label: "Cost per month", better: "low", fmt: (v) => money0(v), what: "What the office spent per month while it was open", src: "expenditure report, this period", help: "Actual spending per month the office was active (lower ranks higher)" },
     { key: "retention", group: "Office staff", label: "Staff retention", better: "high", fmt: (v) => pctf(v), what: "Share of the previous report's staff still paid by the office in this report", src: "expenditure reports, this period and the one before", help: "Share of the previous report's staff still paid by the office in this report" },
     { key: "margin", group: "Elections", label: "2026 margin", better: "high", fmt: (v) => v >= 0 ? `won by ${Math.round(v)}` : `lost by ${Math.round(-v)}`, what: "Lead over the nearest opponent in percentage points of the vote (60% to 40% is a 20-point win); unopposed and non-running members are left out", src: "State Board of Elections, unofficial 2026 count", help: "How far ahead (or behind) the member finished, in percentage points of the vote: winning 60% to 40% is a 20-point win. Their lead (or deficit) over the nearest opponent in the State Board's unofficial count; unopposed and non-running members aren't ranked" },
-    { key: "laws", group: "Lawmaking", label: "Bills signed into law", better: "high", fmt: (v) => int.format(v), what: "Bills the member was prime sponsor of that the Governor signed", src: "Open Legislation, 2025–26 session", help: "Bills the member was prime sponsor of in the 2025–26 session that the Governor signed (Open Legislation)" },
-    { key: "passRate", group: "Lawmaking", label: "Bills passed by own chamber", better: "high", fmt: (v) => pctf(v), what: "Share of the member's bills (prime sponsor, not resolutions) that passed their own chamber", src: "Open Legislation, 2025–26 session", help: "Share of the member's 2025–26 bills (prime sponsor, not resolutions) that passed their own chamber" },
+    { key: "laws", group: "Lawmaking", label: "Bills signed into law", better: "high", fmt: (v) => int.format(v), what: "Bills the member was prime sponsor of that the Governor signed", src: "Open Legislation, 2025-26 session", help: "Bills the member was prime sponsor of in the 2025-26 session that the Governor signed (Open Legislation)" },
+    { key: "passRate", group: "Lawmaking", label: "Bills passed by own chamber", better: "high", fmt: (v) => pctf(v), what: "Share of the member's bills (prime sponsor, not resolutions) that passed their own chamber", src: "Open Legislation, 2025-26 session", help: "Share of the member's 2025-26 bills (prime sponsor, not resolutions) that passed their own chamber" },
     { key: "overMember", group: "Office staff", label: "Staff paid more than the member", better: "low", weight: 0, fmt: (v) => int.format(v), what: "Staff in the member's office whose annualized pay is above the member's own legislative salary in the same report. Off in the overall score unless you turn it on: most offices have none, so it can't rank them", src: "expenditure report payroll, this period", help: "Staff in the member's office whose annualized pay is above the member's own salary (fewer ranks higher). Off in the overall score unless you turn it on" },
-    { key: "reach", group: "Fundraising", label: "Donors in district", better: "high", fmt: (v) => pctf(v), what: "Share of individual donors whose ZIP code falls in the district (an estimate: ZIPs can cross district lines)", src: "State Board campaign filings, 2025–26", help: "Share of the member's 2025–26 individual donors whose ZIP code falls in the district (estimate)" },
-    { key: "small", group: "Fundraising", label: "Small donors", better: "high", fmt: (v) => pctf(v), what: "Share of individual donors who gave $250 or less in total", src: "State Board campaign filings, 2025–26", help: "Share of the member's individual donors who gave $250 or less in total" },
+    { key: "reach", group: "Fundraising", label: "Donors in district", better: "high", fmt: (v) => pctf(v), what: "Share of individual donors whose ZIP code falls in the district (an estimate: ZIPs can cross district lines)", src: "State Board campaign filings, 2025-26", help: "Share of the member's 2025-26 individual donors whose ZIP code falls in the district (estimate)" },
+    { key: "small", group: "Fundraising", label: "Small donors", better: "high", fmt: (v) => pctf(v), what: "Share of individual donors who gave $250 or less in total", src: "State Board campaign filings, 2025-26", help: "Share of the member's individual donors who gave $250 or less in total" },
   ];
   /* Staff in a member's office whose annualized pay is above the member's own legislative salary
      (the member's salary line in the same report; leadership stipends paid elsewhere aren't in it). */
@@ -1583,7 +1583,7 @@
         <ul class="plainlist">
           <li><strong>Overall score.</strong> Each column gives every office a score from 0 (last in its group) to 100 (first); technically, a percentile rank. The overall score is the average of an office's column scores, shown only when it has at least three; the line under it says how many it has. Every measure counts the same unless you change the weights, and that's a choice, so look at the columns too.</li>
           <li><strong>Why rank within party.</strong> Under the chamber's rules every member gets the same base allowance, but leaders and committee chairs, nearly all of them in the majority, get more, and the majority controls which bills reach the floor. So cost per month and bills passed mostly reflect party and post. Ranking within party compares like with like; switch to "whole chamber" to see the raw order.${ruleNote("allowance")}${ruleNote("community")}</li>
-          <li><strong>Lawmaking.</strong> Bills signed into law and the share of bills that passed the member's own chamber come from the Senate's Open Legislation service, for the 2025–26 session. Majority-party members pass far more bills, which is another reason ranking within party is offered. Turn these off with the weights above if you only want the money measures.</li></ul>
+          <li><strong>Lawmaking.</strong> Bills signed into law and the share of bills that passed the member's own chamber come from the Senate's Open Legislation service, for the 2025-26 session. Majority-party members pass far more bills, which is another reason ranking within party is offered. Turn these off with the weights above if you only want the money measures.</li></ul>
         <p class="summary">None of these measures says whether an office served its district well; they're checkable facts about cost, staffing, elections and fundraising. Members who left mid-period or have little data are ranked on what exists. Sources: the ${esc(CH.name)} expenditure reports, the State Board of Elections unofficial count, and campaign finance filings (see About the Data).</p></section>`;
   }
 
@@ -1650,7 +1650,7 @@
     const per = s ? s.actual / g.pop : null;
     const all = Object.values(DEMOG[CH.id].districts).map((x) => x.income).filter((x) => x != null).sort((a, b) => a - b);
     const incRank = g.income != null ? all.filter((x) => x < g.income).length : null;
-    return `<section class="card"><div class="card-head"><h2>The district</h2><span class="summary">Census Bureau, American Community Survey 2020–24 (5-year estimates)</span></div>
+    return `<section class="card"><div class="card-head"><h2>The district</h2><span class="summary">Census Bureau, American Community Survey 2020-24 (5-year estimates)</span></div>
       <div class="grid kpis small">
         ${kpi("Residents", int.format(g.pop), g.popMoe ? `${term("give or take", "margin of error")} ${int.format(g.popMoe)}` : "")}
         ${kpi(term("Typical household income", "typical income"), g.income != null ? money0(g.income) : "—", incRank != null ? `<span data-tip="Higher than ${pctf(incRank / Math.max(1, all.length - 1))} of ${esc(CH.name)} districts">${standing(incRank / Math.max(1, all.length - 1), `${esc(CH.name)} districts`)}</span>` : "")}
@@ -1748,7 +1748,7 @@
     if (!v) return `<h1>Vendors that also donate</h1><p class="empty">Not available.</p>`;
     const own = v.matches.filter((m) => m.ownOffice).length;
     return `<h1>Vendors that also donate</h1>
-      <p class="lede">Businesses the Assembly and Senate paid (from every expenditure report on this site) that also gave to an Assembly or Senate candidate in 2025–26. ${v.matches.length} match by name; for ${own}, the member whose office paid the vendor is one of the candidates it gave to.</p>
+      <p class="lede">Businesses the Assembly and Senate paid (from every expenditure report on this site) that also gave to an Assembly or Senate candidate in 2025-26. ${v.matches.length} match by name; for ${own}, the member whose office paid the vendor is one of the candidates it gave to.</p>
       <div class="callout"><strong>What this does and doesn't show.</strong> Vendors may legally contribute to campaigns, and a match isn't evidence of wrongdoing. Names are matched only when they're the same after ignoring case, punctuation and suffixes like "Inc" or "LLC", or when the donor is the vendor's own PAC, so some real links are missed. Check any match against the expenditure records and the <a href="https://publicreporting.elections.ny.gov/" target="_blank" rel="noopener">State Board of Elections filings</a>.</div>
       ${v.matches.map((m) => { const paid = m.paid.assembly + m.paid.senate; return `<section class="card vd${m.ownOffice ? " own" : ""}"><div class="card-head"><h2>${esc(titleCase(m.vendor))}</h2><span class="summary">${m.ownOffice ? `<span class="echip maybe">Gave to a member whose office paid it</span> ` : ""}matched by ${esc(m.how)}</span></div>
         <div class="grid two">
@@ -1756,7 +1756,7 @@
           <div><h3 class="mini">Gave to candidates: ${money0(m.donated)} in ${m.gifts} ${m.gifts === 1 ? "gift" : "gifts"}</h3><ul class="plainlist">${m.recipients.map(([c, d, name, a, isOwn]) => `<li><a href="${buildHash("donations/" + d, { c, p: "" })}">${esc(name)}</a> <span class="summary">(${c === "senate" ? "SD" : "AD"} ${d})</span> · ${money0(a)}${isOwn ? ` <span class="echip maybe">own office paid this vendor</span>` : ""}</li>`).join("")}</ul>
             <p class="summary">As listed by the donor: ${m.donors.map(esc).join("; ")}</p></div>
         </div></section>`; }).join("")}
-      <p class="summary">Vendors: payees on maintenance, operations and travel lines in the Assembly and Senate expenditure reports on this site. Donors: organizations giving to 2025–26 Assembly and Senate candidates' committees (State Board of Elections, data.ny.gov, as of ${esc(fmtDay(v.asOf))}).</p>`;
+      <p class="summary">Vendors: payees on maintenance, operations and travel lines in the Assembly and Senate expenditure reports on this site. Donors: organizations giving to 2025-26 Assembly and Senate candidates' committees (State Board of Elections, data.ny.gov, as of ${esc(fmtDay(v.asOf))}).</p>`;
   }
 
   function focusHref(district) {
@@ -1780,14 +1780,14 @@
     const pct = (a, x) => (a ? (x / a * 100).toFixed(0) + "%" : "—");
     const bar = (a, x) => `<span class="track"><span class="fill" style="width:${Math.min(100, a ? x / a * 100 : 0).toFixed(1)}%"></span></span>`;
     const mem = b.lines[0];
-    return `<section class="card budget"><div class="card-head"><h2>Budget vs. spending, fiscal year 2025–26</h2><span class="summary">State appropriation for the ${esc(CH.name)} compared with what its two expenditure reports show for Apr 2025 – Mar 2026</span></div>
+    return `<section class="card budget"><div class="card-head"><h2>Budget vs. spending, fiscal year 2025-26</h2><span class="summary">State appropriation for the ${esc(CH.name)} compared with what its two expenditure reports show for Apr 2025 to Mar 2026</span></div>
       <div class="table-wrap"><table>
-        <caption class="sr-only">${esc(CH.name)} appropriations and reported spending, fiscal year 2025–26</caption>
-        <thead><tr><th scope="col">Category</th><th scope="col" class="num">Appropriated 2025–26</th><th scope="col" class="num">Reported spent</th><th scope="col">Share used</th><th scope="col" class="num">Requested 2026–27</th></tr></thead>
+        <caption class="sr-only">${esc(CH.name)} appropriations and reported spending, fiscal year 2025-26</caption>
+        <thead><tr><th scope="col">Category</th><th scope="col" class="num">Appropriated 2025-26</th><th scope="col" class="num">Reported spent</th><th scope="col">Share used</th><th scope="col" class="num">Requested 2026-27</th></tr></thead>
         <tbody>${rows.map(([g, l]) => `<tr><th scope="row">${l}</th><td class="num">${money0(appr[g])}</td><td class="num">${money0(spent[g])}</td><td class="share"><span class="share-in">${bar(appr[g], spent[g])}<span>${pct(appr[g], spent[g])}</span></span></td><td class="num">${money0(req[g])}</td></tr>`).join("")}
           <tr class="total"><th scope="row">Total</th><td class="num"><strong>${money0(tot(appr))}</strong></td><td class="num"><strong>${money0(tot(spent))}</strong></td><td class="share"><span class="share-in">${bar(tot(appr), tot(spent))}<span>${pct(tot(appr), tot(spent))}</span></span></td><td class="num"><strong>${money0(tot(req))}</strong></td></tr></tbody>
       </table></div>
-      <p class="summary">Appropriations from the <a href="${escUrl(BUDGET.url)}" target="_blank" rel="noopener">FY 2027 Executive Budget presentation for the Legislature</a> (NYS Division of the Budget). They include ${esc(mem[0].toLowerCase())}: ${money0(mem[2])}, exactly ${CH.id === "senate" ? 63 : 150} × $142,000. An appropriation is a spending ceiling, not a bill, and the reports don't line up with it exactly: payroll is paid in arrears (April checks pay for March work), bills from one year are often paid in the next, and unspent appropriations from earlier years can be reappropriated, so a line can show more than 100%. ${esc(BUDGET.separateNote)}${b.related ? " " + b.related.map((r) => typeof r[1] === "number" ? `${esc(r[0])} has its own appropriation (${money0(r[1])} in 2025–26).` : `The ${esc(r[0])} is ${esc(r[1])}.`).join(" ") : ""}</p>
+      <p class="summary">Appropriations from the <a href="${escUrl(BUDGET.url)}" target="_blank" rel="noopener">FY 2027 Executive Budget presentation for the Legislature</a> (NYS Division of the Budget). They include ${esc(mem[0].toLowerCase())}: ${money0(mem[2])}, exactly ${CH.id === "senate" ? 63 : 150} × $142,000. An appropriation is a spending ceiling, not a bill, and the reports don't line up with it exactly: payroll is paid in arrears (April checks pay for March work), bills from one year are often paid in the next, and unspent appropriations from earlier years can be reappropriated, so a line can show more than 100%. ${esc(BUDGET.separateNote)}${b.related ? " " + b.related.map((r) => typeof r[1] === "number" ? `${esc(r[0])} has its own appropriation (${money0(r[1])} in 2025-26).` : `The ${esc(r[0])} is ${esc(r[1])}.`).join(" ") : ""}</p>
     </section>`;
   }
 
@@ -1817,7 +1817,7 @@
       <div class="profile-grid">
         <div>
           <h2 class="mini">Term of office</h2>
-          <p>Current term: <strong>Jan 1, 2025 – Dec 31, 2026</strong> (two-year term; all ${esc(CH.name)} seats were on the Nov 3, 2026 ballot for the term starting Jan 1, 2027).</p>
+          <p>Current term: <strong>Jan 1, 2025 to Dec 31, 2026</strong> (two-year term; all ${esc(CH.name)} seats were on the Nov 3, 2026 ballot for the term starting Jan 1, 2027).</p>
           ${m.assumedOffice ? `<p class="summary">${special ? `Took office ${esc(m.assumedOffice)} (special election), serving the rest of the term.` : `In current district since ${esc(m.assumedOffice)}`} <span title="Ballotpedia's 'assumed office' date for the current district number; members who served before the 2022 redistricting can show a later date">(Ballotpedia)</span></p>` : ""}
         </div>
         <div>
@@ -1843,7 +1843,7 @@
         </div>` : ""}
         ${elsewhere.size ? `<div><h2 class="mini">Staff also paid by other offices</h2><ul class="plainlist">${[...elsewhere.entries()].sort((a, b) => b[1].amt - a[1].amt).slice(0, 8).map(([u, x]) => `<li><a href="${unitHref(u)}">${esc(DB.units[u].name)}</a> · ${x.people.size} ${x.people.size === 1 ? "person" : "people"} · ${money0(x.amt)}</li>`).join("")}</ul></div>` : ""}
       </div>` : ""}
-      <p class="summary">Posts are current (2025–2026 session) from nyassembly.gov and Wikipedia; offices and contacts from the state's district data. The central offices listed are the ones these posts direct (e.g. a committee's own office).</p>
+      <p class="summary">Posts are current (2025-2026 session) from nyassembly.gov and Wikipedia; offices and contacts from the state's district data. The central offices listed are the ones these posts direct (e.g. a committee's own office).</p>
     </section>`;
   }
   function districtChip(s) {
@@ -1934,7 +1934,7 @@
         ${heroMap()}
       </section>
       <div class="grid kpis">
-        ${kpi(term("Payroll", "payroll"), compact(totalBy.ps), `${int.format(staffAll.size)} people paid${DB.meta.payWindow ? `<br>for work ${esc(fmtShortDay(DB.meta.payWindow[0]))} – ${esc(fmtShortDay(DB.meta.payWindow[1]))}` : ""}${PREV ? "<br>" + vs("ps") : ""}`)}
+        ${kpi(term("Payroll", "payroll"), compact(totalBy.ps), `${int.format(staffAll.size)} people paid${DB.meta.payWindow ? `<br>for work ${esc(fmtShortDay(DB.meta.payWindow[0]))} to ${esc(fmtShortDay(DB.meta.payWindow[1]))}` : ""}${PREV ? "<br>" + vs("ps") : ""}`)}
         ${kpi(`Office expenses (${term("M&amp;O", "M&O")})`, compact(totalBy.mo), PREV ? vs("mo") : "Rent, utilities, services")}
         ${kpi("Travel", compact(totalBy.travel), PREV ? vs("travel") : "Reimbursed to members &amp; staff")}
         ${kpi(term("Shared costs", "allocated"), compact(meta.totalAllocated), "Listed for information, not in the total")}
@@ -2013,7 +2013,7 @@
     const ps = (CH.periods || []).slice().sort((a, b) => a.end.localeCompare(b.end));
     if (ps.length < 3) return "";
     const max = Math.max(1, ...ps.map((p) => p.totalActual));
-    const lab = (p) => { const s = new Date(p.start + "T12:00:00"), e = new Date(p.end + "T12:00:00"); const m = (d) => d.toLocaleDateString("en-US", { month: "short" }); return `${m(s)}–${m(e)} ’${String(e.getFullYear()).slice(2)}`; };
+    const lab = (p) => { const s = new Date(p.start + "T12:00:00"), e = new Date(p.end + "T12:00:00"); const m = (d) => d.toLocaleDateString("en-US", { month: "short" }); return `${m(s)}-${m(e)} ’${String(e.getFullYear()).slice(2)}`; };
     const first = ps[0], last = ps[ps.length - 1];
     const chg = first.totalActual ? (last.totalActual / first.totalActual - 1) * 100 : 0;
     return `<section class="card"><div class="card-head"><h2>Every ${esc(CH.name)} report on file</h2><span class="summary">actual spending per six-month report · ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% from ${esc(lab(first))} to ${esc(lab(last))} · click a report to open it</span></div>
@@ -2024,10 +2024,10 @@
   }
 
   const chgShort = (cur, prev) => { const d = cur - prev; if (!d) return "No change"; return `${d > 0 ? "Up" : "Down"} ${compact(Math.abs(d))}${prev ? ` (${pctWords(d / prev * 100)})` : ""}`; };
-  const halfLabel = (p) => { const e = new Date(p.end + "T12:00:00"); return `${e.getMonth() === 2 ? "Oct–Mar" : "Apr–Sep"} ’${String(e.getFullYear()).slice(2)}`; };
+  const halfLabel = (p) => { const e = new Date(p.end + "T12:00:00"); return `${e.getMonth() === 2 ? "Oct-Mar" : "Apr-Sep"} ’${String(e.getFullYear()).slice(2)}`; };
   function histCols(series, periods, opts = {}) {
     const max = Math.max(1, ...series.map((x) => x.v || 0));
-    return `<div class="cols small hist">${series.map((x) => { const p = periods[x.i]; const lbl = `${fmtDay(p.start)} – ${fmtDay(p.end)}: ${money0(x.v)}${x.note ? ", " + x.note : ""}`;
+    return `<div class="cols small hist">${series.map((x) => { const p = periods[x.i]; const lbl = `${fmtDay(p.start)} to ${fmtDay(p.end)}: ${money0(x.v)}${x.note ? ", " + x.note : ""}`;
       return `<div class="col${x.cur ? " cur" : ""}" role="img" aria-label="${esc(lbl)}" title="${esc(lbl)}"><span class="colval">${x.v ? compact(x.v) : ""}</span><span class="colbar" style="height:${((x.v || 0) / max * 100).toFixed(1)}%"></span><span class="collabel">${esc(halfLabel(p))}</span></div>`; }).join("")}</div>`;
   }
   function historyCard(s) {
@@ -2045,7 +2045,7 @@
     </section>`;
   }
   /* Chamber spending per half-year report: columns stacked by payroll, operations and travel on a zero baseline,
-     grouped by state fiscal year (April–March), with a table of the same numbers. */
+     grouped by state fiscal year (April-March), with a table of the same numbers. */
   const SH_SEGS = [["ps", "Payroll", "seg-ps"], ["mo", "Operations (M&O)", "seg-mo"], ["travel", "Travel", "seg-tr"]];
   function niceTicks(max) {
     const steps = [1e6, 2e6, 2.5e6, 5e6, 1e7, 2e7, 2.5e7, 5e7, 1e8];
@@ -2070,19 +2070,19 @@
     const cols = ps.map((p, i) => {
       const cur = p.id === DB.id;
       const y = yoy(i);
-      const tip = `${halfLabel(p)} (${fmtDay(p.start)} – ${fmtDay(p.end)}): ${money0(p.actual)} actual · ${SH_SEGS.map(([k, l]) => `${l} ${compact(p[k])}`).join(" · ")}${y != null ? ` · ${y >= 0 ? "+" : "−"}${Math.abs(y).toFixed(1)}% vs. a year earlier` : ""}`;
+      const tip = `${halfLabel(p)} (${fmtDay(p.start)} to ${fmtDay(p.end)}): ${money0(p.actual)} actual · ${SH_SEGS.map(([k, l]) => `${l} ${compact(p[k])}`).join(" · ")}${y != null ? ` · ${y >= 0 ? "+" : "−"}${Math.abs(y).toFixed(1)}% vs. a year earlier` : ""}`;
       const hasReport = (CH.periods || []).some((x) => x.id === p.id);
       const tag = hasReport ? "a" : "div";
       return `<${tag} class="sh-col${cur ? " cur" : ""}${keep.has(i) ? " keep" : ""}"${hasReport ? ` href="${buildHash("", { p: p.id })}"` : ' role="img"'} title="${esc(tip)}" aria-label="${esc(tip)}${cur ? " (showing)" : ""}"${cur ? ' aria-current="page"' : ""}>
         <span class="sh-val">${chartMoney(p.actual)}</span>
         <span class="sh-bar" style="height:${(p.actual / top * 100).toFixed(2)}%">${SH_SEGS.slice().reverse().map(([k, , cls]) => p[k] > 0 ? `<span class="${cls}" style="flex:${p[k]}"></span>` : "").join("")}</span></${tag}>`;
     }).join("");
-    const halves = ps.map((p) => `<span class="sh-half${p.id === DB.id ? " cur" : ""}">${new Date(p.end + "T12:00:00").getMonth() === 2 ? "Oct–Mar" : "Apr–Sep"}</span>`).join("");
-    const fyRow = fys.map((g) => `<span class="sh-fy" style="grid-column: span ${g.n}"><span class="fy-long">FY ${g.fy}–${String(g.fy + 1).slice(2)}</span><span class="fy-short">${String(g.fy).slice(2)}–${String(g.fy + 1).slice(2)}</span></span>`).join("");
+    const halves = ps.map((p) => `<span class="sh-half${p.id === DB.id ? " cur" : ""}">${new Date(p.end + "T12:00:00").getMonth() === 2 ? "Oct-Mar" : "Apr-Sep"}</span>`).join("");
+    const fyRow = fys.map((g) => `<span class="sh-fy" style="grid-column: span ${g.n}"><span class="fy-long">FY ${g.fy}-${String(g.fy + 1).slice(2)}</span><span class="fy-short">${String(g.fy).slice(2)}-${String(g.fy + 1).slice(2)}</span></span>`).join("");
     const table = `<details class="sh-table"><summary>Show the numbers</summary><div class="table-wrap"><table class="stack-sm">
         <caption class="sr-only">${esc(CH.name)} actual spending by half-year report</caption>
         <thead><tr><th scope="col">Report</th>${SH_SEGS.map(([, l]) => `<th scope="col" class="num">${esc(l)}</th>`).join("")}<th scope="col" class="num">Actual total</th><th scope="col" class="num">vs. a year earlier</th><th scope="col" class="num">Allocated (not in total)</th></tr></thead>
-        <tbody>${ps.map((p, i) => { const y = yoy(i); return `<tr${p.id === DB.id ? ' class="hl"' : ""}><th scope="row">${esc(fmtDay(p.start))} – ${esc(fmtDay(p.end))}</th>${SH_SEGS.map(([k]) => `<td class="num">${money0(p[k])}</td>`).join("")}<td class="num"><strong>${money0(p.actual)}</strong></td><td class="num">${y == null ? "—" : `${y >= 0 ? "+" : "−"}${Math.abs(y).toFixed(1)}%`}</td><td class="num">${money0(p.allocated || 0)}</td></tr>`; }).join("")}</tbody></table></div></details>`;
+        <tbody>${ps.map((p, i) => { const y = yoy(i); return `<tr${p.id === DB.id ? ' class="hl"' : ""}><th scope="row">${esc(fmtDay(p.start))} to ${esc(fmtDay(p.end))}</th>${SH_SEGS.map(([k]) => `<td class="num">${money0(p[k])}</td>`).join("")}<td class="num"><strong>${money0(p.actual)}</strong></td><td class="num">${y == null ? "—" : `${y >= 0 ? "+" : "−"}${Math.abs(y).toFixed(1)}%`}</td><td class="num">${money0(p.allocated || 0)}</td></tr>`; }).join("")}</tbody></table></div></details>`;
     return `<div class="sh${ps.length > 8 ? " many" : ""}" style="--n:${ps.length}">
         <div class="sh-plot">
           <div class="sh-grid" aria-hidden="true">${ticks.map((t) => `<span style="bottom:${(t / top * 100).toFixed(2)}%"><em>${tickLabel(t)}</em></span>`).join("")}</div>
@@ -2137,7 +2137,7 @@
     const pFirst = h.periods[0], pLast = h.periods[last];
     const prevYear = h.periods[last - 2];
     const kpis = `<div class="grid kpis small sh-kpis">
-        ${kpi(`Latest report · ${esc(halfLabel(pLast))}`, compact(pLast.actual), `actual spending, ${esc(fmtDay(pLast.start))} – ${esc(fmtDay(pLast.end))}`)}
+        ${kpi(`Latest report · ${esc(halfLabel(pLast))}`, compact(pLast.actual), `actual spending, ${esc(fmtDay(pLast.start))} to ${esc(fmtDay(pLast.end))}`)}
         ${prevYear ? kpi("Vs. a year earlier", chgShort(pLast.actual, prevYear.actual), `same half, ${esc(halfLabel(prevYear))}`) : ""}
         ${kpi(`Since ${esc(halfLabel(pFirst))}`, chgShort(pLast.actual, pFirst.actual), `${h.periods.length} reports · not adjusted for inflation`)}
         ${kpi("Share spent on pay", pctf(pLast.ps / pLast.actual), `${inTen(pLast.ps / pLast.actual)} dollars went to salaries · ${pctf(pFirst.ps / pFirst.actual)} in ${esc(halfLabel(pFirst))}`)}
@@ -2164,7 +2164,7 @@
         <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.y.fy)}${r.y.kind === "requested" ? ` <span class="summary">(requested)</span>` : ""}</th><td class="num">${money0(r.ap)}</td><td class="num">${r.spent != null ? money0(r.spent) : `<span class="summary">${r.y.start > h.periods[h.periods.length - 1].end ? "not yet" : "no report on file"}</span>`}</td><td class="num">${r.spent != null ? pctf(r.spent / r.ap) : "—"}</td>
           <td class="bh-bars" aria-hidden="true"><span class="bh-ap" style="width:${(r.ap / max * 100).toFixed(1)}%"></span>${r.spent != null ? `<span class="bh-sp" style="width:${(r.spent / max * 100).toFixed(1)}%"></span>` : ""}</td></tr>`).join("")}</tbody></table></div>
       <div class="legend"><span><i class="bh-ap"></i>Appropriated</span><span><i class="bh-sp"></i>Spent</span></div>
-      <p class="summary">Appropriations come from each year's Executive Budget presentation on the Legislature (NYS Division of the Budget); a year marked requested is the Legislature's request, because the enacted figure wasn't in a later document we could read. Spent adds the two half-year expenditure reports that make up the fiscal year (April–September and October–March). Unspent appropriations can be carried into later years, so a share under 100% isn't money returned. <a href="${escUrl(B.sources["FY 2027"])}" target="_blank" rel="noopener">FY 2027 Executive Budget</a></p>
+      <p class="summary">Appropriations come from each year's Executive Budget presentation on the Legislature (NYS Division of the Budget); a year marked requested is the Legislature's request, because the enacted figure wasn't in a later document we could read. Spent adds the two half-year expenditure reports that make up the fiscal year (April-September and October-March). Unspent appropriations can be carried into later years, so a share under 100% isn't money returned. <a href="${escUrl(B.sources["FY 2027"])}" target="_blank" rel="noopener">FY 2027 Executive Budget</a></p>
     </section>`;
   }
   function chambersCard() {
@@ -2387,7 +2387,7 @@
       </div>
       <div class="table-wrap" style="margin-top:12px"><table>
         <thead><tr><th>Travel dates</th><th>Destination</th><th>Purpose</th>${cols.map(({ c }) => `<th class="num">${esc(c)}</th>`).join("")}${hasMiles ? `<th class="num" title="Mileage reimbursement ÷ IRS rate on the trip's start date">≈ Miles</th>` : ""}<th class="num">Total</th></tr></thead>
-        <tbody>${sorted.map((t) => `<tr><td class="nowrap">${fmtDate(t.begin)}${t.end && t.end !== t.begin ? ` – ${fmtDate(t.end)}` : ""}</td><td>${esc(t.dest)}</td><td>${esc(titleCase(t.purpose))}</td>
+        <tbody>${sorted.map((t) => `<tr><td class="nowrap">${fmtDate(t.begin)}${t.end && t.end !== t.begin ? ` to ${fmtDate(t.end)}` : ""}</td><td>${esc(t.dest)}</td><td>${esc(titleCase(t.purpose))}</td>
           ${cols.map(({ i }) => `<td class="num">${t.amounts[i] ? money(t.amounts[i]) : ""}</td>`).join("")}${hasMiles ? `<td class="num">${tripMiles(t) ? int.format(Math.round(tripMiles(t))) : ""}</td>` : ""}<td class="num"><strong>${money(t.total)}</strong></td></tr>`).join("")}</tbody>
       </table></div>
       <p class="summary">From the Senate's member travel detail file; each trip is matched to its voucher in the expenditure report by check date and amount. Miles are recovered from the mileage reimbursement at the IRS rate in effect on the trip's start date. <a href="${buildHash("about", {})}">Travel rules on the About page ${I.r}</a></p>
@@ -2538,22 +2538,22 @@
     { key: "intern", label: "Interns and fellows", re: /INTERN|FELLOW/, what: "Students and early-career fellows, usually part-time or seasonal.", src: [] },
     { key: "leadership", label: "Chief of staff and senior advisors", re: /CHIEF OF STAFF|EXECUTIVE DIRECTOR|SENIOR ADVISOR|SR\.? ADVISOR|SPECIAL ADVISOR|^ADVISOR$|PRINCIPAL/,
       what: "Runs the office across Albany and the district: manages daily operations and the communications, community, legislative and scheduling staff, handles hiring and personnel, works with the legislative director on policy and budget negotiations, is the member's main link to the conference leadership, the other house, the Governor's office and state agencies, and advises the member on priorities and votes.",
-      src: [["Senate office (Hauppauge), Chief of Staff, posted $90,000–$95,000 (Nov 2026)", SJ(228942)], ["Sen. Kavanagh, Chief of Staff (2020)", "https://www.nysenate.gov/newsroom/articles/2020/brian-kavanagh/were-hiring-two-positions-chief-staff-legislative-director"]] },
+      src: [["Senate office (Hauppauge), Chief of Staff, posted $90,000-$95,000 (Nov 2026)", SJ(228942)], ["Sen. Kavanagh, Chief of Staff (2020)", "https://www.nysenate.gov/newsroom/articles/2020/brian-kavanagh/were-hiring-two-positions-chief-staff-legislative-director"]] },
     { key: "communications", label: "Communications and press", re: /COMMUNICATION|PRESS|MEDIA|DIGITAL|SPEECH|WRITER|SOCIAL|CONTENT|GRAPHIC|PUBLIC INFORMATION|PUBLIC RELATIONS|PUBLIC AFFAIRS/,
       what: "Writes press releases, statements, op-eds and speeches; runs social media, the e-newsletter and the member's web page; handles reporters and sets up interviews. Directors set the communications plan, including the yearly mail plan.",
       src: [["Sen. Ramos, Communications Director", SJ(201100)], ["Senate office, Communications Director", SJ(186610)]] },
     { key: "legislative", label: "Legislative and policy", re: /LEGISLAT|POLICY|COUNSEL|ATTORNEY|RESEARCH|ANALYST|BUDGET|COMMITTEE/,
-      what: "Moves the member's bills, budget and policy agenda: researches issues, drafts and analyzes bills and memos, builds coalitions and meets with advocates and officials. Directors set strategy and manage the aides. Much of the work is in Albany during the January–June session.",
-      src: [["Sen. Kavanagh, Legislative Director (2020)", "https://www.nysenate.gov/newsroom/articles/2020/brian-kavanagh/were-hiring-two-positions-chief-staff-legislative-director"], ["Assembly office, Legislative Director, posted $45,000–$55,000", SJ(197799)], ["Asm. Valdez, Legislative Aide", "https://assembly.state.ny.us/mem/Claire-Valdez/story/113656"]] },
+      what: "Moves the member's bills, budget and policy agenda: researches issues, drafts and analyzes bills and memos, builds coalitions and meets with advocates and officials. Directors set strategy and manage the aides. Much of the work is in Albany during the January-June session.",
+      src: [["Sen. Kavanagh, Legislative Director (2020)", "https://www.nysenate.gov/newsroom/articles/2020/brian-kavanagh/were-hiring-two-positions-chief-staff-legislative-director"], ["Assembly office, Legislative Director, posted $45,000-$55,000", SJ(197799)], ["Asm. Valdez, Legislative Aide", "https://assembly.state.ny.us/mem/Claire-Valdez/story/113656"]] },
     { key: "constituent", label: "Constituent services and community", re: /CONSTITUENT|CONSTNT|CONST\. SERV|COMMUNITY|OUTREACH|CASE ?WORK|LIAISON|NEIGHBORHOOD|ENGAGEMENT|CIVIC|FIELD REP|HOUSING SPECIALIST/,
       what: "Casework and community work: takes requests by phone, email and walk-in, works with government agencies and nonprofits to solve constituents' problems (unemployment claims, housing, social services), represents the member at community board and neighborhood meetings, and runs events. Directors assign and supervise caseloads.",
-      src: [["Sen. Gonzalez, Community Liaison, posted $60,000–$65,000", SJ(210628)], ["Sen. Ramos, Constituent Services Liaison, posted $40,000–$45,000", SJ(208576)], ["Sen. Gonzalez, Director of Constituent Services", SJ(210635)], ["Assembly office, Community Liaison", SJ(198029)]] },
+      src: [["Sen. Gonzalez, Community Liaison, posted $60,000-$65,000", SJ(210628)], ["Sen. Ramos, Constituent Services Liaison, posted $40,000-$45,000", SJ(208576)], ["Sen. Gonzalez, Director of Constituent Services", SJ(210635)], ["Assembly office, Community Liaison", SJ(198029)]] },
     { key: "district", label: "District office and operations", re: /DISTRICT|DIST OFF|OPERATION|OPTNS|OFFICE MANAGER|OFFICE DIRECTOR|ADMINISTRATOR|DIRECTOR OF ADMINISTRATION/,
       what: "Runs the district office or the office's operations: day-to-day systems and procedures, staff in the district, and the link to the Albany office, working in tandem with the chief of staff.",
       src: [["Assembly office, Chief of Staff (works with the District Director)", SJ(175558)]] },
     { key: "admin", label: "Scheduling and administration", re: /SCHEDUL|ASSISTANT|SECRETARY|CLERK|RECEPTION|ADMINISTRATIVE|CORRESP|OFFICE AIDE|AIDE|DRIVER|COORDINATOR|STAFF|PROJECT/,
       what: "Keeps the member's calendar and confirms meetings, screens calls and mail, books travel and does the paperwork, reconciles invoices and orders supplies.",
-      src: [["Senate, Administrative Assistant (Albany), posted $50,000–$55,000", "https://emprego.com/jobs/administrative-assistant-eb05d682-d529-4d2e-95e3-7a5b5fbe3c08"], ["Assembly office, Executive Assistant & Scheduler", SJ(191718)], ["Assembly office, Special Assistant (scheduling)", SJ(167639)]] },
+      src: [["Senate, Administrative Assistant (Albany), posted $50,000-$55,000", "https://emprego.com/jobs/administrative-assistant-eb05d682-d529-4d2e-95e3-7a5b5fbe3c08"], ["Assembly office, Executive Assistant & Scheduler", SJ(191718)], ["Assembly office, Special Assistant (scheduling)", SJ(167639)]] },
   ];
   const OTHER_ROLE = { key: "other", label: "Other titles", what: "Titles that don't fit one family, such as special projects or economic development." };
   function roleOf(title) {
@@ -2650,7 +2650,7 @@
           <td><a href="${buildHash("records", { payee: payees[x.p] })}">${highlight(payees[x.p], tokens)}</a></td>
           <td>${highlight(titleCase(x.titles), tokens)}${units[x.u].kind === "member" ? (() => { const r = roleOf(x.titles); return r.key === "member" ? "" : `<br><span class="role-chip" title="${esc(r.what || "")}">${esc(r.label)}</span>`; })() : ""}</td>
           <td><a href="${unitHref(x.u)}">${highlight(units[x.u].name, tokens)}</a></td>
-          <td class="nowrap mono">${x.basis === "lump" ? `check ${esc(x.to)}` : `${esc(x.from)} – ${esc(x.to)}`}</td>
+          <td class="nowrap mono">${x.basis === "lump" ? `check ${esc(x.to)}` : `${esc(x.from)} to ${esc(x.to)}`}</td>
           <td class="num"${x.basis === "lump" ? ` title="${esc(salaryTip(x))}"` : ""}>${x.basis === "lump" ? "≈" : ""}${int.format(x.days)}</td>
           <td class="num">${money(x.paid)}</td>
           <td class="num"><strong>${money0(x.annual)}</strong></td>${CH.id === "senate" ? nowCell(pr, payees[x.p], units[x.u].name) : ""}</tr>`).join("") : `<tr><td colspan="8" class="empty">No one matches.</td></tr>`}</tbody>
@@ -2697,7 +2697,7 @@
 
     app.innerHTML = `
       <h1>Payees</h1>
-      <p class="lede">Everyone the ${esc(CH.name)} paid this period — vendors for operations, people on payroll, and travel reimbursements — combined across all members and offices. Allocated costs are excluded.</p>
+      <p class="lede">Everyone the ${esc(CH.name)} paid this period: vendors for operations, people on payroll, and travel reimbursements, combined across all members and offices. Allocated costs are excluded.</p>
       ${VENDOR_DONORS && VENDOR_DONORS.matches.length ? `<p><a class="btn" href="${buildHash("vendors", {})}">Vendors that also donated to legislative campaigns (${VENDOR_DONORS.matches.length}) ${I.r}</a></p>` : ""}
       <div class="filters">
         <label class="wide">Search payees<input type="search" id="pq" value="${esc(state.q)}" placeholder="e.g. national grid, smith"></label>
@@ -2757,7 +2757,7 @@
     if (c.dataset.v != null) return { n: Number(c.dataset.v) };
     const t = c.textContent.replace(/\s+/g, " ").trim();
     if (!t || t === "—") return { e: true };
-    const m = t.replace(/[−–]/g, "-").match(/^([-+]?)#?\$?(\d[\d,]*\.?\d*|\.\d+)\s*([KkMmBb%])?(?![\w])/);
+    const m = t.replace(/[−-]/g, "-").match(/^([-+]?)#?\$?(\d[\d,]*\.?\d*|\.\d+)\s*([KkMmBb%])?(?![\w])/);
     if (m && !/^\d{1,2}\/\d/.test(t)) { let n = parseFloat(m[2].replace(/,/g, "")); const mul = { k: 1e3, m: 1e6, b: 1e9 }[(m[3] || "").toLowerCase()]; if (mul) n *= mul; return { n: m[1] === "-" ? -n : n }; }
     if (/[A-Za-z]{3}/.test(t) && /\d{4}/.test(t) && t.length < 24) { const d = Date.parse(t); if (!isNaN(d)) return { n: d, date: true }; }
     return { s: t };
@@ -3052,7 +3052,7 @@
       ${scale.colors.map((c, i) => {
         const lo = i === 0 ? null : scale.breaks[i - 1], hi = i === scale.colors.length - 1 ? null : scale.breaks[i];
         const f = (v) => metric.diverging ? `${v >= 0 ? "+" : "−"}${chartMoney(Math.abs(v))}` : (metric.fmt ? metric.fmt(Math.round(v)) : chartMoney(v));
-        const label = lo == null ? `under ${f(hi)}` : hi == null ? `${f(lo)}+` : `${f(lo)} – ${f(hi)}`;
+        const label = lo == null ? `under ${f(hi)}` : hi == null ? `${f(lo)}+` : `${f(lo)} to ${f(hi)}`;
         return `<span><i style="background:${c}"></i>${label}</span>`;
       }).join("")}
       <span><i style="background:var(--map-none)"></i>No data this period</span></div>` : "";
@@ -3319,11 +3319,11 @@
       </section>
       <section class="card"><h2>Reports included</h2><div class="table-wrap"><table>
         <thead><tr><th>Chamber</th><th>Period</th><th>Source file</th><th class="num">Lines</th><th class="num">Actual spending</th><th class="num">Allocated</th></tr></thead>
-        <tbody>${CHAMBERS.map((c) => c.periods.map((pm) => `<tr><td>${esc(c.name)}</td><td>${fmtDate(pm.start)} – ${fmtDate(pm.end)}</td><td class="mono">${esc(pm.sourceFile)}</td><td class="num">${int.format(pm.rowCount)}</td><td class="num">${money(pm.totalActual)}</td><td class="num">${money(pm.totalAllocated)}</td></tr>`).join("")).join("")}</tbody>
+        <tbody>${CHAMBERS.map((c) => c.periods.map((pm) => `<tr><td>${esc(c.name)}</td><td>${fmtDate(pm.start)} to ${fmtDate(pm.end)}</td><td class="mono">${esc(pm.sourceFile)}</td><td class="num">${int.format(pm.rowCount)}</td><td class="num">${money(pm.totalActual)}</td><td class="num">${money(pm.totalAllocated)}</td></tr>`).join("")).join("")}</tbody>
       </table></div></section>
       <div class="callout"><strong>Allocated costs are not actual spending.</strong> ${allocatedNote} This site keeps them separate from "actual" totals.</div>
       <section class="card"><h2>${esc(CH.name)} expense types (${esc(periodName(DB))})</h2><dl class="glossary">
-        ${types.map((t) => `<dt>${esc(t.code)}</dt><dd>${esc(t.label)} — ${int.format(meta.typeCounts[t.code] || 0)} lines${t.allocated ? " (allocated, informational)" : ""}</dd>`).join("")}
+        ${types.map((t) => `<dt>${esc(t.code)}</dt><dd>${esc(t.label)}: ${int.format(meta.typeCounts[t.code] || 0)} lines${t.allocated ? " (allocated, informational)" : ""}</dd>`).join("")}
       </dl></section>
       <section class="card"><h2>${esc(CH.name)} pay status codes</h2><p>Shown on payroll lines${isA ? "; reflects each employee's payroll type as of the end of the period" : ""}.</p><dl class="glossary">
         ${Object.entries(meta.statusLabels).map(([c, l]) => `<dt>${esc(c)}</dt><dd>${esc(l)}</dd>`).join("")}
@@ -3344,10 +3344,10 @@
       </ul></section>
       <section class="card"><h2>Members: terms, the 2026 election, offices and posts</h2><ul>
         <li><strong>Terms.</strong> Assembly members and senators serve two-year terms; every seat was on the November 3, 2026 ballot for the term starting January 1, 2027. "In current district since" is Ballotpedia's assumed-office date for the current district number, so members who served before the 2022 redistricting can show 2023.</li>
-        <li><strong>Senate payroll history.</strong> Every Senate biweekly payroll report published as a spreadsheet on <a href="https://www.nysenate.gov/open-data" target="_blank" rel="noopener">nysenate.gov/open-data</a>: 416 reports, pay periods ending Sep 15, 2010 to Nov 4, 2026 (earlier 2009–2010 reports have no spreadsheet). Each lists every employee's office, title, pay type and biweekly or hourly rate; members' own pay isn't in them. The Salaries page shows each person's rate on the latest report next to the estimate from the expenditure report, and links to their full history. A few reports are missing from the Senate's archive (for example the pay period ending Feb 26, 2025).</li>
+        <li><strong>Senate payroll history.</strong> Every Senate biweekly payroll report published as a spreadsheet on <a href="https://www.nysenate.gov/open-data" target="_blank" rel="noopener">nysenate.gov/open-data</a>: 416 reports, pay periods ending Sep 15, 2010 to Nov 4, 2026 (earlier 2009-2010 reports have no spreadsheet). Each lists every employee's office, title, pay type and biweekly or hourly rate; members' own pay isn't in them. The Salaries page shows each person's rate on the latest report next to the estimate from the expenditure report, and links to their full history. A few reports are missing from the Senate's archive (for example the pay period ending Feb 26, 2025).</li>
         <li><strong>2026 election.</strong> November 3 outcomes come from the <a href="https://nyenr.elections.ny.gov/" target="_blank" rel="noopener">NYS Board of Elections unofficial election-night results</a> (as of Nov 12, 2026, 7:26 PM), with every candidate's combined votes across party lines. A member is "Re-elected" or "Lost" when the margin is at least 2 points of the ballots cast, or 5 points while election districts are still unreported (the State Board notes that many Westchester emergency ballots are not yet scanned); closer races are "Not yet decided". Retirements, runs for other office and June primary losses come from Wikipedia, City &amp; State (Nov 4, 2026) and Greenberg Traurig's November 2026 update. All results are unofficial until certified.</li>
         <li><strong>Offices and contacts</strong> (district office, district and Albany phones, email) come from the state's GIS district layers.</li>
-        <li><strong>Posts</strong> are current 2025–2026 leadership, committee and caucus posts (Assembly: nyassembly.gov committee list and Wikipedia; Senate: Wikipedia). Where a post directs a central office in the reports (e.g. Ways and Means chair → Ways and Means Committee), that office is linked from the member's page. "Staff also paid by other offices" lists people on a member's payroll who were also paid by another office in the same report.</li>
+        <li><strong>Posts</strong> are current 2025-2026 leadership, committee and caucus posts (Assembly: nyassembly.gov committee list and Wikipedia; Senate: Wikipedia). Where a post directs a central office in the reports (e.g. Ways and Means chair → Ways and Means Committee), that office is linked from the member's page. "Staff also paid by other offices" lists people on a member's payroll who were also paid by another office in the same report.</li>
       </ul></section>
       <section class="card" id="travel-rules"><h2>Travel rules and benchmarks</h2>
         <p>The Legislature sets its own travel rules; the Comptroller's travel manual for state agencies is shown here as a point of comparison, not as the rule legislators are held to.</p>
@@ -3362,7 +3362,7 @@
       <section class="card"><h2>Sources</h2><ul>
         <li>Assembly expenditure reports: <a href="https://assembly.ny.gov/expenditure/" target="_blank" rel="noopener">assembly.ny.gov/expenditure</a></li>
         <li>Senate expenditure reports: <a href="https://www.nysenate.gov/open-data" target="_blank" rel="noopener">nysenate.gov/open-data</a></li>
-        <li>District boundaries, member names and party: NYS ITS Geospatial Services — <a href="https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Assembly_Districts/MapServer" target="_blank" rel="noopener">Assembly Districts</a>, <a href="https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Senate_Districts/MapServer" target="_blank" rel="noopener">Senate Districts</a></li>
+        <li>District boundaries, member names and party: NYS ITS Geospatial Services, <a href="https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Assembly_Districts/MapServer" target="_blank" rel="noopener">Assembly Districts</a>, <a href="https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Senate_Districts/MapServer" target="_blank" rel="noopener">Senate Districts</a></li>
       </ul><p>This is an independent presentation of public records and is not affiliated with or endorsed by the New York State Assembly or Senate.</p></section>
     </div>`;
   }
@@ -3380,7 +3380,7 @@
       ["releases", "Adopt a privacy release form and keep it on file before contacting any agency about a person's case"],
       ["standards", "Publish the response standards (below) to staff and hold the office to them"],
     ] },
-    { id: "p90", title: "Days 30–90: show up across the whole district", items: [
+    { id: "p90", title: "Days 30-90: show up across the whole district", items: [
       ["rotation", "Set a fixed mobile-office rotation that reaches every part of the district, including evenings and Saturdays"],
       ["towns", "Meet each town or city clerk and supervisor's office to set up warm handoffs for local problems"],
       ["anchors", "Book recurring hours at libraries, senior centers and veterans' posts"],
@@ -3601,8 +3601,8 @@
     }, 0);
 
     const kpis = [
-      g && g.pop ? kpi("Residents", int.format(g.pop), "Census ACS 2020–24") : "",
-      g && g.income ? kpi("Median household income", money0(g.income), "Census ACS 2020–24") : "",
+      g && g.pop ? kpi("Residents", int.format(g.pop), "Census ACS 2020-24") : "",
+      g && g.income ? kpi("Median household income", money0(g.income), "Census ACS 2020-24") : "",
       g && g.poverty && g.poverty[1] ? kpi("Below the poverty line", pctf(g.poverty[0] / g.poverty[1]), `${int.format(g.poverty[0])} residents`) : "",
       e ? kpi("Registered voters", int.format(e.total), `as of ${esc(fmtDay(ENROLL[CH.id].asOf))}`) : "",
       s ? kpi("Office spending", money0(s.actual), `${esc(periodName(DB))} · ${int.format(s.staffCount)} people paid`) : "",
@@ -3742,7 +3742,7 @@
     const next = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
     b.innerHTML = `${THEME_ICON[t]}<span class="theme-label">${t === "auto" ? "Auto" : t === "light" ? "Light" : "Dark"}</span>`;
     b.setAttribute("aria-label", `Color theme: ${THEME_NAME[t]}. Switch to ${next}.`);
-    b.title = `Theme: ${THEME_NAME[t]} — click for ${next}`;
+    b.title = `Theme: ${THEME_NAME[t]}. Click for ${next}`;
   }
   /* Main menu: grouped dropdowns on wide screens, one Menu panel on phones. */
   function closeMenus(except) {
@@ -3930,7 +3930,7 @@
     if (view === "unit" || view === "district") {
       const heads = [...app.querySelectorAll("section.card > .card-head h2")].filter((h) => h.textContent.trim());
       if (heads.length > 5) {
-        const short = (t) => t.replace(/,? \d{4}(–\d{2,4})?( session)?$/, "").replace(/^Who lobbied .*/, "Lobbying").replace(/^Campaign money.*/, "Campaign money").replace(/^Outside money.*/, "Outside money").replace(/^(District \d+|Senate District \d+|Assembly District \d+) and its neighbors$/, "Map");
+        const short = (t) => t.replace(/,? \d{4}(-\d{2,4})?( session)?$/, "").replace(/^Who lobbied .*/, "Lobbying").replace(/^Campaign money.*/, "Campaign money").replace(/^Outside money.*/, "Outside money").replace(/^(District \d+|Senate District \d+|Assembly District \d+) and its neighbors$/, "Map");
         const nav = document.createElement("nav");
         nav.className = "jumpbar"; nav.setAttribute("aria-label", "On this page");
         nav.innerHTML = `<span class="jb-label">On this page</span>` + heads.map((h, i) => `<button type="button" data-i="${i}">${esc(short(h.textContent.trim()))}</button>`).join("");
@@ -4010,7 +4010,7 @@
     if (sel.dataset.chamber !== CH.id) {
       sel.innerHTML = list.map(({ pm, chambers }) => {
         const only = chambers.length < CHAMBERS.length ? ` (${chambers.map((c) => c.name).join(", ")})` : "";
-        return `<option value="${esc(pm.id)}">${esc(`${fmtShort(pm.start)} – ${fmtShort(pm.end)}`)}${esc(only)}</option>`;
+        return `<option value="${esc(pm.id)}">${esc(`${fmtShort(pm.start)} to ${fmtShort(pm.end)}`)}${esc(only)}</option>`;
       }).join("");
       sel.dataset.chamber = CH.id;
     }
