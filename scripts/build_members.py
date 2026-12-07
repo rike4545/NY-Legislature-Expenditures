@@ -247,7 +247,12 @@ def attach_boe(chamber: str, out: dict, by_district: dict) -> None:
 
 
 if __name__ == "__main__":
+    import subprocess
+    import sys
+
     for c in ("assembly", "senate"):
         build(c)
+        # Headshots are resolved from each member's official NYS profile page.
+        subprocess.run([sys.executable, str(ROOT / "scripts/build_headshots.py"), "--chamber", c], check=True)
     src = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/elections/sources.csv", encoding="utf-8"))}
     (ROOT / "data/election_sources.json").write_text(json.dumps(src, ensure_ascii=False, indent=1))
