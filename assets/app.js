@@ -463,8 +463,9 @@
     radii.forEach((r, i) => { const n = counts[i]; for (let j = 0; j < n; j++) { const a = Math.PI - (n === 1 ? Math.PI / 2 : (j / (n - 1)) * Math.PI); pts.push({ a, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }); } });
     pts.sort((p, q) => q.a - p.a || p.y - q.y);
     const rad = Math.min(5.6, (r1 - r0) / rows * 0.42, Math.PI * r0 / (counts[0] || 1) * 0.42);
-    return `<figure class="hemi"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
-      ${pts.map((pt, i) => { const c = cells[i]; return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${rad.toFixed(2)}" class="seat p${c.k[0]}${c.k.endsWith("?") ? " close" : ""}"><title>${esc(c.t)}</title></circle>`; }).join("")}
+    const isAfter = label.startsWith("2026 election");
+    return `<figure class="hemi ${isAfter ? "hemi-after" : "hemi-before"}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+      ${pts.map((pt, i) => { const c = cells[i]; const flips = c.from && c.from !== c.k[0] && "DR".includes(c.from) && "DR".includes(c.k[0]); const flipClass = flips ? ` flip-${c.from.toLowerCase()}-${c.k[0].toLowerCase()}` : ""; return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${rad.toFixed(2)}" class="seat p${c.k[0]}${c.k.endsWith("?") ? " close" : ""}${flipClass}"${flips ? ` style="--seat-index:${i}"` : ""}><title>${esc(c.t)}</title></circle>`; }).join("")}
       <text x="${cx}" y="${cy - 18}" class="hemi-big">${esc(center[0])}</text><text x="${cx}" y="${cy - 2}" class="hemi-small">${esc(center[1])}</text>
     </svg><figcaption>${esc(label.split(":")[0])}</figcaption></figure>`;
   }
@@ -474,11 +475,11 @@
     const PN = { D: "Democratic", R: "Republican", O: "Other", V: "Vacant" };
     const order = { D: 0, "D?": 1, O: 2, V: 3, "R?": 4, R: 5 };
     const describeSeats = (cells) => { const counts = {}; for (const c of cells) counts[c.k] = (counts[c.k] || 0) + 1; return Object.keys(order).filter((k) => counts[k]).map((k) => `${counts[k]} ${k.endsWith("?") ? PN[k[0]] + " leading, not yet decided" : PN[k]}`).join(", "); };
-    return `<section class="card makeup"><div class="card-head"><h2>Party makeup, now and after the election</h2><span class="summary">one dot per seat · after = leader in the State Board's unofficial count, ${esc(MAKEUP[chs[0].id].asOf)}</span></div>
+    return `<section class="card makeup"><div class="card-head"><h2>Party makeup: before the election and the 2026 result</h2><span class="summary">one dot per seat · unofficial State Board count through ${esc(MAKEUP[chs[0].id].asOf)}</span></div>
       <div class="makeup-grid">${chs.map((c) => {
         const m = MAKEUP[c.id];
         const now = m.districts.map((r) => ({ k: r[1], t: `${c.abbr} ${r[0]}: ${PN[r[1]]}` })).sort((a, b) => order[a.k] - order[b.k]);
-        const after = m.districts.map((r) => ({ k: r[3] ? r[2] : r[2] + "?", t: `${c.abbr} ${r[0]}: ${r[5]} (${PN[r[2]] || r[2]})${r[3] ? "" : `, leads by ${r[4]} pts, not yet decided`}${r[1] !== r[2] && r[1] !== "V" ? ", would change party" : ""}` })).sort((a, b) => order[a.k] - order[b.k]);
+        const after = m.districts.map((r) => ({ k: r[3] ? r[2] : r[2] + "?", from: r[1], t: `${c.abbr} ${r[0]}: ${r[5]} (${PN[r[2]] || r[2]})${r[3] ? "" : `, leads by ${r[4]} pts, not yet decided`}${r[1] !== r[2] && r[1] !== "V" ? ", would change party" : ""}` })).sort((a, b) => order[a.k] - order[b.k]);
         const cnt = (arr, k) => arr.filter((x) => x.k === k).length;
         const flips = m.districts.filter((r) => r[1] !== r[2] && "DR".includes(r[1]));
         const toD = flips.filter((r) => r[2] === "D").length, toR = flips.filter((r) => r[2] === "R").length;
@@ -486,13 +487,13 @@
         const dNow = cnt(now, "D"), rNow = cnt(now, "R"), dA = cnt(after, "D") + cnt(after, "D?"), rA = cnt(after, "R") + cnt(after, "R?");
         return `<div class="makeupchamber"><h3>${esc(c.title || c.name)} <span class="summary">${m.seats} seats · ${m.majority} for a majority</span></h3>
           <div class="hemis">
-            ${hemicycle(now, rows, m.majority, `Now, 2025-26: ${describeSeats(now)}. ${m.majority} seats make a majority.`, [`${dNow}-${rNow}`, "D-R"])}
-            ${hemicycle(after, rows, m.majority, `After Nov 3, unofficial: ${describeSeats(after)}. ${m.majority} seats make a majority.`, [`${dA}-${rA}`, "D-R incl. leading"])}
+            ${hemicycle(now, rows, m.majority, `Before Nov. 3, 2026: ${describeSeats(now)}. ${m.majority} seats make a majority.`, [`${dNow}-${rNow}`, "D-R"])}
+            ${hemicycle(after, rows, m.majority, `2026 election count: ${describeSeats(after)}. ${m.majority} seats make a majority.`, [`${dA}-${rA}`, "D-R incl. leading"])}
           </div>
-          <p class="makeup-sum"><span class="pd">Democrats ${dNow} → ${cnt(after, "D")}${cnt(after, "D?") ? ` + ${cnt(after, "D?")} leading` : ""}</span> · <span class="pr">Republicans ${rNow} → ${cnt(after, "R")}${cnt(after, "R?") ? ` + ${cnt(after, "R?")} leading` : ""}</span>${cnt(now, "V") ? ` · ${cnt(now, "V")} vacant now` : ""} · ${flips.length} seats change party (${toD} to D, ${toR} to R)</p></div>`;
+          <p class="makeup-sum"><span class="pd">Democrats ${dNow} → ${cnt(after, "D")}${cnt(after, "D?") ? ` + ${cnt(after, "D?")} leading` : ""}</span> · <span class="pr">Republicans ${rNow} → ${cnt(after, "R")}${cnt(after, "R?") ? ` + ${cnt(after, "R?")} leading` : ""}</span>${cnt(now, "V") ? ` · ${cnt(now, "V")} vacant before the election` : ""} · ${flips.length} seats change party (${toD} to D, ${toR} to R)</p></div>`;
       }).join("")}</div>
       <div class="legend"><span><svg class="lg" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" class="seat pD"/></svg>Democratic</span><span><svg class="lg" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" class="seat pR"/></svg>Republican</span><span><svg class="lg" viewBox="0 0 24 12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" class="seat pD close"/><circle cx="18" cy="6" r="4.4" class="seat pR close"/></svg>Leading, not yet decided</span><span><svg class="lg" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" class="seat pV"/></svg>Vacant</span></div>
-      <p class="summary">Party is the first ballot line of the member or leading candidate (most also ran on the Working Families or Conservative line). "Not yet decided" uses the same rule as the member pages: a lead under 2 points of ballots cast, or under 5 points while election districts are still out. Unofficial until certified. Hover a seat for its district.</p>
+      <p class="summary">Before = the sitting-member roster heading into the Nov. 3 election. 2026 = the leading candidate's first ballot line in the State Board's unofficial count; an outlined dot is a lead not yet treated as decided (under 2 points, or under 5 points while election districts remain outstanding). Results are not certified. Changed-party seats animate in sequence; hover a seat for its district.</p>
     </section>`;
   }
 
