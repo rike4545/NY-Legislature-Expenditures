@@ -2353,7 +2353,7 @@
       ${s.kind === "member" && memberInfo(s).district ? campaignCard(memberInfo(s).district, displayName(s)) + lobbyingCard(memberInfo(s).district) : ""}
       ${CH.id === "senate" ? officeReportsCard(payroll(), s.name) + officeYearsCard(payroll(), s.name) : ""}
 
-      <section class="card"><div class="card-head"><h2>M&amp;O + travel by month</h2><span class="summary">by voucher date · click a month for its records</span></div>
+      <section class="card" id="district-monthly"><div class="card-head"><h2>M&amp;O + travel by month</h2><span class="summary">by voucher date · click a month for its records</span></div>
         ${columns(monthlyFor(DB, s.id).map((m) => ({ ...m, href: buildHash("records", { unit: s.id, month: m.key }) })))}</section>
 
       <section class="card">
@@ -3212,13 +3212,24 @@
 
     const picker = `<select id="dpick" aria-label="Choose a district">${DISTRICTS.map((x) => `<option value="${x.district}"${x === d ? " selected" : ""}>${CH.abbr} ${x.district} · ${esc(x.member)}</option>`).join("")}</select>`;
     const head = `
-      <div class="crumbs"><a href="${buildHash("map", {})}">${I.l} District map</a></div>
-      <div class="title-row district-head">
-        <div><h1>${esc(CH.name)} District ${d.district} ${s ? electionChip(s, true) : ""}</h1>
-          <p class="lede">${esc(d.member)}${d.party ? ` · ${esc(d.party)}` : ""}${s ? ` · <a href="${unitHref(s.id)}">member office page ${I.r}</a>` : ""}${s && (BALLOTPEDIA[CH.id] || {})[s.name] ? ` · <a href="${escUrl(BALLOTPEDIA[CH.id][s.name])}" target="_blank" rel="noopener">Ballotpedia ${I.ext}</a>` : ""} · <a href="${buildHash("sheet/" + d.district, {})}">printable fact sheet ${I.r}</a></p>
-          ${candidateCheckLink(CH.id, d.district)}</div>
-        <div class="dnav">${s ? pinBtn(s.name) : ""}<a class="btn" href="${dHref(prevD)}" aria-label="Previous district">${I.l} ${CH.abbr} ${prevD.district}</a>${picker}<a class="btn" href="${dHref(nextD)}" aria-label="Next district">${CH.abbr} ${nextD.district} ${I.r}</a></div>
+      <div class="crumbs"><a href="${buildHash("map", {})}">${I.l} All districts</a></div>
+      <section class="member-hero">
+        ${memberPortrait(s)}
+        <div class="member-hero-main">
+          <div class="member-kicker">${esc(CH.name)} · DISTRICT ${d.district}</div>
+          <h1>${esc(d.member)} ${s ? electionChip(s, true) : ""}</h1>
+          <p class="member-subline">${d.party ? `<span class="chip">${esc(d.party)}</span>` : ""}<span>${esc(CH.abbr)}-${d.district}</span><span>New York State Legislature</span></p>
+          <div class="member-links">${s ? `<a href="${unitHref(s.id)}">Office spending profile ${I.r}</a>` : ""}${s && (BALLOTPEDIA[CH.id] || {})[s.name] ? `<a href="${escUrl(BALLOTPEDIA[CH.id][s.name])}" target="_blank" rel="noopener">Ballotpedia ${I.ext}</a>` : ""}<a href="${buildHash("sheet/" + d.district, {})}">Printable fact sheet ${I.r}</a></div>
+        </div>
+        <div class="member-hero-actions">${s ? pinBtn(s.name) : ""}${candidateCheckLink(CH.id, d.district)}</div>
+      </section>
+      <div class="member-stat-strip">
+        <div><span>Reported office spending</span><strong>${money0(s.actual)}</strong><small>${esc(periodName(DB))}</small></div>
+        <div><span>Spending rank</span><strong>#${s.rank} <small>of ${members.length}</small></strong><small>Among ${esc(CH.name.toLowerCase())} offices</small></div>
+        <div><span>Staff paid</span><strong>${int.format(s.staffCount)}</strong><small>In the selected report</small></div>
+        <div><span>Monthly average</span><strong>${money0(s.perMonth)}</strong><small>Based on report period</small></div>
       </div>
+      <div class="district-toolbar"><div class="dnav"><a class="btn" href="${dHref(prevD)}" aria-label="Previous district">${I.l} ${CH.abbr} ${prevD.district}</a>${picker}<a class="btn" href="${dHref(nextD)}" aria-label="Next district">${CH.abbr} ${nextD.district} ${I.r}</a></div></div>
       ${overlapLine(d.district)}
       ${s ? plainSummary(s) : ""}`;
 
@@ -3256,32 +3267,35 @@
     const compareHref = buildHash("compare", { u: [s, ...nbrRows.filter((r) => r.x !== d).slice(0, 3).map((r) => r.u)].map((u) => u.name).join("|") });
 
     app.innerHTML = `${head}
-      <div class="map-layout">
-        <section class="card"><div class="card-head"><h2>District ${d.district} and its neighbors</h2><span class="summary">shaded by actual spending · click a neighbor</span></div>${zoomSvg}</section>
+      <nav class="profile-jump" aria-label="On this profile">
+        <a href="#district-map">District</a><a href="#district-spending">Spending</a><a href="#district-neighbors">Neighbors</a><a href="#district-history">Trends</a><a href="#district-community">Community</a><a href="#district-elections">Elections &amp; money</a>
+      </nav>
+      <div class="map-layout profile-map-layout">
+        <section class="card" id="district-map"><div class="card-head"><h2>District ${d.district} and its neighbors</h2><span class="summary">shaded by actual spending · select a neighbor</span></div>${zoomSvg}</section>
         <div>
-          <section class="card locator-card"><div class="card-head"><h2>Where it is</h2></div>${locator}</section>
-          <section class="card"><div class="card-head"><h2>How it ranks</h2><span class="summary">#${s.rank} of ${members.length}</span></div>${gauges}</section>
+          <section class="card locator-card"><div class="card-head"><h2>District location</h2></div>${locator}</section>
+          <section class="card" id="district-ranking"><div class="card-head"><h2>How it ranks</h2><span class="summary">#${s.rank} of ${members.length}</span></div>${gauges}</section>
         </div>
       </div>
       <div class="grid two">
-        <section class="card"><div class="card-head"><h2>Where the money went</h2><span class="summary">${money0(s.actual)}</span></div>
+        <section class="card" id="district-spending"><div class="card-head"><h2>Where the money went</h2><span class="summary">${money0(s.actual)}</span></div>
           <div class="stack big">${seg.map(([code, label, cls]) => { const v = Math.max(s.byType[code] || 0, 0); return v ? `<span class="${cls}" style="flex:${v}" title="${label}: ${money(v)}"></span>` : ""; }).join("")}</div>
           <div class="legend">${seg.map(([code, label, cls]) => `<span><i class="${cls}"></i>${label} ${money0(s.byType[code] || 0)} (${((s.byType[code] || 0) / s.actual * 100).toFixed(0)}%)</span>`).join("")}</div>
           <h3 class="mini" style="margin-top:14px">Top operating expenses</h3>${bars(topMo.map((v) => ({ label: titleCase(DB.descs[v.key]), value: v.total })))}</section>
-        <section class="card"><div class="card-head"><h2>Compared with neighboring districts</h2><a href="${compareHref}">Compare side by side ${I.r}</a></div>
+        <section class="card" id="district-neighbors"><div class="card-head"><h2>Compared with neighboring districts</h2><a href="${compareHref}">Compare side by side ${I.r}</a></div>
           <ul class="bars">${nbrRows.map((r) => `<li class="${r.x === d ? "me" : ""}"><span class="name"><a href="${dHref(r.x)}">${CH.abbr} ${r.x.district} · ${esc(r.x.member)}</a></span><span class="amt">${money0(r.u.actual)}</span>
             <span class="track"><span class="fill${r.x === d ? "" : " alt"}" style="width:${(r.u.actual / maxN * 100).toFixed(1)}%"></span></span></li>`).join("")}</ul></section>
-        <section class="card"><div class="card-head"><h2>Across report periods</h2>${ps ? `<span class="summary">${changeText(change(s.actual, ps.actual))}</span>` : ""}</div>
+        <section class="card" id="district-history"><div class="card-head"><h2>Across report periods</h2>${ps ? `<span class="summary">${changeText(change(s.actual, ps.actual))}</span>` : ""}</div>
           <div class="cols">${periodsBars.map((m) => `<a class="col" href="${buildHash("district/" + d.district, { p: m.key === PERIODS[0].id ? "" : m.key })}" title="${esc(m.label)}: ${money(m.total)}">
             <span class="colval">${m.total ? chartMoney(m.total) : "—"}</span><span class="colbar${m.cur ? "" : " dimbar"}" style="height:${(m.total / maxP * 100).toFixed(1)}%"></span><span class="collabel">${esc(m.label)}</span></a>`).join("")}</div></section>
         <section class="card"><div class="card-head"><h2>M&amp;O + travel by month</h2><span class="summary">click a month for its records</span></div>
           ${columns(monthlyFor(DB, s.id).map((m) => ({ ...m, href: buildHash("records", { unit: s.id, month: m.key }) })))}</section>
       </div>
-      ${demogCard(d.district, s)}
-      ${votersCard(d.district, s)}
+      <div id="district-community" class="profile-section-anchor">${demogCard(d.district, s)}
+      ${votersCard(d.district, s)}</div>
       ${districtPayrollCard(s)}
-      ${campaignCard(d.district, d.member)}
-      ${lobbyingCard(d.district)}
+      <div id="district-elections" class="profile-section-anchor">${campaignCard(d.district, d.member)}
+      ${lobbyingCard(d.district)}</div>
       <p class="summary">Neighbors are districts that share a boundary. Use ← → on your keyboard to step through districts.</p>`;
 
     app.querySelector("#dpick").addEventListener("change", (e) => { location.hash = buildHash("district/" + e.target.value, {}); });
