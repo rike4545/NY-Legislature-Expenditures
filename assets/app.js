@@ -3532,11 +3532,11 @@
   // polygon already bundled in this app. Results are cached locally for seven days.
   const NX_MUNI_CACHE = Object.create(null), NX_MUNI_LOADING = Object.create(null);
   const NX_MUNI_ENDPOINT = "https://nysgeohub.ny.gov/arcgis/rest/services/Boundaries/NYS_Civil_Boundaries/FeatureServer";
-  function nxMuniKey(d) { return `nascar-municipalities:v1:${CH.id}:${d.district}`; }
+  function nxMuniKey(d) { return `nascar-municipalities:v2:${CH.id}:${d.district}`; }
   function nxReadMuniCache(d) {
     try {
       const v = JSON.parse(localStorage.getItem(nxMuniKey(d)) || "null");
-      return v && v.savedAt && Date.now() - v.savedAt < 7 * 86400000 && Array.isArray(v.items) ? v.items : null;
+      return v && v.savedAt && Date.now() - v.savedAt < 7 * 86400000 && v.data && Array.isArray(v.data.items) ? v.data : null;
     } catch (e) { return null; }
   }
   async function nxQueryMuniLayer(d, layer) {
@@ -3576,7 +3576,7 @@
     NX_MUNI_LOADING[key] = true;
     nxLoadMunicipalities(d).then(items => {
       NX_MUNI_CACHE[key] = items;
-      try { localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), items })); } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), data: items })); } catch (e) {}
     }).catch(err => {
       NX_MUNI_CACHE[key] = { error: err && err.message ? err.message : "Municipal data unavailable" };
     }).finally(() => {
