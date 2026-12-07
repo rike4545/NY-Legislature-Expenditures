@@ -3541,7 +3541,9 @@
   }
   async function nxQueryMuniLayer(d, layer) {
     if (!d.geometry || !d.geometry.coordinates) return [];
-    const rings = d.geometry.type === "Polygon" ? d.geometry.coordinates : d.geometry.coordinates.flat();
+    const sourceRings = d.geometry.type === "Polygon" ? d.geometry.coordinates : d.geometry.coordinates.flat();
+    // GeoJSON exterior rings are counter-clockwise; ArcGIS REST polygon rings are clockwise.
+    const rings = sourceRings.map(ring => [...ring].reverse());
     const geometry = { rings, spatialReference: { wkid: 4326 } };
     const params = new URLSearchParams({
       where: "1=1", geometry: JSON.stringify(geometry), geometryType: "esriGeometryPolygon",
@@ -3558,7 +3560,7 @@
     const [places, villages] = await Promise.all([nxQueryMuniLayer(d, 6), nxQueryMuniLayer(d, 7)]);
     const clean = (rows, kind) => rows.map(x => ({
       name: String(x.NAME || "").trim(), county: String(x.COUNTY || "").trim(),
-      kind, population2020: Number(x.POP2020) || null,
+      kind: String(x.MUNI_TYPE || kind).trim(), population2020: Number(x.POP2020) || null,
       parentTown: String(x.TOWN || "").trim()
     })).filter(x => x.name && x.county);
     const all = [...clean(places, "City or town"), ...clean(villages, "Village")];
@@ -3581,6 +3583,37 @@
       delete NX_MUNI_LOADING[key];
       if (parseHash().view === "nascar") render();
     });
+  }
+
+  const NX_LOCALITY_CACHE_KEY = "nascar-locality-websites:v1";
+  let NX_LOCALITY_PROMISE = null;
+  async function nxLocalityWebsites() {
+    if (NX_LOCALITY_PROMISE) return NX_LOCALITY_PROMISE;
+    NX_LOCALITY_PROMISE = (async () => {
+      try {
+        const cached = JSON.parse(localStorage.getItem(NX_LOCALITY_CACHE_KEY) || "null");
+        if (cached && cached.savedAt && Date.now() - cached.savedAt < 30 * 86400000 && Array.isArray(cached.rows)) return cached.rows;
+      } catch (e) {}
+      const url = "https://data.ny.gov/resource/55k6-h6qq.json?$limit=2000";
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("NYS locality directory unavailable");
+      const rows = await response.json();
+      try { localStorage.setItem(NX_LOCALITY_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), rows })); } catch (e) {}
+      return rows;
+    })().catch(() => []);
+    return NX_LOCALITY_PROMISE;
+  }
+  function nxLocalityWebsite(item, rows) {
+    if (!Array.isArray(rows)) return "";
+    const wantedType = String(item.kind || "").toLowerCase();
+    const normName = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const match = rows.find(r =>
+      normName(r.county) === normName(item.county) &&
+      normName(r.type) === wantedType &&
+      normName(r.municipality) === normName(item.name) &&
+      r.website && /^https?:\/\//i.test(String(r.website))
+    );
+    return match ? String(match.website) : "";
   }
   function nxMobileKey(d) { return `nascar-mobile-rotation:v1:${CH.id}:${d.district}`; }
   function nxMobileStops(d) {
@@ -3616,6 +3649,11 @@
     const muniResult = NX_MUNI_CACHE[nxMuniKey(d)];
     const municipalities = Array.isArray(muniResult) ? muniResult : null;
     const municipalityError = muniResult && !Array.isArray(muniResult) ? muniResult.error : "";
+    const localityRows = municipalities ? (window.__nxLocalityRows || null) : null;
+    if (municipalities && !window.__nxLocalityRows && !window.__nxLocalityLoading) {
+      window.__nxLocalityLoading = true;
+      nxLocalityWebsites().then(rows => { window.__nxLocalityRows = rows; render(); }).finally(() => { window.__nxLocalityLoading = false; });
+    }
     if (!ZIPS) loadZips().then(() => { if (parseHash().view === "nascar") render(); });
     const zips = ZIPS ? Object.keys(ZIPS).filter((z) => ZIPS[z][CH.id === "senate" ? 1 : 0] === d.district).sort() : null;
     const done = nxLoad(d.district);
@@ -3651,7 +3689,8 @@
     const municipalRows = municipalities ? municipalities.map(x => {
       const key = `${x.kind}|${x.county}|${x.name}`;
       const added = plannedStops.some(p => p.key === key);
-      return `<li class="nx-muni-row"><span><strong>${esc(x.name)}</strong><span class="summary"> ${esc(x.kind)} · ${esc(x.county)} County</span></span><button class="btn small" type="button" data-nx-add-stop="${esc(key)}" data-name="${esc(x.name)}" ${added ? "disabled" : ""}>${added ? "In rotation" : "Add to rotation"}</button></li>`;
+      const website = nxLocalityWebsite(x, localityRows);
+      return `<li class="nx-muni-row"><span><strong>${esc(x.name)}</strong><span class="summary"> ${esc(x.kind)} · ${esc(x.county)} County${website ? ` · <a href="${escUrl(website)}" target="_blank" rel="noopener">Official website ${I.ext}</a>` : ""}</span></span><button class="btn small" type="button" data-nx-add-stop="${esc(key)}" data-name="${esc(x.name)}" ${added ? "disabled" : ""}>${added ? "In rotation" : "Add to rotation"}</button></li>`;
     }).join("") : "";
     const mobileRotationHtml = plannedStops.length ? `<ul class="plainlist">${plannedStops.map(p => `<li><strong>${esc(p.name)}</strong> <span class="summary">· ${esc(p.county)} County</span> <button class="btn small" type="button" data-nx-remove-stop="${esc(p.key)}">Remove</button></li>`).join("")}</ul>` : `<p class="summary">No mobile-office stops have been added in this browser yet. Add municipalities above to build a district-wide rotation; confirm an accessible venue and date before publishing.</p>`;
     const communityHtml = `<section class="card nx-community"><div class="card-head"><h2>Community footprint &amp; service network</h2><span class="summary">NYS ITS Civil Boundaries · district polygon intersection</span></div>
