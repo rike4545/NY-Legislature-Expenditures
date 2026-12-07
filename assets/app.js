@@ -3546,6 +3546,27 @@
       office: c.districtOffice || "", phone: c.districtPhone || "", email: c.email || "",
     });
     const total = NX_PHASES.reduce((a, p) => a + p.items.length, 0);
+    // A district-specific operating profile, built only from the public district data already
+    // loaded by the explorer. These are planning cues, not claims about what residents want.
+    const districtProfile = [
+      g && g.pop ? kpi("People represented", int.format(g.pop), "Census ACS 2020-24") : "",
+      zips ? kpi("ZIP codes touched", int.format(zips.length), "ZIPs may cross district lines; verify every address") : "",
+      e ? kpi("Active registered voters", int.format(e.active), `${int.format(e.total)} registered in total`) : "",
+      g && g.income != null ? kpi("Median household income", money0(g.income), "Census ACS 2020-24") : "",
+      g && g.poverty && g.poverty[1] ? kpi("Residents below poverty line", pctf(g.poverty[0] / g.poverty[1]), "Census ACS 2020-24 estimate") : "",
+      e && turnout(e) != null ? kpi("2026 turnout", pctf(turnout(e)), "Unofficial State Board of Elections count") : "",
+    ].filter(Boolean).join("");
+    const districtCues = [
+      zips && zips.length ? `Plan mobile-office coverage across all ${zips.length} ZIP codes represented in this district. ZIPs can cross district lines, so confirm the constituent's address before opening a case.` : "Confirm the district's ZIP-code coverage before publishing a mobile-office schedule.",
+      g && g.poverty && g.poverty[1] ? `Keep benefits, health coverage, unemployment, tax and housing referrals easy to find; the Census estimate places ${pctf(g.poverty[0] / g.poverty[1])} of residents below the poverty line. Treat this as a service-access indicator, not a statement of residents' policy preferences.` : "Use casework records to identify which state-agency services residents need help accessing.",
+      e ? "Use the district's enrollment and turnout baseline to plan accessible, nonpartisan listening opportunities; do not treat party enrollment as a proxy for constituent opinion." : "Establish a nonpartisan listening baseline through office hours, surveys and casework categories.",
+      local ? "District-specific community stops and recurring issues below are separately curated for this district." : "Community stops and issue priorities should be added only when verified for this district; do not copy another district's local profile.",
+    ];
+    const districtProfileHtml = `<section class="card nx-profile"><div class="card-head"><h2>District-specific operating profile</h2><span class="summary">public data · ${esc(CH.name)} District ${d.district}</span></div>
+      ${districtProfile ? `<div class="grid kpis small">${districtProfile}</div>` : ""}
+      <h3 class="mini">Planning cues for this office</h3><ul class="plainlist">${districtCues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="summary">These indicators distinguish this district's operating context. They do not establish what constituents care about; the office should publish its own anonymized casework trends and use direct listening to set policy priorities.</p>
+    </section>`;
 
     setTimeout(() => {
       const pick = app.querySelector("#nxPick");
@@ -3666,6 +3687,8 @@
         ${raceNote}
         ${contactRows ? `<h3 class="mini">Current office contacts</h3><ul class="plainlist">${contactRows}</ul>` : ""}
       </section>
+
+      ${districtProfileHtml}
 
       <section class="card nx-check"><div class="card-head"><h2>The playbook</h2><span class="summary" id="nxProgress">${done.size} of ${total} steps done</span></div>
         <div class="nx-track" aria-hidden="true"><span id="nxBar" style="width:${(done.size / total * 100).toFixed(1)}%"></span></div>
