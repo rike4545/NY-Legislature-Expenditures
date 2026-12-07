@@ -3910,11 +3910,6 @@
           <tbody>${NX_AGENCIES.map(([cat, ag, url]) => `<tr><th scope="row">${esc(cat)}</th><td><a href="${escUrl(url)}" target="_blank" rel="noopener">${esc(ag)} ${I.ext}</a></td></tr>`).join("")}</tbody></table></div>
       </section>
 
-      ${local ? `<section class="card"><h2>District ${d.district}: where to show up and what to expect</h2>
-        <div class="grid two">
-          <div><h3 class="mini">Mobile office rotation</h3><ul>${local.stops.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div><h3 class="mini">Issues likely to come up repeatedly</h3><ul>${local.issues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        </div></section>` : ""}
 
       <section class="card"><h2>ZIP codes in this district</h2>
         ${zips == null ? `<p class="summary">Loading ZIP codes…</p>` : zips.length ? `<p class="summary">${zips.length} ZIP codes with addresses in District ${d.district}. Some ZIP codes cross district lines, so confirm an address before taking a case. Use them to plan the rotation and check that every area is reached.</p><p class="nx-zips">${zips.map((z) => `<a href="${buildHash("search", { q: z })}">${z}</a>`).join(" ")}</p>` : `<p class="empty">No ZIP codes on file for this district.</p>`}
