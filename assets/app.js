@@ -3550,7 +3550,7 @@
       inSR: "4326", spatialRel: "esriSpatialRelIntersects", outFields: layer === 2 ? "NAME" : layer === 7 ? "NAME,COUNTY,TOWN,POP2020" : "NAME,COUNTY,MUNI_TYPE,POP2020",
       returnGeometry: "false", returnExceededLimitFeatures: "true", f: "json", resultRecordCount: "2000"
     });
-    const response = await fetch(`${NX_MUNI_ENDPOINT}/${layer}/query?${params}`);
+    const response = await fetch(`${NX_MUNI_ENDPOINT}/${layer}/query`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: params.toString() });
     if (!response.ok) throw new Error(`Municipal boundary service returned ${response.status}`);
     const json = await response.json();
     if (json.error) throw new Error(json.error.message || "Municipal boundary query failed");
