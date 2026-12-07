@@ -3667,7 +3667,7 @@
     // A district-specific operating profile, built only from the public district data already
     // loaded by the explorer. These are planning cues, not claims about what residents want.
     const districtProfile = [
-      d.city ? kpi("Mapped community", esc(d.city), "NYS legislative district boundary data") : "",
+      d.locality ? kpi("Mapped community", esc(d.locality), "NYS legislative district boundary data") : "",
       g && g.pop ? kpi("People represented", int.format(g.pop), "Census ACS 2020-24") : "",
       zips ? kpi("ZIP codes touched", int.format(zips.length), "ZIPs may cross district lines; verify every address") : "",
       e ? kpi("Active registered voters", int.format(e.active), `${int.format(e.total)} registered in total`) : "",
