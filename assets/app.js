@@ -3547,7 +3547,7 @@
     const geometry = { rings, spatialReference: { wkid: 4326 } };
     const params = new URLSearchParams({
       where: "1=1", geometry: JSON.stringify(geometry), geometryType: "esriGeometryPolygon",
-      inSR: "4326", spatialRel: "esriSpatialRelIntersects", outFields: "NAME,COUNTY,MUNI_TYPE,POP2020,TOWN",
+      inSR: "4326", spatialRel: "esriSpatialRelIntersects", outFields: layer === 2 ? "NAME" : layer === 7 ? "NAME,COUNTY,TOWN,POP2020" : "NAME,COUNTY,MUNI_TYPE,POP2020",
       returnGeometry: "false", returnExceededLimitFeatures: "true", f: "json", resultRecordCount: "2000"
     });
     const response = await fetch(`${NX_MUNI_ENDPOINT}/${layer}/query?${params}`);
@@ -3557,7 +3557,7 @@
     return (json.features || []).map(x => x.attributes || {});
   }
   async function nxLoadMunicipalities(d) {
-    const [places, villages] = await Promise.all([nxQueryMuniLayer(d, 6), nxQueryMuniLayer(d, 7)]);
+    const [places, villages, counties] = await Promise.all([nxQueryMuniLayer(d, 6), nxQueryMuniLayer(d, 7), nxQueryMuniLayer(d, 2)]);
     const clean = (rows, kind) => rows.map(x => ({
       name: String(x.NAME || "").trim(), county: String(x.COUNTY || "").trim(),
       kind: String(x.MUNI_TYPE || kind).trim(), population2020: Number(x.POP2020) || null,
@@ -3566,7 +3566,7 @@
     const all = [...clean(places, "City or town"), ...clean(villages, "Village")];
     const unique = new Map();
     for (const x of all) unique.set(`${x.kind}|${x.county}|${x.name}`, x);
-    return [...unique.values()].sort((a,b) => a.county.localeCompare(b.county) || a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind));
+    return { items: [...unique.values()].sort((a,b) => a.county.localeCompare(b.county) || a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind)), counties: [...new Set(counties.map(x => String(x.NAME || "").trim()).filter(Boolean))].sort() };
   }
   function nxEnsureMunicipalities(d) {
     const key = nxMuniKey(d);
@@ -3611,7 +3611,7 @@
       normName(r.county) === normName(item.county) &&
       normName(r.type) === wantedType &&
       normName(r.municipality) === normName(item.name) &&
-      r.website && /^https?:\/\//i.test(String(r.website))
+      r.website
     );
     const website = match && match.website;
     const href = website && typeof website === "object" ? website.url : website;
@@ -3649,8 +3649,8 @@
     const local = NX_LOCAL[`${CH.id}/${d.district}`];
     nxEnsureMunicipalities(d);
     const muniResult = NX_MUNI_CACHE[nxMuniKey(d)];
-    const municipalities = Array.isArray(muniResult) ? muniResult : null;
-    const municipalityError = muniResult && !Array.isArray(muniResult) ? muniResult.error : "";
+    const municipalities = muniResult && Array.isArray(muniResult.items) ? muniResult.items : null;
+    const municipalityError = muniResult && !Array.isArray(muniResult.items) ? muniResult.error : "";
     const localityRows = municipalities ? (window.__nxLocalityRows || null) : null;
     if (municipalities && !window.__nxLocalityRows && !window.__nxLocalityLoading) {
       window.__nxLocalityLoading = true;
@@ -3686,8 +3686,9 @@
       <h3 class="mini">Planning cues for this office</h3><ul class="plainlist">${districtCues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <p class="summary">These indicators distinguish this district's operating context. They do not establish what constituents care about; the office should publish its own anonymized casework trends and use direct listening to set policy priorities.</p>
     </section>`;
-    const counties = [...new Set((municipalities || []).map(x => x.county))].sort();
-    const regions = NX_211_REGIONS.filter(r => r.counties.some(n => counties.includes(n)));
+    const counties = muniResult && Array.isArray(muniResult.counties) ? muniResult.counties : [...new Set((municipalities || []).map(x => x.county))].sort();
+    const countyNorm = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const regions = NX_211_REGIONS.filter(r => r.counties.some(n => counties.some(c => countyNorm(c) === countyNorm(n))));
     const plannedStops = nxMobileStops(d);
     const municipalRows = municipalities ? municipalities.map(x => {
       const key = `${x.kind}|${x.county}|${x.name}`;
