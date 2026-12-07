@@ -3493,6 +3493,13 @@
     ["Constituent director", "Supplies the anonymized \"how we helped\" stories and casework trends; runs mobile office hours", "Residents, community groups"],
   ];
   const NX_CIVILITY = "The office welcomes spirited debate from every point of view and expects it to stay respectful, in person, in writing and online. People may disagree strongly; no one may threaten, harass or create a hostile environment for others. The office will respond to every constituent the same way, whatever their views.";
+  // Source-backed statewide municipal fiscal-stress signals. These are local-government
+  // conditions, not evidence of constituent demand. Source: NYS OSC FYE 2025 FSMS.
+  const NX_FSMS_2025 = [
+    ["Albany","Albany","City","Significant"],["Dunkirk","Chautauqua","City","Significant"],["Little Falls","Herkimer","City","Significant"],["Kent","Putnam","Town","Significant"],["New Hempstead","Rockland","Village","Significant"],["Island Park","Nassau","Village","Significant"],
+    ["Poughkeepsie","Dutchess","City","Moderate"],["Minden","Montgomery","Town","Moderate"],["North Greenbush","Rensselaer","Town","Moderate"],["Ramapo","Rockland","Town","Moderate"],["Alexander","Genesee","Village","Moderate"],["Coxsackie","Greene","Village","Moderate"],["Liberty","Sullivan","Village","Moderate"],["Tivoli","Dutchess","Village","Moderate"],
+    ["Elmira","Chemung","City","Susceptible"],["Glen Cove","Nassau","City","Susceptible"],["Johnstown","Fulton","City","Susceptible"],["Schenectady","Schenectady","City","Susceptible"],["Cortlandville","Cortland","Town","Susceptible"],["La Grange","Dutchess","Town","Susceptible"],["Homer","Cortland","Village","Susceptible"],["Huntington Bay","Suffolk","Village","Susceptible"]
+  ];
   // Senate District 1 only: local notes for the East End and North Shore Brookhaven.
   const NX_LOCAL = { "senate/1": {
     stops: ["Riverhead", "Greenport / Southold", "Shelter Island", "Hampton Bays", "Southampton", "East Hampton / Montauk", "Port Jefferson", "Rocky Point / Wading River"],
@@ -3745,8 +3752,18 @@
       </ul>
       <p class="summary">Evidence standard: prioritize adopted county and municipal plans, capital budgets, transportation plans, housing assessments and public-health reports. For every published issue, retain the source URL, document title, publication date, affected municipality or county, and a short factual note. Keep documented conditions separate from aggregated constituent casework. Do not infer constituent priorities from party enrollment, election results or demographics.</p>`;
 
+
+    const fsmsMatches = municipalities ? NX_FSMS_2025.filter(row => municipalities.some(m => {
+      const n = String(m.name || "").toLowerCase().replace(/^(city|town|village) of /, "").replace(/\\s+\\((city|town|village)\\)$/, "").trim();
+      return n === row[0].toLowerCase();
+    })) : [];
+    const fiscalStressHtml = fsmsMatches.length ? `<h3 class="mini">Documented municipal fiscal-stress signals</h3>
+      <p class="summary">${fsmsMatches.length} municipality or municipalities intersecting this district received a New York State Comptroller FYE 2025 fiscal-stress designation. This is an official local-government financial condition indicator, not a finding about household needs or constituent priorities. Municipalities may only partly overlap this district.</p>
+      <ul class="plainlist">${fsmsMatches.map(row => `<li><strong>${esc(row[2])} of ${esc(row[0])}, ${esc(row[1])} County</strong> — ${esc(row[3])} fiscal stress designation <span class="summary">OSC Fiscal Year Ending 2025</span></li>`).join("")}</ul>
+      <p class="summary"><a href="https://www.osc.ny.gov/files/local-government/publications/pdf/2025-fsms-munis.pdf" target="_blank" rel="noopener">Read the OSC FYE 2025 Fiscal Stress Monitoring System report ${I.ext}</a> · <a href="https://www.osc.ny.gov/local-government/fiscal-monitoring/fiscal-stress-monitoring-system-statistics" target="_blank" rel="noopener">Check updated municipal scores and filing status ${I.ext}</a></p>` : "";
     const communityHtml = `<section class="card nx-community"><div class="card-head"><h2>Community footprint &amp; service network</h2><span class="summary">NYS ITS Civil Boundaries · district polygon intersection</span></div>
       ${libraryAnchorsHtml}
+      ${fiscalStressHtml}
       ${municipalities ? `<p class="summary">${municipalities.length} municipal jurisdictions intersect this district across ${counties.length} counties. A municipality may be only partly inside the district; verify each constituent's address.</p><div class="nx-muni-columns"><ul class="plainlist">${municipalRows || "<li>No municipal intersections were returned for this district.</li>"}</ul></div>` : `<p class="summary">${municipalityError ? `Municipal boundary lookup failed: ${esc(municipalityError)}. The district's ZIP coverage remains available above.` : "Loading intersecting municipalities from New York State's civil-boundary service…"}</p>`}
       <h3 class="mini">County governments</h3><ul class="plainlist">${countyLinks || "<li>County coverage will appear when the boundary lookup completes.</li>"}</ul>
       <h3 class="mini">Mobile-office rotation</h3>${mobileRotationHtml}
