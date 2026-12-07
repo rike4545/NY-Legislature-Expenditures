@@ -1142,3 +1142,17 @@ details.roles > summary h2 { margin: 0; display: inline; }
 details.roles > summary::before { content: "▸"; color: var(--muted); }
 details.roles[open] > summary::before { content: "▾"; }
 details.roles table td { white-space: normal; }
+
+/* Operation NASCAR: district-specific municipal coverage and service network */
+.nx-community .nx-muni-columns { columns: 2 320px; column-gap: 28px; }
+.nx-community .nx-muni-columns ul { margin-top: 8px; }
+.nx-community .nx-muni-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.nx-community .nx-muni-row > span { min-width: 0; }
+.nx-community .nx-muni-row .summary { display: block; font-size: 12px; }
+.nx-community .nx-muni-row .btn { flex: 0 0 auto; white-space: nowrap; }
+.nx-community .btn.small { padding: 4px 9px; font-size: 12px; }
+.nx-community [data-nx-remove-stop] { margin-left: 6px; }
+@media (max-width: 640px) {
+  .nx-community .nx-muni-columns { columns: 1; }
+  .nx-community .nx-muni-row { align-items: flex-start; }
+}
