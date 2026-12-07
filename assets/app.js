@@ -3,6 +3,11 @@
   "use strict";
 
   const app = document.getElementById("app");
+  // If an official image is unavailable, keep the initials fallback visible.
+  app.addEventListener("error", (event) => {
+    const image = event.target;
+    if (image instanceof HTMLImageElement && image.classList.contains("member-headshot")) image.hidden = true;
+  }, true);
   const PAGE_SIZE = 50;
   const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -743,6 +748,20 @@
     held: ["Re-elected (unofficial)", "same"], not_on_ballot: ["Not on the Nov 3 ballot", "change"],
   };
   function memberInfo(s) { return s && s.kind === "member" ? (MEMBERS[CH.id] || {})[s.name] || {} : {}; }
+  function memberPortrait(s) {
+    const m = memberInfo(s);
+    const photo = m.headshot;
+    const name = displayName(s);
+    const parts = name.split(/\\s+/).filter(Boolean);
+    const initials = (parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] || "?").slice(0, 2)).toUpperCase();
+    const url = photo && typeof photo.url === "string" &&
+      /^https:\\/\\/(?:www\\.)?(?:assembly\\.state\\.ny\\.us|nyassembly\\.gov|nysenate\\.gov)\\//i.test(photo.url)
+      ? photo.url : "";
+    return `<div class="member-portrait" role="img" aria-label="Portrait of ${esc(name)}">
+      <span aria-hidden="true">${esc(initials)}</span>
+      ${url ? `<img class="member-headshot" src="${escUrl(url)}" alt="Official headshot of ${esc(name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
+    </div>`;
+  }
   function electionState(s) {
     const e = memberInfo(s).election;
     if (s.kind !== "member") return null;
@@ -2309,8 +2328,8 @@
     const statusName = (c) => meta.statusLabels[c] || c;
     return `
       <div class="crumbs"><a href="${buildHash("units", { kind: s.kind })}">${I.l} ${s.kind === "member" ? "Members" : "Offices"}</a></div>
-      <div class="title-row"><h1>${esc(s.kind === "member" ? displayName(s) : s.name)} ${kindChip(s.kind)}${districtChip(s)}</h1>
-        <div class="title-actions">${officialLink(s)}${disclosureLink(s)}${ballotpediaLink(s)}${pinBtn(s.name)}<a class="btn" href="${buildHash("compare", { u: s.kind === "member" ? [s.name, DB.members[Math.floor(DB.members.length / 2)].name].filter((v, i, a) => a.indexOf(v) === i).join("|") : s.name })}">Compare…</a></div></div>
+      <div class="title-row ${s.kind === "member" ? "member-title-row" : ""}">${s.kind === "member" ? memberPortrait(s) : ""}<h1>${esc(s.kind === "member" ? displayName(s) : s.name)} ${kindChip(s.kind)}${districtChip(s)}</h1>
+        <div class="title-actions">${officialLink(s)}${disclosureLink(s)}${ballotpediaLink(s)}${s.kind === "member" && memberInfo(s).headshot ? `<a class="btn" href="${escUrl(memberInfo(s).headshot.source)}" target="_blank" rel="noopener">Photo source</a>` : ""}${pinBtn(s.name)}<a class="btn" href="${buildHash("compare", { u: s.kind === "member" ? [s.name, DB.members[Math.floor(DB.members.length / 2)].name].filter((v, i, a) => a.indexOf(v) === i).join("|") : s.name })}">Compare…</a></div></div>
       <p class="lede">${rankNote || "Central office, committee, or task force."} ${s.kind === "member" ? `<span class="as-filed">Listed in the report as ${esc(s.name)}${/\.$/.test(s.name) ? "" : "."}</span>` : ""}</p>
       ${s.kind === "member" && DISTRICT_BY_UNIT.get(s.name) ? overlapLine(DISTRICT_BY_UNIT.get(s.name).district) : ""}
       ${plainSummary(s)}
