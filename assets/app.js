@@ -1850,8 +1850,8 @@
         </div>
         <div>
           <h2 class="mini">Official offices &amp; contact</h2>
-          ${c.districtOffice ? `<p><strong>District office</strong><br>${esc(c.districtOffice)}${c.districtPhone ? `<br><a href="tel:${c.districtPhone.replace(/[^+\\d]/g, "")}">${esc(c.districtPhone)}</a>` : ""}</p>` : ""}
-          ${c.albanyOffice || c.albanyPhone ? `<p><strong>Albany office</strong>${c.albanyOffice ? `<br>${esc(c.albanyOffice)}` : ""}${c.albanyPhone ? `<br><a href="tel:${c.albanyPhone.replace(/[^+\\d]/g, "")}">${esc(c.albanyPhone)}</a>` : ""}</p>` : ""}
+          ${c.districtOffice ? `<p><strong>District office</strong><br>${esc(c.districtOffice)}${c.districtPhone ? `<br><a href="tel:${c.districtPhone.replace(/[^+\d]/g, "")}">${esc(c.districtPhone)}</a>` : ""}</p>` : ""}
+          ${c.albanyOffice || c.albanyPhone ? `<p><strong>Albany office</strong>${c.albanyOffice ? `<br>${esc(c.albanyOffice)}` : ""}${c.albanyPhone ? `<br><a href="tel:${c.albanyPhone.replace(/[^+\d]/g, "")}">${esc(c.albanyPhone)}</a>` : ""}</p>` : ""}
           ${c.email ? `<p><strong>Email</strong><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ""}
           ${c.sourceUrl ? `<p class="summary"><a href="${escUrl(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceLabel || "Official contact directory")} ${I.ext}</a></p>` : ""}
           ${!c.districtOffice && !c.albanyOffice && !c.albanyPhone && !c.email ? `<p class="summary">No official contact details are available in the source data.</p>` : ""}
