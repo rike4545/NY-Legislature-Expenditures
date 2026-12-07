@@ -74,7 +74,7 @@ def build(chamber: str) -> None:
         if unit is None:
             unmatched.append(f"{chamber} {p['DISTRICT']}: {p['NAME']} -> {cands or 'no match'}")
         out.append({"district": p["DISTRICT"], "member": p["NAME"], "party": p.get("PARTY") or "",
-                    "unitName": unit, "geometry": feat["geometry"]})
+                    "unitName": unit, "locality": p.get("CITY") or "", "geometry": feat["geometry"]})
 
     names = [d["unitName"] for d in out if d["unitName"]]
     if len(names) != len(set(names)):
