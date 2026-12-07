@@ -1156,3 +1156,31 @@ details.roles table td { white-space: normal; }
   .nx-community .nx-muni-columns { columns: 1; }
   .nx-community .nx-muni-row { align-items: flex-start; }
 }
+
+
+/* Party makeup: sequentially animate seats whose party changed in the 2026 count. */
+.hemi-after circle.seat.flip-d-r,
+.hemi-after circle.seat.flip-r-d {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 760ms;
+  animation-delay: calc(var(--seat-index, 0) * 9ms);
+  animation-timing-function: cubic-bezier(.2,.8,.25,1);
+  animation-fill-mode: both;
+}
+.hemi-after circle.seat.flip-d-r { animation-name: partyFlipDToR; }
+.hemi-after circle.seat.flip-r-d { animation-name: partyFlipRToD; }
+@keyframes partyFlipDToR {
+  0% { fill: var(--pD); transform: scale(1); }
+  42% { fill: var(--surface); transform: scale(1.65); }
+  100% { fill: var(--pR); transform: scale(1); }
+}
+@keyframes partyFlipRToD {
+  0% { fill: var(--pR); transform: scale(1); }
+  42% { fill: var(--surface); transform: scale(1.65); }
+  100% { fill: var(--pD); transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hemi-after circle.seat.flip-d-r,
+  .hemi-after circle.seat.flip-r-d { animation: none; }
+}
