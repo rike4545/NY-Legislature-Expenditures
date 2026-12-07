@@ -353,7 +353,7 @@ button.primary { background: var(--accent); }
 @media (max-width: 640px) { .header-row { padding-top: 10px; } .brand-title { font-size: 17px; } }
 
 /* Member profile */
-.card/* Official legislator portraits */
+/* Official legislator portraits */
 .member-title-row { align-items: center; gap: 14px; }
 .member-title-row h1 { flex: 1 1 auto; min-width: 0; }
 .member-portrait { position: relative; flex: 0 0 76px; width: 76px; height: 88px; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-weight: 750; font-size: 23px; letter-spacing: .02em; }
@@ -365,7 +365,7 @@ button.primary { background: var(--accent); }
   .member-title-row h1 { flex: 1 1 calc(100% - 84px); }
   .member-title-row .title-actions { flex-basis: 100%; }
 }
-.profile { margin-bottom: 16px; }
+.card.profile { margin-bottom: 16px; }
 .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; }
 .profile-grid + .profile-grid { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 14px; }
 .profile p { margin: 0 0 8px; font-size: 14px; }
