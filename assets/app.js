@@ -3754,7 +3754,7 @@
 
 
     const fsmsMatches = municipalities ? NX_FSMS_2025.filter(row => municipalities.some(m => {
-      const n = String(m.name || "").toLowerCase().replace(/^(city|town|village) of /, "").replace(/\\s+\\((city|town|village)\\)$/, "").trim();
+      const n = String(m.name || "").toLowerCase().replace(/^(city|town|village) of /, "").replace(/\s+\((city|town|village)\)$/, "").trim();
       return n === row[0].toLowerCase();
     })) : [];
     const fiscalStressHtml = fsmsMatches.length ? `<h3 class="mini">Documented municipal fiscal-stress signals</h3>
