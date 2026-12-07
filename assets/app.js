@@ -3719,6 +3719,32 @@
         <li><a href="https://nysl.nysed.gov/find-your-public-library" target="_blank" rel="noopener">New York State public-library directory ${I.ext}</a> <span class="summary">Searchable directory with addresses and library types</span></li>
       </ul>
       <p class="summary">Use these locations as leads, not confirmed venues. A library service area may extend beyond the legislative district; confirm the constituent address, room availability, public access, accessibility, host permission and event date before adding a stop.</p>`;
+
+    const issueResearchTopics = [
+      { title: "Housing, affordability & land use", terms: "housing needs assessment affordable housing workforce housing comprehensive plan zoning rental assistance" },
+      { title: "Transportation & public infrastructure", terms: "transportation plan transit service road bridge sidewalk capital improvement plan" },
+      { title: "Water, environment & climate resilience", terms: "water quality drinking water wastewater septic flood coastal erosion climate resilience watershed" },
+      { title: "Health, aging & human services", terms: "community health assessment public health aging mental health food access human services" },
+      { title: "Jobs, workforce & local economy", terms: "economic development strategy workforce development industrial development agency agriculture tourism small business" },
+      { title: "Municipal finance & capital needs", terms: "adopted budget capital plan debt fiscal stress infrastructure projects" }
+    ];
+    const researchPlaces = [...new Set([...(counties || []), ...(municipalities || []).map(x => x.name)])].filter(Boolean);
+    const researchPlaceText = researchPlaces.slice(0, 12).join(" OR ");
+    const issueResearchHtml = `<h3 class="mini">District-specific issue research queue</h3>
+      <p class="summary">These searches are tailored to the counties and municipalities that intersect ${esc(CH.name)} District ${d.district}. They are prompts for finding current public evidence, not findings that an issue is widespread or that constituents have requested help. Open the source, record its publication date and geography, and confirm whether the evidence actually covers this district.</p>
+      <div class="nx-research-grid">${issueResearchTopics.map(topic => {
+        const q = "\"" + researchPlaceText + "\" " + topic.terms + " New York";
+        const href = "https://www.google.com/search?q=" + encodeURIComponent(q);
+        return `<div class="nx-research-item"><strong>${esc(topic.title)}</strong><p class="summary">${esc(topic.terms.split(" ").slice(0, 9).join(" "))}…</p><a href="${escUrl(href)}" target="_blank" rel="noopener">Search local plans and public records ${I.ext}</a></div>`;
+      }).join("")}</div>
+      <ul class="plainlist">
+        <li><a href="https://catalog.data.gov/dataset/local-data-index" target="_blank" rel="noopener">NYS Local Data Index ${I.ext}</a> <span class="summary">Filter datasets by county and municipality, including health, transportation, recreation and economic development.</span></li>
+        <li><a href="https://www.osc.ny.gov/local-government/data" target="_blank" rel="noopener">NYS Comptroller local-government data ${I.ext}</a> <span class="summary">Budgets, revenues, expenditures, debt, fiscal stress and property-tax data.</span></li>
+        <li><a href="https://data.gis.ny.gov/" target="_blank" rel="noopener">NYS GIS Clearinghouse ${I.ext}</a> <span class="summary">Official geographic data for transportation, environment, water, recreation and public safety.</span></li>
+        <li><a href="https://www.211newyork.org/regions/" target="_blank" rel="noopener">211 NY regional resource directories ${I.ext}</a> <span class="summary">Find local providers and referral services; directory presence does not prove unmet demand or service quality.</span></li>
+      </ul>
+      <p class="summary">Evidence standard: prioritize adopted county and municipal plans, capital budgets, transportation plans, housing assessments and public-health reports. For every published issue, retain the source URL, document title, publication date, affected municipality or county, and a short factual note. Keep documented conditions separate from aggregated constituent casework. Do not infer constituent priorities from party enrollment, election results or demographics.</p>`;
+
     const communityHtml = `<section class="card nx-community"><div class="card-head"><h2>Community footprint &amp; service network</h2><span class="summary">NYS ITS Civil Boundaries · district polygon intersection</span></div>
       ${libraryAnchorsHtml}
       ${municipalities ? `<p class="summary">${municipalities.length} municipal jurisdictions intersect this district across ${counties.length} counties. A municipality may be only partly inside the district; verify each constituent's address.</p><div class="nx-muni-columns"><ul class="plainlist">${municipalRows || "<li>No municipal intersections were returned for this district.</li>"}</ul></div>` : `<p class="summary">${municipalityError ? `Municipal boundary lookup failed: ${esc(municipalityError)}. The district's ZIP coverage remains available above.` : "Loading intersecting municipalities from New York State's civil-boundary service…"}</p>`}
@@ -3728,16 +3754,10 @@
       <h3 class="mini">Local community and nonprofit referrals</h3>
       ${regions.length ? `<ul class="plainlist">${regions.map(r => `<li><strong>${esc(r.name)}</strong> · ${esc(r.phone)} · <a href="${escUrl(r.url)}" target="_blank" rel="noopener">Regional community-resource directory ${I.ext}</a><span class="summary">Counties served: ${esc(r.counties.filter(n => counties.includes(n)).join(", "))}</span></li>`).join("")}</ul>` : "<p class=\"summary\">County-level 211 region could not be determined until municipal coverage loads.</p>"}
       <p class="summary"><a href="https://www.nycon.org/membership/our-current-nonprofit-members" target="_blank" rel="noopener">NYCON nonprofit member directory ${I.ext}</a> · <a href="https://www.211newyork.org/" target="_blank" rel="noopener">211 New York statewide service finder ${I.ext}</a>. These are discovery directories, not endorsements or proof of a local partnership.</p>
-      <h3 class="mini">Locally relevant issue research</h3>
-      ${local && local.issues && local.issues.length ? `<p class="summary">District-specific issue areas curated for this district:</p><ul class="plainlist">${local.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="summary">A verified, district-specific recurring-issue list has not yet been published for this seat. The county and municipality footprint above is the starting point for local research—not evidence that a particular issue is prevalent.</p>`}
-      <ul class="plainlist">
-        <li><a href="https://catalog.data.gov/dataset/local-data-index" target="_blank" rel="noopener">New York State Local Data Index ${I.ext}</a> <span class="summary">Search local datasets by the counties and municipalities listed above, including health, transportation, recreation and economic development.</span></li>
-        <li><a href="https://www.211newyork.org/regions/" target="_blank" rel="noopener">211 New York regional resource directories ${I.ext}</a> <span class="summary">Identify local service providers and referral gaps; directories are not proof of demand or service quality.</span></li>
-        <li><a href="https://www.nysed.gov/edtech/public-school-district-data" target="_blank" rel="noopener">New York State education data ${I.ext}</a> <span class="summary">Check school-district and education-service context where relevant.</span></li>
-        <li><a href="https://dec.ny.gov/environmental-protection/water/water-quality" target="_blank" rel="noopener">NYS DEC water-quality resources ${I.ext}</a> <span class="summary">Research watershed, drinking-water and surface-water concerns where locally applicable.</span></li>
-      </ul>
-      <h3 class="mini">How to establish recurring issues</h3>
-      <p>For each district, review the latest public county and municipal plans, service reports, capital plans, housing assessments, transportation plans and environmental monitoring. Compare those findings with anonymized office casework over a rolling 90-day period. Record the source and date for every issue; distinguish a documented local condition from constituent demand, and publish only aggregated casework totals that protect privacy. Never use party enrollment or election results as a proxy for constituent priorities.</p>
+
+      <h3 class="mini">Locally relevant issue profile</h3>
+      ${local && local.issues && local.issues.length ? `<p class="summary">Existing curated issue areas for this district. Treat these as starting points until each item is linked to a current public source and validated against office casework:</p><ul class="plainlist">${local.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="summary">A source-cited, district-specific recurring-issue profile has not yet been verified for this seat. The research queue below is specific to the district's mapped county and municipal footprint; it is not a substitute for source review or constituent casework.</p>`}
+      ${issueResearchHtml}
       <p class="summary">Sources: <a href="https://nysgeohub.ny.gov/arcgis/rest/services/Boundaries/NYS_Civil_Boundaries/FeatureServer" target="_blank" rel="noopener">NYS ITS Civil Boundaries (March 2026) ${I.ext}</a> · <a href="https://data.ny.gov/d/55k6-h6qq" target="_blank" rel="noopener">NYS Locality Hierarchy and Websites ${I.ext}</a> · <a href="https://www.211newyork.org/regions/" target="_blank" rel="noopener">211 NY regional directory ${I.ext}</a> · <a href="https://nysl.nysed.gov/libdev/libs/service-area-maps" target="_blank" rel="noopener">New York State Library service-area maps ${I.ext}</a>.</p>
     </section>`;
 
