@@ -752,10 +752,10 @@
     const m = memberInfo(s);
     const photo = m.headshot;
     const name = displayName(s);
-    const parts = name.split(/\\s+/).filter(Boolean);
+    const parts = name.split(/\s+/).filter(Boolean);
     const initials = (parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] || "?").slice(0, 2)).toUpperCase();
     const url = photo && typeof photo.url === "string" &&
-      /^https:\\/\\/(?:www\\.)?(?:assembly\\.state\\.ny\\.us|nyassembly\\.gov|nysenate\\.gov)\\//i.test(photo.url)
+      /^https:\/\/(?:www\.)?(?:assembly\.state\.ny\.us|nyassembly\.gov|nysenate\.gov)\//i.test(photo.url)
       ? photo.url : "";
     return `<div class="member-portrait" role="img" aria-label="Portrait of ${esc(name)}">
       <span aria-hidden="true">${esc(initials)}</span>
