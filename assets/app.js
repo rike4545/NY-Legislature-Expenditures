@@ -4028,6 +4028,13 @@
     dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>',
   };
   const THEME_NAME = { auto: "automatic (follows your device)", light: "light", dark: "dark" };
+  const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  function paintThemeColor() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const dark = currentTheme() === "dark" || (currentTheme() === "auto" && systemThemeQuery.matches);
+    meta.setAttribute("content", dark ? "#111418" : "#f6f7f9");
+  }
   function currentTheme() { return document.documentElement.dataset.theme || "auto"; }
   function paintThemeButton() {
     const b = document.getElementById("themeToggle");
@@ -4037,6 +4044,7 @@
     b.innerHTML = `${THEME_ICON[t]}<span class="theme-label">${t === "auto" ? "Auto" : t === "light" ? "Light" : "Dark"}</span>`;
     b.setAttribute("aria-label", `Color theme: ${THEME_NAME[t]}. Switch to ${next}.`);
     b.title = `Theme: ${THEME_NAME[t]}. Click for ${next}`;
+    paintThemeColor();
   }
   /* Main menu: grouped dropdowns on wide screens, one Menu panel on phones. */
   function closeMenus(except) {
@@ -4138,6 +4146,10 @@
       render();
     });
     paintThemeButton();
+    // CSS updates the palette automatically; keep browser chrome in sync when the OS theme changes.
+    systemThemeQuery.addEventListener("change", () => {
+      if (currentTheme() === "auto") paintThemeColor();
+    });
     const skip = document.getElementById("skipLink");
     if (skip) skip.addEventListener("click", (e) => { e.preventDefault(); const h1 = app.querySelector("h1") || app; h1.setAttribute("tabindex", "-1"); h1.focus(); });
   }

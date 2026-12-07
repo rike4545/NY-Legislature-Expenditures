@@ -15,9 +15,10 @@
   --neg: #b42318;
   --radius: 8px;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #111418;
     --surface: #1a1e24;
     --text: #e7eaee;
@@ -30,6 +31,7 @@
     --neg: #f97066;
   } }
 :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #111418;
     --surface: #1a1e24;
     --text: #e7eaee;
@@ -41,6 +43,7 @@
     --bar-alt: #6b7584;
     --neg: #f97066;
   }
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
