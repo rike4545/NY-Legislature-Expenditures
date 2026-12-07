@@ -3613,7 +3613,9 @@
       normName(r.municipality) === normName(item.name) &&
       r.website && /^https?:\/\//i.test(String(r.website))
     );
-    return match ? String(match.website) : "";
+    const website = match && match.website;
+    const href = website && typeof website === "object" ? website.url : website;
+    return href && /^https?:\/\//i.test(String(href)) ? String(href) : "";
   }
   function nxMobileKey(d) { return `nascar-mobile-rotation:v1:${CH.id}:${d.district}`; }
   function nxMobileStops(d) {
@@ -3665,6 +3667,7 @@
     // A district-specific operating profile, built only from the public district data already
     // loaded by the explorer. These are planning cues, not claims about what residents want.
     const districtProfile = [
+      d.city ? kpi("Mapped community", esc(d.city), "NYS legislative district boundary data") : "",
       g && g.pop ? kpi("People represented", int.format(g.pop), "Census ACS 2020-24") : "",
       zips ? kpi("ZIP codes touched", int.format(zips.length), "ZIPs may cross district lines; verify every address") : "",
       e ? kpi("Active registered voters", int.format(e.active), `${int.format(e.total)} registered in total`) : "",
