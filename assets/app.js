@@ -3189,6 +3189,7 @@
     const idx = DISTRICTS.findIndex((x) => x === d);
     const prevD = DISTRICTS[(idx - 1 + DISTRICTS.length) % DISTRICTS.length], nextD = DISTRICTS[(idx + 1) % DISTRICTS.length];
     const dHref = (x) => buildHash("district/" + x.district, {});
+    const members = DB.members;
 
     // Locator: zoom to the district and its neighbors; neighbors shaded by actual spending.
     const focus = [d, ...nbrs];
@@ -3223,12 +3224,12 @@
         </div>
         <div class="member-hero-actions">${s ? pinBtn(s.name) : ""}${candidateCheckLink(CH.id, d.district)}</div>
       </section>
-      <div class="member-stat-strip">
+      ${s ? `<div class="member-stat-strip">
         <div><span>Reported office spending</span><strong>${money0(s.actual)}</strong><small>${esc(periodName(DB))}</small></div>
         <div><span>Spending rank</span><strong>#${s.rank} <small>of ${members.length}</small></strong><small>Among ${esc(CH.name.toLowerCase())} offices</small></div>
         <div><span>Staff paid</span><strong>${int.format(s.staffCount)}</strong><small>In the selected report</small></div>
         <div><span>Monthly average</span><strong>${money0(s.perMonth)}</strong><small>Based on report period</small></div>
-      </div>
+      </div>` : ""}
       <div class="district-toolbar"><div class="dnav"><a class="btn" href="${dHref(prevD)}" aria-label="Previous district">${I.l} ${CH.abbr} ${prevD.district}</a>${picker}<a class="btn" href="${dHref(nextD)}" aria-label="Next district">${CH.abbr} ${nextD.district} ${I.r}</a></div></div>
       ${overlapLine(d.district)}
       ${s ? plainSummary(s) : ""}`;
@@ -3238,7 +3239,6 @@
         <p class="empty">${/^vacant$/i.test(d.member) ? `The state's district layer lists this seat as vacant, so there's no member office to show.` : `No spending data for this district's member in ${esc(periodName(DB))}. Their office may not appear in this report (for example, a member who took office after it). Try the other report period in the header.`}</p></section></div>`;
     }
 
-    const members = DB.members;
     const metrics = [
       ["Actual spending", (u) => u.actual, money0],
       ["Cost per month", (u) => u.perMonth, money0],
