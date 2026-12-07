@@ -2936,7 +2936,7 @@
         <div class="legend"><span><i class="seg-ps"></i>Payroll</span><span><i class="seg-mo"></i>M&amp;O</span><span><i class="seg-tr"></i>Travel</span></div>
       </section>
 
-      <section class="card"><div class="card-head"><h2>M&amp;O + travel by month</h2><span class="summary">same scale for all</span></div>
+      <section class="card" id="district-monthly"><div class="card-head"><h2>M&amp;O + travel by month</h2><span class="summary">same scale for all</span></div>
         <div class="grid compare-months">${(() => {
           const series = picked.map((s) => monthlyFor(DB, s.id));
           const shared = Math.max(1, ...series.flat().map((m) => m.total));
