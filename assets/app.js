@@ -3617,6 +3617,15 @@
     const href = website && typeof website === "object" ? website.url : website;
     return href && /^https?:\/\//i.test(String(href)) ? String(href) : "";
   }
+  function nxCountyWebsite(county, rows) {
+    if (!Array.isArray(rows)) return "";
+    const normName = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const match = rows.find(r => normName(r.county) === normName(county) &&
+      ["county", "borough county"].includes(normName(r.type)) && r.website);
+    const website = match && match.website;
+    const href = website && typeof website === "object" ? website.url : website;
+    return href && /^https?:\/\//i.test(String(href)) ? String(href) : "";
+  }
   function nxMobileKey(d) { return `nascar-mobile-rotation:v1:${CH.id}:${d.district}`; }
   function nxMobileStops(d) {
     try { const v = JSON.parse(localStorage.getItem(nxMobileKey(d)) || "[]"); return Array.isArray(v) ? v : []; }
@@ -3651,8 +3660,8 @@
     const muniResult = NX_MUNI_CACHE[nxMuniKey(d)];
     const municipalities = muniResult && Array.isArray(muniResult.items) ? muniResult.items : null;
     const municipalityError = muniResult && !Array.isArray(muniResult.items) ? muniResult.error : "";
-    const localityRows = municipalities ? (window.__nxLocalityRows || null) : null;
-    if (municipalities && !window.__nxLocalityRows && !window.__nxLocalityLoading) {
+    const localityRows = muniResult && !municipalityError ? (window.__nxLocalityRows || null) : null;
+    if (muniResult && !municipalityError && !window.__nxLocalityRows && !window.__nxLocalityLoading) {
       window.__nxLocalityLoading = true;
       nxLocalityWebsites().then(rows => { window.__nxLocalityRows = rows; render(); }).finally(() => { window.__nxLocalityLoading = false; });
     }
@@ -3689,6 +3698,10 @@
     const counties = muniResult && Array.isArray(muniResult.counties) ? muniResult.counties : [...new Set((municipalities || []).map(x => x.county))].sort();
     const countyNorm = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const regions = NX_211_REGIONS.filter(r => r.counties.some(n => counties.some(c => countyNorm(c) === countyNorm(n))));
+    const countyLinks = counties.map(name => {
+      const website = nxCountyWebsite(name, localityRows);
+      return `<li><strong>${esc(name)} County</strong>${website ? ` · <a href="${escUrl(website)}" target="_blank" rel="noopener">Official county website ${I.ext}</a>` : ""}</li>`;
+    }).join("");
     const plannedStops = nxMobileStops(d);
     const municipalRows = municipalities ? municipalities.map(x => {
       const key = `${x.kind}|${x.county}|${x.name}`;
@@ -3699,6 +3712,7 @@
     const mobileRotationHtml = plannedStops.length ? `<ul class="plainlist">${plannedStops.map(p => `<li><strong>${esc(p.name)}</strong> <span class="summary">· ${esc(p.county)} County</span> <button class="btn small" type="button" data-nx-remove-stop="${esc(p.key)}">Remove</button></li>`).join("")}</ul>` : `<p class="summary">No mobile-office stops have been added in this browser yet. Add municipalities above to build a district-wide rotation; confirm an accessible venue and date before publishing.</p>`;
     const communityHtml = `<section class="card nx-community"><div class="card-head"><h2>Community footprint &amp; service network</h2><span class="summary">NYS ITS Civil Boundaries · district polygon intersection</span></div>
       ${municipalities ? `<p class="summary">${municipalities.length} municipal jurisdictions intersect this district across ${counties.length} counties. A municipality may be only partly inside the district; verify each constituent's address.</p><div class="nx-muni-columns"><ul class="plainlist">${municipalRows || "<li>No municipal intersections were returned for this district.</li>"}</ul></div>` : `<p class="summary">${municipalityError ? `Municipal boundary lookup failed: ${esc(municipalityError)}. The district's ZIP coverage remains available above.` : "Loading intersecting municipalities from New York State's civil-boundary service…"}</p>`}
+      <h3 class="mini">County governments</h3><ul class="plainlist">${countyLinks || "<li>County coverage will appear when the boundary lookup completes.</li>"}</ul>
       <h3 class="mini">Mobile-office rotation</h3>${mobileRotationHtml}
       <p class="summary">Adding a municipality creates a planning reminder only; it does not establish a venue, event date, accessibility, permission or confirmed partnership.</p>
       <h3 class="mini">Local community and nonprofit referrals</h3>
