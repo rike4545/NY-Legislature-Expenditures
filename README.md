@@ -110,7 +110,7 @@ Payroll is about three-quarters of what each chamber spends.
 - 🔗 **Ballotpedia links** for every current member, and a link to each member's 2025 financial disclosure statement where one is posted.
 
 **For district offices**
-- 🏁 **Operation NASCAR.** A constituent-services playbook for any district office (it opens on Senate District 1): district facts, office contacts, a 30-day, 90-day, quarterly and yearly checklist, response standards, a communications plan, eight sample constituent letters with the office's details filled in, casework categories with the right state agency for each, and the district's ZIP codes. Checklist progress and letter edits save in your browser, and the whole thing prints. Link: `#/nascar?c=senate&d=1`
+- 🏁 **Operation NASCAR.** A constituent-services playbook for any district office (it opens on Senate District 1): district facts, office contacts, a 30-day, 90-day, quarterly and yearly checklist, response standards, a communications plan, eight sample constituent letters with the office's details filled in, casework categories with the right state agency for each, and the district's ZIP codes. Checklist progress and letter edits save in your browser, and the whole thing prints. Link: `#/nascar?c=senate&d=1` The community profile now links to the New York State Library's district-specific library map and public-library directory, and adds local-data, education, environmental and 211 research sources. These are research leads; venue availability and recurring constituent issues must be independently verified for each district.
 
 **Under the hood**
 - 🪶 **No build step and no dependencies.** Plain HTML, CSS and JavaScript. Python is used only to prepare the data.
