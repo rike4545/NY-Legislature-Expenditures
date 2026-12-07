@@ -3527,6 +3527,124 @@
   function nxKey(d) { return `nascar:${CH.id}:${d}`; }
   function nxLoad(d) { try { const v = JSON.parse(localStorage.getItem(nxKey(d)) || "[]"); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); } }
   function nxSave(d, set) { try { localStorage.setItem(nxKey(d), JSON.stringify([...set])); } catch (e) { /* storage unavailable: progress lasts this visit */ } }
+
+  // District-to-municipality overlay. Uses NYS ITS Civil Boundaries, with the district
+  // polygon already bundled in this app. Results are cached locally for seven days.
+  const NX_MUNI_CACHE = Object.create(null), NX_MUNI_LOADING = Object.create(null);
+  const NX_MUNI_ENDPOINT = "https://nysgeohub.ny.gov/arcgis/rest/services/Boundaries/NYS_Civil_Boundaries/FeatureServer";
+  function nxMuniKey(d) { return `nascar-municipalities:v2:${CH.id}:${d.district}`; }
+  function nxReadMuniCache(d) {
+    try {
+      const v = JSON.parse(localStorage.getItem(nxMuniKey(d)) || "null");
+      return v && v.savedAt && Date.now() - v.savedAt < 7 * 86400000 && v.data && Array.isArray(v.data.items) ? v.data : null;
+    } catch (e) { return null; }
+  }
+  async function nxQueryMuniLayer(d, layer) {
+    if (!d.geometry || !d.geometry.coordinates) return [];
+    const sourceRings = d.geometry.type === "Polygon" ? d.geometry.coordinates : d.geometry.coordinates.flat();
+    // GeoJSON exterior rings are counter-clockwise; ArcGIS REST polygon rings are clockwise.
+    const rings = sourceRings.map(ring => [...ring].reverse());
+    const geometry = { rings, spatialReference: { wkid: 4326 } };
+    const params = new URLSearchParams({
+      where: "1=1", geometry: JSON.stringify(geometry), geometryType: "esriGeometryPolygon",
+      inSR: "4326", spatialRel: "esriSpatialRelIntersects", outFields: layer === 2 ? "NAME" : layer === 7 ? "NAME,COUNTY,TOWN,POP2020" : "NAME,COUNTY,MUNI_TYPE,POP2020",
+      returnGeometry: "false", returnExceededLimitFeatures: "true", f: "json", resultRecordCount: "2000"
+    });
+    const response = await fetch(`${NX_MUNI_ENDPOINT}/${layer}/query`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: params.toString() });
+    if (!response.ok) throw new Error(`Municipal boundary service returned ${response.status}`);
+    const json = await response.json();
+    if (json.error) throw new Error(json.error.message || "Municipal boundary query failed");
+    return (json.features || []).map(x => x.attributes || {});
+  }
+  async function nxLoadMunicipalities(d) {
+    const [places, villages, counties] = await Promise.all([nxQueryMuniLayer(d, 6), nxQueryMuniLayer(d, 7), nxQueryMuniLayer(d, 2)]);
+    const clean = (rows, kind) => rows.map(x => ({
+      name: String(x.NAME || "").trim(), county: String(x.COUNTY || "").trim(),
+      kind: String(x.MUNI_TYPE || kind).trim(), population2020: Number(x.POP2020) || null,
+      parentTown: String(x.TOWN || "").trim()
+    })).filter(x => x.name && x.county);
+    const all = [...clean(places, "City or town"), ...clean(villages, "Village")];
+    const unique = new Map();
+    for (const x of all) unique.set(`${x.kind}|${x.county}|${x.name}`, x);
+    return { items: [...unique.values()].sort((a,b) => a.county.localeCompare(b.county) || a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind)), counties: [...new Set(counties.map(x => String(x.NAME || "").trim()).filter(Boolean))].sort() };
+  }
+  function nxEnsureMunicipalities(d) {
+    const key = nxMuniKey(d);
+    if (NX_MUNI_CACHE[key] || NX_MUNI_LOADING[key]) return;
+    NX_MUNI_CACHE[key] = nxReadMuniCache(d);
+    if (NX_MUNI_CACHE[key]) return;
+    NX_MUNI_LOADING[key] = true;
+    nxLoadMunicipalities(d).then(items => {
+      NX_MUNI_CACHE[key] = items;
+      try { localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), data: items })); } catch (e) {}
+    }).catch(err => {
+      NX_MUNI_CACHE[key] = { error: err && err.message ? err.message : "Municipal data unavailable" };
+    }).finally(() => {
+      delete NX_MUNI_LOADING[key];
+      if (parseHash().view === "nascar") render();
+    });
+  }
+
+  const NX_LOCALITY_CACHE_KEY = "nascar-locality-websites:v1";
+  let NX_LOCALITY_PROMISE = null;
+  async function nxLocalityWebsites() {
+    if (NX_LOCALITY_PROMISE) return NX_LOCALITY_PROMISE;
+    NX_LOCALITY_PROMISE = (async () => {
+      try {
+        const cached = JSON.parse(localStorage.getItem(NX_LOCALITY_CACHE_KEY) || "null");
+        if (cached && cached.savedAt && Date.now() - cached.savedAt < 30 * 86400000 && Array.isArray(cached.rows)) return cached.rows;
+      } catch (e) {}
+      const url = "https://data.ny.gov/resource/55k6-h6qq.json?$limit=2000";
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("NYS locality directory unavailable");
+      const rows = await response.json();
+      try { localStorage.setItem(NX_LOCALITY_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), rows })); } catch (e) {}
+      return rows;
+    })().catch(() => []);
+    return NX_LOCALITY_PROMISE;
+  }
+  function nxLocalityWebsite(item, rows) {
+    if (!Array.isArray(rows)) return "";
+    const wantedType = String(item.kind || "").toLowerCase();
+    const normName = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const match = rows.find(r =>
+      normName(r.county) === normName(item.county) &&
+      normName(r.type) === wantedType &&
+      normName(r.municipality) === normName(item.name) &&
+      r.website
+    );
+    const website = match && match.website;
+    const href = website && typeof website === "object" ? website.url : website;
+    return href && /^https?:\/\//i.test(String(href)) ? String(href) : "";
+  }
+  function nxCountyWebsite(county, rows) {
+    if (!Array.isArray(rows)) return "";
+    const normName = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const match = rows.find(r => normName(r.county) === normName(county) &&
+      ["county", "borough county"].includes(normName(r.type)) && r.website);
+    const website = match && match.website;
+    const href = website && typeof website === "object" ? website.url : website;
+    return href && /^https?:\/\//i.test(String(href)) ? String(href) : "";
+  }
+  function nxMobileKey(d) { return `nascar-mobile-rotation:v1:${CH.id}:${d.district}`; }
+  function nxMobileStops(d) {
+    try { const v = JSON.parse(localStorage.getItem(nxMobileKey(d)) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  const NX_211_REGIONS = [
+    { name:"211 Western New York", phone:"888-696-9211", url:"https://211wny.org", counties:["Cattaraugus","Chautauqua","Erie","Genesee","Niagara","Orleans","Wyoming"] },
+    { name:"211/Life Line", phone:"877-356-9211", url:"https://211lifeline.org", counties:["Cayuga","Livingston","Monroe","Ontario","Seneca","Wayne"] },
+    { name:"211 Helpline", phone:"800-346-2211", url:"https://211helpline.org", counties:["Allegany","Chemung","Schuyler","Steuben","Yates"] },
+    { name:"211 Tompkins / Cortland", phone:"877-211-8667", url:"https://211tompkins.org", counties:["Cortland","Tompkins"] },
+    { name:"211 CNY", phone:"844-245-1922", url:"https://211cny.org", counties:["Jefferson","Lewis","Onondaga","Oswego","St. Lawrence"] },
+    { name:"211 Susquehanna River Region", phone:"800-901-2180", url:"https://helpme211.org", counties:["Broome","Chenango","Delaware","Otsego","Tioga"] },
+    { name:"211 Mid-York", phone:"844-342-5211", url:"https://211midyork.org", counties:["Herkimer","Madison","Oneida"] },
+    { name:"211 ADK", phone:"888-774-0289", url:"https://211adk.org", counties:["Clinton","Essex","Franklin"] },
+    { name:"211 Northeast", phone:"888-366-3211", url:"https://211neny.org", counties:["Albany","Columbia","Fulton","Greene","Hamilton","Montgomery","Rensselaer","Saratoga","Schenectady","Schoharie","Warren","Washington"] },
+    { name:"211 Hudson Valley", phone:"800-899-1479", url:"https://211hudsonvalley.org", counties:["Dutchess","Orange","Putnam","Rockland","Sullivan","Ulster","Westchester"] },
+    { name:"211 at 311NYC", phone:"212-639-9675", url:"https://www.nyc.gov/311", counties:["Bronx","Kings","New York","Queens","Richmond"] },
+    { name:"211 Long Island", phone:"888-774-7633", url:"https://211li.org", counties:["Nassau","Suffolk"] }
+  ];
   function viewNascar(params) {
     if (!DISTRICTS.length) return `<h1>Operation NASCAR</h1><p class="empty">District data couldn't be loaded.</p>`;
     const want = Number(params.d) || 1;
@@ -3538,6 +3656,15 @@
     const R = RESULTS[CH.id];
     const race = R && R.districts ? R.districts.find((x) => x[0] === d.district) : null;
     const local = NX_LOCAL[`${CH.id}/${d.district}`];
+    nxEnsureMunicipalities(d);
+    const muniResult = NX_MUNI_CACHE[nxMuniKey(d)];
+    const municipalities = muniResult && Array.isArray(muniResult.items) ? muniResult.items : null;
+    const municipalityError = muniResult && !Array.isArray(muniResult.items) ? muniResult.error : "";
+    const localityRows = muniResult && !municipalityError ? (window.__nxLocalityRows || null) : null;
+    if (muniResult && !municipalityError && !window.__nxLocalityRows && !window.__nxLocalityLoading) {
+      window.__nxLocalityLoading = true;
+      nxLocalityWebsites().then(rows => { window.__nxLocalityRows = rows; render(); }).finally(() => { window.__nxLocalityLoading = false; });
+    }
     if (!ZIPS) loadZips().then(() => { if (parseHash().view === "nascar") render(); });
     const zips = ZIPS ? Object.keys(ZIPS).filter((z) => ZIPS[z][CH.id === "senate" ? 1 : 0] === d.district).sort() : null;
     const done = nxLoad(d.district);
@@ -3549,6 +3676,7 @@
     // A district-specific operating profile, built only from the public district data already
     // loaded by the explorer. These are planning cues, not claims about what residents want.
     const districtProfile = [
+      d.locality ? kpi("Mapped community", esc(d.locality), "NYS legislative district boundary data") : "",
       g && g.pop ? kpi("People represented", int.format(g.pop), "Census ACS 2020-24") : "",
       zips ? kpi("ZIP codes touched", int.format(zips.length), "ZIPs may cross district lines; verify every address") : "",
       e ? kpi("Active registered voters", int.format(e.active), `${int.format(e.total)} registered in total`) : "",
@@ -3567,10 +3695,55 @@
       <h3 class="mini">Planning cues for this office</h3><ul class="plainlist">${districtCues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <p class="summary">These indicators distinguish this district's operating context. They do not establish what constituents care about; the office should publish its own anonymized casework trends and use direct listening to set policy priorities.</p>
     </section>`;
+    const counties = muniResult && Array.isArray(muniResult.counties) ? muniResult.counties : [...new Set((municipalities || []).map(x => x.county))].sort();
+    const countyNorm = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const regions = NX_211_REGIONS.filter(r => r.counties.some(n => counties.some(c => countyNorm(c) === countyNorm(n))));
+    const countyLinks = counties.map(name => {
+      const website = nxCountyWebsite(name, localityRows);
+      return `<li><strong>${esc(name)} County</strong>${website ? ` · <a href="${escUrl(website)}" target="_blank" rel="noopener">Official county website ${I.ext}</a>` : ""}</li>`;
+    }).join("");
+    const plannedStops = nxMobileStops(d);
+    const municipalRows = municipalities ? municipalities.map(x => {
+      const key = `${x.kind}|${x.county}|${x.name}`;
+      const added = plannedStops.some(p => p.key === key);
+      const website = nxLocalityWebsite(x, localityRows);
+      return `<li class="nx-muni-row"><span><strong>${esc(x.name)}</strong><span class="summary"> ${esc(x.kind)} · ${esc(x.county)} County${website ? ` · <a href="${escUrl(website)}" target="_blank" rel="noopener">Official website ${I.ext}</a>` : ""}</span></span><button class="btn small" type="button" data-nx-add-stop="${esc(key)}" data-name="${esc(x.name)}" ${added ? "disabled" : ""}>${added ? "In rotation" : "Add to rotation"}</button></li>`;
+    }).join("") : "";
+    const mobileRotationHtml = plannedStops.length ? `<ul class="plainlist">${plannedStops.map(p => `<li><strong>${esc(p.name)}</strong> <span class="summary">· ${esc(p.county)} County</span> <button class="btn small" type="button" data-nx-remove-stop="${esc(p.key)}">Remove</button></li>`).join("")}</ul>` : `<p class="summary">No mobile-office stops have been added in this browser yet. Add municipalities above to build a district-wide rotation; confirm an accessible venue and date before publishing.</p>`;
+    const communityHtml = `<section class="card nx-community"><div class="card-head"><h2>Community footprint &amp; service network</h2><span class="summary">NYS ITS Civil Boundaries · district polygon intersection</span></div>
+      ${municipalities ? `<p class="summary">${municipalities.length} municipal jurisdictions intersect this district across ${counties.length} counties. A municipality may be only partly inside the district; verify each constituent's address.</p><div class="nx-muni-columns"><ul class="plainlist">${municipalRows || "<li>No municipal intersections were returned for this district.</li>"}</ul></div>` : `<p class="summary">${municipalityError ? `Municipal boundary lookup failed: ${esc(municipalityError)}. The district's ZIP coverage remains available above.` : "Loading intersecting municipalities from New York State's civil-boundary service…"}</p>`}
+      <h3 class="mini">County governments</h3><ul class="plainlist">${countyLinks || "<li>County coverage will appear when the boundary lookup completes.</li>"}</ul>
+      <h3 class="mini">Mobile-office rotation</h3>${mobileRotationHtml}
+      <p class="summary">Adding a municipality creates a planning reminder only; it does not establish a venue, event date, accessibility, permission or confirmed partnership.</p>
+      <h3 class="mini">Local community and nonprofit referrals</h3>
+      ${regions.length ? `<ul class="plainlist">${regions.map(r => `<li><strong>${esc(r.name)}</strong> · ${esc(r.phone)} · <a href="${escUrl(r.url)}" target="_blank" rel="noopener">Regional community-resource directory ${I.ext}</a><span class="summary">Counties served: ${esc(r.counties.filter(n => counties.includes(n)).join(", "))}</span></li>`).join("")}</ul>` : "<p class=\"summary\">County-level 211 region could not be determined until municipal coverage loads.</p>"}
+      <p class="summary"><a href="https://www.nycon.org/membership/our-current-nonprofit-members" target="_blank" rel="noopener">NYCON nonprofit member directory ${I.ext}</a> · <a href="https://www.211newyork.org/" target="_blank" rel="noopener">211 New York statewide service finder ${I.ext}</a>. These are discovery directories, not endorsements or proof of a local partnership.</p>
+      <h3 class="mini">Recurring constituent issues: evidence status</h3>
+      ${local && local.issues && local.issues.length ? `<p class="summary">Curated local issue areas are available for this district:</p><ul class="plainlist">${local.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="summary">No verified district-level recurring-issue dataset is published for this seat yet. Do not infer issue frequency from election results, party enrollment or demographic characteristics. Track anonymized casework counts by benefits, housing, employment, health coverage, taxes, education, transportation, environment, licensing and veterans' services; publish only aggregated totals that protect constituent privacy.</p>`}
+      <p class="summary">Sources: <a href="https://nysgeohub.ny.gov/arcgis/rest/services/Boundaries/NYS_Civil_Boundaries/FeatureServer" target="_blank" rel="noopener">NYS ITS Civil Boundaries (March 2026) ${I.ext}</a> · <a href="https://data.ny.gov/d/55k6-h6qq" target="_blank" rel="noopener">NYS Locality Hierarchy and Websites ${I.ext}</a> · <a href="https://www.211newyork.org/regions/" target="_blank" rel="noopener">211 NY regional directory ${I.ext}</a>.</p>
+    </section>`;
+
 
     setTimeout(() => {
       const pick = app.querySelector("#nxPick");
       if (pick) pick.addEventListener("change", () => go("nascar", { d: pick.value }, true));
+      app.querySelectorAll("[data-nx-add-stop]").forEach(btn => btn.addEventListener("click", () => {
+        const key = btn.dataset.nxAddStop, name = btn.dataset.name;
+        const parts = key.split("|"), county = parts[1] || "";
+        const stops = nxMobileStops(d);
+        if (!stops.some(p => p.key === key)) {
+          stops.push({ key, name, county });
+          try { localStorage.setItem(nxMobileKey(d), JSON.stringify(stops)); } catch (e) {}
+          render();
+          announce(`${name} added to the mobile-office rotation`);
+        }
+      }));
+      app.querySelectorAll("[data-nx-remove-stop]").forEach(btn => btn.addEventListener("click", () => {
+        const key = btn.dataset.nxRemoveStop;
+        const stops = nxMobileStops(d).filter(p => p.key !== key);
+        try { localStorage.setItem(nxMobileKey(d), JSON.stringify(stops)); } catch (e) {}
+        render(); announce("Mobile-office stop removed");
+      }));
       const list = app.querySelector("#nxChecklist");
       if (!list) return;
       const paint = () => {
@@ -3689,6 +3862,7 @@
       </section>
 
       ${districtProfileHtml}
+      ${communityHtml}
 
       <section class="card nx-check"><div class="card-head"><h2>The playbook</h2><span class="summary" id="nxProgress">${done.size} of ${total} steps done</span></div>
         <div class="nx-track" aria-hidden="true"><span id="nxBar" style="width:${(done.size / total * 100).toFixed(1)}%"></span></div>
