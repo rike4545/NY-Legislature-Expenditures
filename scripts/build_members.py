@@ -115,6 +115,14 @@ def build(chamber: str) -> None:
             "albanyPhone": a.get("PHONE") or "", "email": a.get("EMAIL") or "",
             "districtPhone": a.get("DIST_PHONE") or "",
             "districtOffice": ", ".join(x for x in [addr, a.get("CITY"), f"{a.get('STATE') or ''} {a.get('ZIP') or ''}".strip()] if x),
+            # The district layer supplies the member's public district-office contact.
+            # The linked chamber directory provides member-specific Albany room details.
+            "albanyOffice": ("Legislative Office Building (member room in directory), Albany, NY 12248" if chamber == "assembly"
+                             else "Legislative Office Building (member room in directory), Albany, NY 12247"),
+            "sourceUrl": ("https://assembly.state.ny.us/mem/" if chamber == "assembly"
+                          else "https://www.nysenate.gov/sites/default/files/pdfs/9-2-26-member-directory.pdf"),
+            "sourceLabel": ("Official Assembly member directory" if chamber == "assembly"
+                            else "Official Senate Secretary's office directory (2026)"),
         }
 
     links = {}

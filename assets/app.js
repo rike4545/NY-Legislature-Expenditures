@@ -1849,9 +1849,12 @@
           : `${boeResult(m)}<p class="summary">Not among the departures or losses reported in our sources (City &amp; State, Greenberg Traurig, Wikipedia). Results are unofficial until certified.</p>`}` : ""}
         </div>
         <div>
-          <h2 class="mini">Offices</h2>
-          ${c.districtOffice ? `<p><strong>District office</strong><br>${esc(c.districtOffice)}${c.districtPhone ? `<br>${esc(c.districtPhone)}` : ""}</p>` : ""}
-          ${c.albanyPhone || c.email ? `<p><strong>Albany</strong>${c.albanyPhone ? `<br>${esc(c.albanyPhone)}` : ""}${c.email ? `<br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}</p>` : `<p class="summary">No contact details in the state's district layer.</p>`}
+          <h2 class="mini">Official offices &amp; contact</h2>
+          ${c.districtOffice ? `<p><strong>District office</strong><br>${esc(c.districtOffice)}${c.districtPhone ? `<br><a href="tel:${c.districtPhone.replace(/[^+\d]/g, "")}">${esc(c.districtPhone)}</a>` : ""}</p>` : ""}
+          ${c.albanyOffice || c.albanyPhone ? `<p><strong>Albany office</strong>${c.albanyOffice ? `<br>${esc(c.albanyOffice)}` : ""}${c.albanyPhone ? `<br><a href="tel:${c.albanyPhone.replace(/[^+\d]/g, "")}">${esc(c.albanyPhone)}</a>` : ""}</p>` : ""}
+          ${c.email ? `<p><strong>Email</strong><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ""}
+          ${c.sourceUrl ? `<p class="summary"><a href="${escUrl(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceLabel || "Official contact directory")} ${I.ext}</a></p>` : ""}
+          ${!c.districtOffice && !c.albanyOffice && !c.albanyPhone && !c.email ? `<p class="summary">No official contact details are available in the source data.</p>` : ""}
         </div>
       </div>
       ${roleGroups.length || linked.length || stipends.length || elsewhere.size ? `<div class="profile-grid">
