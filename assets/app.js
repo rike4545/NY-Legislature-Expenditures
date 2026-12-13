@@ -2712,6 +2712,7 @@
       <h1>Salaries</h1>
       <p class="lede">Every person on the ${esc(CH.name)} payroll in ${esc(periodName(DB))}, with their regular pay turned into a yearly rate, so someone who worked two months can be compared with someone who worked all six.</p>
       <div class="callout"><strong>How it's calculated.</strong> For each person in each office, regular pay lines are added up and divided by the days their service dates cover, then scaled to 364 days (26 biweekly pay periods). A member paid $70,999.98 for 182 days annualizes to $142,000, the legislative base salary. One-time payments (lump-sum vacation, deferral payments, stipends, allowances, back pay) and stints under one pay period are left out. ${CH.id === "senate" ? "Senators' own MEMBER lines are different: the Senate reports them with only a check date and one amount for the whole report (usually $71,000, 13 checks; $65,538, 12 checks, in the report ending March 2025). Their rate is the base salary set in law, and the amount is shown as a number of biweekly checks at that rate. Leadership stipends (Temporary President, Minority Leader and so on) are paid in uneven lumps and are shown as reported on each senator's page, not annualized." : ""} New York's base legislator salary is $142,000 (<a href="https://www.ncsl.org/about-state-legislatures/2025-legislator-compensation" target="_blank" rel="noopener">NCSL, 2025</a>). It's an estimate of a yearly rate, not a reported salary.</div>
+      ${sessionCalHTML()}
       <p class="summary paywin">${payWindowNote(DB)}</p>
       ${CH.id === "senate" && pr ? payrollYearsCard(pr) : ""}
       <div class="grid kpis">
@@ -3569,6 +3570,18 @@
     ["Close a case only after telling the constituent the outcome", "Record what was recovered, such as back benefits, refunds or a reinstated payment, and report it in the quarterly numbers."],
     ["Keep case files private and report only totals", "Public reports use counts, agencies and days to resolve, never names or the details of a case."],
   ];
+  // Scheduled session days, January to June 2026, from the Assembly's 2026 Legislative Session Calendar.
+  const SESSION_CAL = {
+    source: "Assembly 2026 Legislative Session Calendar",
+    url: "https://assembly.state.ny.us/write/upload/leg/session_cal/session_calendar_2026.pdf",
+    months: [["Jan", [7, 12, 13, 20, 21, 26, 27, 28]], ["Feb", [3, 4, 5, 9, 10, 11, 23, 24, 25, 26]], ["Mar", [4, 5, 9, 10, 11, 12, 16, 17, 18, 19, 23, 24, 25, 26, 30, 31]], ["Apr", [1, 20, 21, 22, 27, 28, 29]], ["May", [4, 5, 6, 7, 11, 12, 13, 14, 18, 19, 20, 21, 26, 27, 28, 29]], ["Jun", [1, 2, 3, 4]]],
+  };
+  function sessionCalHTML() {
+    const total = SESSION_CAL.months.reduce((n, [, days]) => n + days.length, 0);
+    const byMonth = SESSION_CAL.months.map(([m, days]) => `${m} ${days.length}`).join(" · ");
+    return `<div class="callout nx-session"><strong>Session days in 2026: ${total}.</strong> The Legislature convened January 7 and the last scheduled session day in this calendar is June 4. Scheduled days by month: ${byMonth}. Source: <a href="${SESSION_CAL.url}" target="_blank" rel="noopener">${esc(SESSION_CAL.source)}</a>. This is the Assembly's calendar; the Senate's own 2026 schedule was not available to check, so the Senate may differ. Scheduled days are not the same as days a member was present.</div>`;
+  }
+
   const NX_RULES = [
     "Constituent services are nonpartisan: everyone gets the same help, however they voted.",
     "Official and campaign work stay apart: separate email, phones and time. Senate and Assembly rules and the Public Officers Law apply.",
@@ -4041,6 +4054,7 @@
         <section class="card"><h2>Ground rules</h2><ul>${NX_RULES.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></section>
       </div>
 
+      ${sessionCalHTML()}
       <div class="grid two nx-roles">
         <section class="card"><div class="card-head"><h2>Chief of staff: what works</h2><span class="summary">running the office, not just the calendar</span></div>
           <ol class="plainlist">${NX_CHIEF.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ol>
