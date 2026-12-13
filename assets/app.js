@@ -3219,7 +3219,7 @@
         <div class="member-hero-main">
           <div class="member-kicker">${esc(CH.name)} · DISTRICT ${d.district}</div>
           <h1>${esc(d.member)} ${s ? electionChip(s, true) : ""}</h1>
-          <p class="member-subline">${d.party ? `<span class="chip">${esc(d.party)}</span>` : ""}<span>${esc(CH.abbr)}-${d.district}</span><span>New York State Legislature</span></p>
+          <p class="member-subline">${(() => { const mm = (MEMBERS[CH.id] || {})[d.unitName] || {}; const cau = mm.caucus || d.party; return `${cau ? `<span class="chip">${esc(cau)} caucus</span>` : ""}${mm.socialist ? `<a class="chip" href="${escUrl(mm.socialist.source)}" target="_blank" rel="noopener" title="Listed as a Socialist in Office by NYC-DSA (list retrieved ${esc(mm.socialist.retrieved)})">NYC-DSA endorsed ${I.ext}</a>` : ""}`; })()}<span>${esc(CH.abbr)}-${d.district}</span><span>New York State Legislature</span></p>
           <div class="member-links">${s ? `<a href="${unitHref(s.id)}">Office spending profile ${I.r}</a>` : ""}${s && (BALLOTPEDIA[CH.id] || {})[s.name] ? `<a href="${escUrl(BALLOTPEDIA[CH.id][s.name])}" target="_blank" rel="noopener">Ballotpedia ${I.ext}</a>` : ""}<a href="${buildHash("sheet/" + d.district, {})}">Printable fact sheet ${I.r}</a></div>
         </div>
         <div class="member-hero-actions">${s ? pinBtn(s.name) : ""}${candidateCheckLink(CH.id, d.district)}</div>
