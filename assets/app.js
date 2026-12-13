@@ -3599,8 +3599,11 @@
   function sessionCalHTML() {
     return SESSION_CALS.map((cal) => {
       const total = cal.months.reduce((n, [, days]) => n + days.length, 0);
-      const byMonth = cal.months.map(([m, days]) => `${m} ${days.length}`).join(" · ");
-      return `<div class="callout nx-session"><strong>Session days in ${cal.year}: ${total}.</strong> The Legislature convened ${cal.convenes} and the last scheduled session day in this calendar is ${cal.lastDay}. Scheduled days by month: ${byMonth}. Source: <a href="${cal.url}" target="_blank" rel="noopener">Assembly ${cal.year} Legislative Session Calendar</a>. This is the Assembly's calendar; the Senate's own ${cal.year} schedule was not available to check, so the Senate may differ. Scheduled days are not the same as days a member was present.</div>`;
+      const MONTHS = ["January", "February", "March", "April", "May", "June"];
+      const rows = cal.months.map(([m, days], i) => `<tr><th scope="row">${MONTHS[i]}</th><td class="num">${days.length}</td><td>${days.map((d) => `${m} ${d}`).join(", ")}</td></tr>`).join("");
+      return `<div class="callout nx-session"><strong>Session days in ${cal.year}: ${total}.</strong> The Legislature convened ${cal.convenes}; the last scheduled session day in this calendar is ${cal.lastDay}. Source: <a href="${cal.url}" target="_blank" rel="noopener">Assembly ${cal.year} Legislative Session Calendar</a>. This is the Assembly's calendar; the Senate's own ${cal.year} schedule was not available to check, so the Senate may differ. Scheduled days are not the same as days a member was present.
+        <details class="nx-session-dates"><summary>Scheduled dates by month</summary>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Month</th><th scope="col" class="num">Days</th><th scope="col">Dates</th></tr></thead><tbody>${rows}</tbody></table></div></details></div>`;
     }).join("");
   }
 
