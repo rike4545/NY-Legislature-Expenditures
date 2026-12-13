@@ -11,6 +11,7 @@
   const PAGE_SIZE = 50;
   const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+  let PERIODS_READY = false; // true once every report period and the lobbying files are loaded
   let DB = null;      // currently selected period
   let PREV = null;    // the period before it, for comparisons (or null)
   let PERIODS = [];   // manifest, newest first
@@ -200,6 +201,36 @@
   }
 
   /* ---------- data load & indexing ---------- */
+  // One report period: the raw file, indexed, plus its trips when it has them.
+  async function loadPeriod(ch, pm) {
+    const bundled = window.__EXPENDITURE_BUNDLE__;
+    const raw = bundled ? bundled.data[pm.file] : await (await fetch(pm.file)).json();
+    const db = indexPeriod(pm.id, raw);
+    if (pm.travel) {
+      try {
+        const t = bundled ? bundled.data[pm.travel] : await (await fetch(pm.travel)).json();
+        db.travel = { categories: t.categories, byUnit: new Map() };
+        for (const trip of t.trips) {
+          const [u, check, begin, end, dest, purpose, amounts, total] = trip;
+          if (!db.travel.byUnit.has(u)) db.travel.byUnit.set(u, []);
+          db.travel.byUnit.get(u).push({ check, begin, end, dest, purpose, amounts, total });
+        }
+      } catch (e) { /* trips are optional */ }
+    }
+    DBS[ch.id + "/" + pm.id] = db;
+  }
+  // Everything the first screen does not need: the older periods and lobbying. Runs after first render.
+  async function loadRest() {
+    const bundled = window.__EXPENDITURE_BUNDLE__;
+    await Promise.all(CHAMBERS.flatMap((ch) => ch.periods.slice(2).map((pm) => loadPeriod(ch, pm))));
+    await Promise.all(CHAMBERS.map(async (ch) => {
+      try {
+        const lbFile = `data/${ch.id}/lobbying.json`;
+        LOBBY[ch.id] = bundled ? bundled.data[lbFile] || null : await (await fetch(lbFile)).json();
+      } catch (e) { LOBBY[ch.id] = null; }
+    }));
+  }
+
   async function load() {
     const bundled = window.__EXPENDITURE_BUNDLE__;
     CHAMBERS = bundled ? bundled.chambers : await (await fetch("data/chambers.json")).json();
@@ -209,22 +240,7 @@
     try { OVERLAP = bundled ? bundled.data["data/district_overlap.json"] || null : await (await fetch("data/district_overlap.json")).json(); } catch (e) { OVERLAP = null; }
     try { LIMITS = bundled ? bundled.data["data/limits_2026.json"] || null : await (await fetch("data/limits_2026.json")).json(); } catch (e) { LIMITS = null; }
     await Promise.all(CHAMBERS.map(async (ch) => {
-      await Promise.all(ch.periods.map(async (pm) => {
-        const raw = bundled ? bundled.data[pm.file] : await (await fetch(pm.file)).json();
-        const db = indexPeriod(pm.id, raw);
-        if (pm.travel) {
-          try {
-            const t = bundled ? bundled.data[pm.travel] : await (await fetch(pm.travel)).json();
-            db.travel = { categories: t.categories, byUnit: new Map() };
-            for (const trip of t.trips) {
-              const [u, check, begin, end, dest, purpose, amounts, total] = trip;
-              if (!db.travel.byUnit.has(u)) db.travel.byUnit.set(u, []);
-              db.travel.byUnit.get(u).push({ check, begin, end, dest, purpose, amounts, total });
-            }
-          } catch (e) { /* trips are optional */ }
-        }
-        DBS[ch.id + "/" + pm.id] = db;
-      }));
+      await Promise.all(ch.periods.slice(0, 2).map((pm) => loadPeriod(ch, pm)));
       try {
         DIST[ch.id] = bundled ? bundled.data[ch.districts] || [] : await (await fetch(ch.districts)).json();
       } catch (e) { DIST[ch.id] = []; }
@@ -277,10 +293,6 @@
         const hFile = `data/${ch.id}/history.json`;
         HISTORY[ch.id] = bundled ? bundled.data[hFile] || null : await (await fetch(hFile)).json();
       } catch (e) { HISTORY[ch.id] = null; }
-      try {
-        const lbFile = `data/${ch.id}/lobbying.json`;
-        LOBBY[ch.id] = bundled ? bundled.data[lbFile] || null : await (await fetch(lbFile)).json();
-      } catch (e) { LOBBY[ch.id] = null; }
       try {
         const omFile = `data/${ch.id}/outside_money.json`;
         OUTSIDE[ch.id] = bundled ? bundled.data[omFile] || null : await (await fetch(omFile)).json();
@@ -623,6 +635,13 @@
     DISTRICT_BY_UNIT = DIST_BY_UNIT[CH.id] || new Map();
   }
 
+  // A period is ready when its data and the data of the period before it (used for changes) are loaded.
+  function periodReady(id) {
+    if (PERIODS_READY) return true;
+    const i = PERIODS.findIndex((pm) => pm.id === id);
+    if (i < 0) return true;
+    return !!dbFor(PERIODS[i].id) && (!PERIODS[i + 1] || !!dbFor(PERIODS[i + 1].id));
+  }
   function selectPeriod(id) {
     const i = Math.max(0, PERIODS.findIndex((pm) => pm.id === id));
     DB = dbFor(PERIODS[i].id);
@@ -1275,6 +1294,7 @@
   function chq(c) { return c.id === CH.id ? {} : { c: c.id, p: "" }; }
   function searchIndex() {
     if (SEARCH_INDEX) return SEARCH_INDEX;
+    if (!PERIODS_READY) return [];
     const out = [];
     const add = (e) => { e.n = norm(e.label + " " + (e.alt || "")); e.w = e.n.split(" "); out.push(e); };
     for (const c of CHAMBERS) {
@@ -1808,7 +1828,7 @@
     if (!b) return "";
     const [fyStart, fyEnd] = BUDGET.fiscalYears.appropriated;
     const pms = CH.periods.filter((pm) => pm.start >= fyStart && pm.end <= fyEnd);
-    if (pms.length < 2) return "";
+    if (pms.length < 2 || !PERIODS_READY) return "";
     const skip = new Set(b.separateOffices || []);
     const spent = { ps: 0, mo: 0, travel: 0 };
     for (const pm of pms) for (const u of dbFor(pm.id).unitStats) if (!skip.has(u.name)) for (const g of ["ps", "mo", "travel"]) spent[g] += u.byType[g] || 0;
@@ -2438,7 +2458,7 @@
   }
 
   function otherPeriodLinks(s) {
-    const others = PERIODS.filter((pm) => pm.id !== DB.id).map((pm) => ({ pm, u: dbFor(pm.id).byName.get(s.name) })).filter((x) => x.u);
+    const others = PERIODS.filter((pm) => pm.id !== DB.id && dbFor(pm.id)).map((pm) => ({ pm, u: dbFor(pm.id).byName.get(s.name) })).filter((x) => x.u);
     if (!others.length) return "";
     return `<p class="summary">Also in: ${others.map((x) => `<a href="${buildHash("unit/" + x.u.id, { p: x.pm.id === PERIODS[0].id ? "" : x.pm.id })}">${esc(periodName(dbFor(x.pm.id)))}</a>`).join(" · ")}</p>`;
   }
@@ -3351,7 +3371,7 @@
     }).join("");
 
     const ps = prevUnit(s);
-    const periodsBars = PERIODS.slice().reverse().map((pm) => { const u = dbFor(pm.id).byName.get(s.name); return { key: pm.id, label: periodName(dbFor(pm.id)), total: u ? u.actual : 0, cur: pm.id === DB.id }; });
+    const periodsBars = PERIODS.slice().reverse().filter((pm) => dbFor(pm.id)).map((pm) => { const u = dbFor(pm.id).byName.get(s.name); return { key: pm.id, label: periodName(dbFor(pm.id)), total: u ? u.actual : 0, cur: pm.id === DB.id }; });
     const maxP = Math.max(1, ...periodsBars.map((x) => x.total));
 
     const nbrRows = [d, ...nbrs].map((x) => ({ x, u: unitOf(x) })).filter((r) => r.u).sort((a, b) => b.u.actual - a.u.actual);
@@ -4336,6 +4356,7 @@
     document.body.dataset.view = view || "overview";
     const before = DB && CH ? CH.id + DB.id : "";
     selectChamber(params.c || (view === "nascar" && CHAMBERS.some((c) => c.id === "senate") ? "senate" : CHAMBERS[0].id));
+    if (!periodReady(params.p || PERIODS[0].id)) { app.innerHTML = `<p class="loading">Loading the older reports…</p>`; return; }
     selectPeriod(params.p || PERIODS[0].id);
     syncPeriodUI();
     if (before && before !== CH.id + DB.id) lastView = "";
@@ -4478,7 +4499,8 @@
         // Unit ids differ between periods: carry the unit across by name.
         if (view === "unit") {
           const cur = DB.unitStats[Number(arg)];
-          const target = cur && dbFor(sel.value).byName.get(cur.name);
+          const tdb = dbFor(sel.value);
+          const target = cur && tdb && tdb.byName.get(cur.name);
           if (target) { location.hash = buildHash("unit/" + target.id, { p: sel.value }); return; }
           location.hash = buildHash("units", { p: sel.value }); return;
         }
@@ -4518,6 +4540,7 @@
     wireTips(); wirePins();
     wireSearchBox(document.getElementById("globalSearchInput"), document.getElementById("globalSearch"));
     render();
+    loadRest().then(() => { PERIODS_READY = true; render(); }).catch((err) => console.error(err));
   }).catch((err) => {
     console.error(err);
     app.innerHTML = `<p class="empty">Couldn't load the data file. If you opened index.html directly from disk, run a local server instead (see README).</p>`;
