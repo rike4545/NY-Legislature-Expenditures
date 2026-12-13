@@ -2598,6 +2598,80 @@
     const parts = order.filter((k) => c[k]).map((k) => `<a class="ov-chip" href="${buildHash("salaries", { fam: k, q: `"${(db.units[unitId].name || "").toLowerCase()}"` })}" title="${esc(roleByKey(k).what || "")}">${esc(roleByKey(k).label)} <strong>${c[k]}</strong></a>`);
     return parts.length ? `<p class="overlap"><span class="ov-label">Staff by role:</span> ${parts.join("")} <a class="summary" href="${buildHash("salaries", { roles: "1" })}#roles">what the roles do</a></p>` : "";
   }
+  /* ---------- Chiefs of staff: one row per member office, so a district can see its chief's pay in context ---------- */
+  function chiefRows(db) {
+    const distByUnit = new Map(DISTRICTS.filter((x) => x.unitName).map((x) => [x.unitName, x]));
+    return db.members.map((s) => {
+      const cands = db.salaries.filter((x) => x.u === s.id && /CHIEF OF STAFF/.test(x.titles.split(" → ").pop()) && !/DEPUTY|ASSISTANT|ASST/.test(x.titles));
+      cands.sort((a, b) => b.annual - a.annual);
+      const best = cands[0] || null;
+      return { s, d: distByUnit.get(s.name) || null, best, pay: best ? best.annual : null,
+        payee: best ? db.payees[best.p] : "", title: best ? best.titles.split(" → ").pop() : "" };
+    });
+  }
+  function viewChiefs(params) {
+    const state = { q: params.q || "", sort: params.sort || "district", dir: params.dir || "asc" };
+    const tokens = tokenize(state.q);
+    const all = chiefRows(DB);
+    const pays = all.filter((r) => r.pay != null).map((r) => r.pay);
+    const typical = pays.length ? median(pays) : null;
+    const list = all.filter((r) => matchesTokens(`${r.d ? r.d.district : ""} ${r.s.name} ${r.payee} ${r.title}`.toLowerCase(), tokens));
+    const key = {
+      district: (r) => (r.d ? r.d.district : 9999),
+      member: (r) => displayName(r.s),
+      pay: (r) => (r.pay == null ? -1 : r.pay),
+      spend: (r) => r.s.perMonth,
+      staff: (r) => r.s.staffCount,
+    }[state.sort] || ((r) => (r.d ? r.d.district : 9999));
+    list.sort((a, b) => { const x = key(a), y = key(b); const c = typeof x === "string" ? x.localeCompare(y) : x - y; return state.dir === "asc" ? c : -c; });
+    const top = pays.length ? Math.max(...pays) : null;
+    const topRow = top == null ? null : all.find((r) => r.pay === top);
+    const update = (patch) => go("chiefs", { ...state, ...patch }, true);
+    const th = (k, label) => `<th scope="col" class="sortable${state.sort === k ? " sorted" + (state.dir === "asc" ? " asc" : "") : ""}" data-sort="${k}"><button type="button" class="th-sort">${label}</button></th>`;
+    const vs = (pay) => (pay == null || typical == null ? "—" : `${pay - typical >= 0 ? "+" : "−"}${money0(Math.abs(pay - typical))}`);
+    const csvRows = list.map((r) => [r.d ? r.d.district : "", displayName(r.s), titleCase(r.payee), titleCase(r.title), r.pay == null ? "" : Math.round(r.pay), r.s.perMonth == null ? "" : Math.round(r.s.perMonth), r.s.staffCount]);
+    app.innerHTML = `
+      <div class="crumbs"><a href="${buildHash("salaries", {})}">${I.l} Salaries</a></div>
+      <h1>Chiefs of staff</h1>
+      <p class="lede">One row per ${esc(CH.name)} member office. The chief of staff is the highest-paid title with "chief of staff" in it on the ${esc(periodName(DB))} report; deputy and assistant chiefs are left out. Pay is annualized as on the Salaries page. Search by district, member or name, sort any column, or download the list.</p>
+      <div class="grid kpis small">
+        ${kpi("Offices with a chief listed", `${int.format(pays.length)} of ${int.format(all.length)}`, "titles as printed in the report")}
+        ${kpi("Typical chief of staff pay", typical == null ? "—" : money0(typical), "median annualized pay, this report")}
+        ${kpi("Highest chief of staff pay", top == null ? "—" : money0(top), topRow ? `${displayName(topRow.s)}, ${CH.abbr} ${topRow.d ? topRow.d.district : "?"}` : "")}
+      </div>
+      <div class="filters">
+        <label class="wide">Search district, member or chief of staff<input type="search" id="cq" value="${esc(state.q)}" placeholder="e.g. 36, Moreno, chief"></label>
+        <button type="button" id="cCsv" class="btn">Download CSV</button>
+      </div>
+      <p class="summary">${int.format(list.length)} ${list.length === 1 ? "office" : "offices"} shown</p>
+      <div class="table-wrap"><table class="cf-table stack-sm">
+        <thead><tr>${th("district", "District")}${th("member", "Member office")}<th scope="col">Chief of staff</th>${th("pay", "Annualized pay")}<th scope="col" class="num">Vs. typical</th>${th("spend", "Spending per month")}${th("staff", "Staff on payroll")}</tr></thead>
+        <tbody>${list.length ? list.map((r) => `<tr>
+          <td>${r.d ? `<a href="${buildHash("district/" + r.d.district, {})}">${CH.abbr} ${r.d.district}</a>` : "—"}</td>
+          <td><a href="${unitHref(r.s.id)}">${esc(displayName(r.s))}</a></td>
+          <td>${r.best ? `<a href="${buildHash("salaries", { q: `"${r.payee.toLowerCase()}"` })}">${esc(titleCase(r.payee))}</a><br><span class="summary">${esc(titleCase(r.title))}</span>` : `<span class="summary">none listed on this report</span>`}</td>
+          <td class="num">${r.pay == null ? "—" : `<strong>${money0(r.pay)}</strong>`}</td>
+          <td class="num">${vs(r.pay)}</td>
+          <td class="num">${money0(r.s.perMonth)}</td>
+          <td class="num">${int.format(r.s.staffCount)}</td></tr>`).join("") : `<tr><td colspan="7" class="empty">No offices match.</td></tr>`}</tbody>
+      </table></div>
+      <p class="summary">Titles are as the reports print them, so the same job can be titled differently from office to office. An office marked "none listed" has no title with "chief of staff" in this report. Spending is the office's actual spending per month; staff count is people on payroll in this report.</p>`;
+    wireChiefs(params);
+    return null;
+  }
+  function wireChiefs(params) {
+    const state = { q: params.q || "", sort: params.sort || "district", dir: params.dir || "asc" };
+    const update = (patch) => go("chiefs", { ...state, ...patch }, true);
+    const cq = app.querySelector("#cq");
+    let timer;
+    cq.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { update({ q: cq.value }); focusEnd("#cq"); }, 220); });
+    app.querySelector("#cCsv").addEventListener("click", () => {
+      const rows = chiefRows(DB).filter((r) => matchesTokens(`${r.d ? r.d.district : ""} ${r.s.name} ${r.payee} ${r.title}`.toLowerCase(), tokenize(state.q)));
+      downloadCSV(`chiefs-of-staff-${CH.id}-${DB.id}.csv`, ["District", "Member office", "Chief of staff", "Title", "Annualized pay", "Spending per month", "Staff on payroll"],
+        rows.map((r) => [r.d ? r.d.district : "", displayName(r.s), titleCase(r.payee), titleCase(r.title), r.pay == null ? "" : Math.round(r.pay), r.s.perMonth == null ? "" : Math.round(r.s.perMonth), r.s.staffCount]));
+    });
+    wireSortHeaders(app, state, update, { district: "asc", member: "asc", pay: "desc", spend: "desc", staff: "desc" });
+  }
   function viewSalaries(params) {
     const state = { q: params.q || "", kind: params.kind || "", fam: params.fam || "", min: params.min || "", sort: params.sort || "annual", dir: params.dir || "desc", page: Math.max(1, Number(params.page) || 1) };
     const tokens = tokenize(state.q);
@@ -4001,7 +4075,7 @@
     const v = el.value; el.value = ""; el.value = v;
   }
   function setActiveTab(view) {
-    const tab = { overview: "overview", units: "units", unit: "units", records: "records", payees: "payees", about: "about", compare: "compare", map: "map", district: "map", salaries: "salaries", person: "payroll", payroll: "payroll", stats: "stats", donations: "donations", scorecard: "scorecard", find: "find", vendors: "vendors", search: "search", sheet: "map", changes: "changes", endorsements: "endorsements", nascar: "nascar" }[view] || "overview";
+    const tab = { overview: "overview", units: "units", unit: "units", records: "records", payees: "payees", about: "about", compare: "compare", map: "map", district: "map", salaries: "salaries", chiefs: "chiefs", person: "payroll", payroll: "payroll", stats: "stats", donations: "donations", scorecard: "scorecard", find: "find", vendors: "vendors", search: "search", sheet: "map", changes: "changes", endorsements: "endorsements", nascar: "nascar" }[view] || "overview";
     let here = "";
     document.querySelectorAll(".tabs a").forEach((a) => { const on = a.dataset.tab === tab; a.classList.toggle("active", on); if (on) { a.setAttribute("aria-current", "page"); here = a.textContent; } else a.removeAttribute("aria-current"); });
     document.querySelectorAll(".navgroup").forEach((g) => g.classList.toggle("active", !!g.querySelector("a.active")));
@@ -4182,7 +4256,7 @@
       <span class="summary" data-tip="Share of this district's land area inside each ${esc(other.name)} district (2024 lines). Land isn't people: a dense neighborhood can hold most residents on a small share of the land.">by land area</span></p>`;
   }
   /* A Senate/Assembly switch at the top of every page that has one in each chamber. */
-  const BOTH_CHAMBER_VIEWS = new Set(["overview", "units", "records", "payees", "salaries", "stats", "donations", "scorecard", "map", "compare", "vendors", "changes", "endorsements"]);
+  const BOTH_CHAMBER_VIEWS = new Set(["overview", "units", "records", "payees", "salaries", "chiefs", "stats", "donations", "scorecard", "map", "compare", "vendors", "changes", "endorsements"]);
   function pageSwitch(view) {
     if (CHAMBERS.length < 2 || !BOTH_CHAMBER_VIEWS.has(view || "overview")) return "";
     return `<div class="page-switch" role="group" aria-label="Show this page for">${CHAMBERS.map((c) => `<a href="${c.id === CH.id ? "#" : chamberHref(c.id)}" class="${c.id === CH.id ? "on" : ""}"${c.id === CH.id ? ' aria-current="page"' : ""}>${esc(c.name)}</a>`).join("")}</div>`;
@@ -4206,6 +4280,7 @@
       case "records": html = viewRecords(params); break;
       case "payees": html = viewPayees(params); break;
       case "salaries": html = viewSalaries(params); break;
+      case "chiefs": html = viewChiefs(params); break;
       case "person": html = viewPerson(params); break;
       case "payroll": html = viewPayroll(params); break;
       case "stats": html = viewStats(); break;
@@ -4359,7 +4434,7 @@
     sw.querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.c === CH.id); b.setAttribute("aria-pressed", b.dataset.c === CH.id); });
     document.title = `NY ${CH.name} Expenditures · ${periodName(DB)}`;
     // Keep the chamber and period when moving between tabs.
-    const tabView = { overview: "", units: "units", records: "records", map: "map", compare: "compare", salaries: "salaries", payroll: "payroll", stats: "stats", donations: "donations", scorecard: "scorecard", find: "find", vendors: "vendors", payees: "payees", changes: "changes", nascar: "nascar", about: "about" };
+    const tabView = { overview: "", units: "units", records: "records", map: "map", compare: "compare", salaries: "salaries", chiefs: "chiefs", payroll: "payroll", stats: "stats", donations: "donations", scorecard: "scorecard", find: "find", vendors: "vendors", payees: "payees", changes: "changes", nascar: "nascar", about: "about" };
     document.querySelectorAll(".tabs a[data-tab]").forEach((a) => { a.href = a.dataset.tab === "nascar" ? buildHash("nascar", { c: CHAMBERS.some((c) => c.id === "senate") ? "senate" : CH.id }) : buildHash(tabView[a.dataset.tab] ?? a.dataset.tab, {}); });
     const brand = document.querySelector(".brand-title");
     if (brand) brand.href = buildHash("", {});
