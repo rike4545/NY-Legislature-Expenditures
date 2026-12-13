@@ -95,6 +95,24 @@ def match(name: str, members: list):
     return cands[0] if len(cands) == 1 else None
 
 
+def attach_socialists(chamber: str, out: dict, districts: list) -> None:
+    """Tag members listed as NYC-DSA Socialists in Office (data/raw/socialists/nycdsa_sios.tsv)
+    and set each member's caucus from the district layer's party (the conference they sit with)."""
+    path = ROOT / "data/raw/socialists/nycdsa_sios.tsv"
+    if path.exists():
+        for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"):
+            if r["chamber"] != chamber:
+                continue
+            if r["unit"] not in out:
+                print(f"  socialist list: no member record for {r['listed_as']} ({chamber} {r['district']})")
+                continue
+            out[r["unit"]]["socialist"] = {"org": "NYC-DSA", "source": r["source"], "retrieved": r["retrieved"]}
+    for d in districts:
+        unit = d.get("unitName")
+        if unit in out and d.get("party"):
+            out[unit]["caucus"] = d["party"]
+
+
 def build(chamber: str) -> None:
     periods = sorted((ROOT / f"data/{chamber}/periods").glob("*.json"))
     latest = json.loads(periods[-1].read_text())
@@ -168,6 +186,7 @@ def build(chamber: str) -> None:
             out.setdefault(by_district[int(r["district"])], {})["profileUrl"] = r["url"]
 
     attach_disclosures(chamber, out, current)
+    attach_socialists(chamber, out, districts)
     attach_boe(chamber, out, by_district)
 
     (ROOT / f"data/{chamber}/members.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
