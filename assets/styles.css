@@ -84,6 +84,8 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0;
 
 main { padding-top: 20px; padding-bottom: 40px; outline: none; }
 .loading { color: var(--muted); }
+/* While data loads, keep the footer below the fold so it does not jump when the page fills in. */
+#app:has(> .loading) { min-height: 100vh; }
 h1 { font-size: 24px; margin: 0 0 4px; }
 h2 { font-size: 17px; margin: 0 0 12px; }
 .lede { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
@@ -240,7 +242,7 @@ svg.locator .locbox { fill: none; stroke: var(--text); stroke-width: 1.2; }
 /* Chamber switch + both-chambers card */
 .brand-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 .brand-controls .period-pick { margin-top: 0; }
-.chamber-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.chamber-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; min-height: 30px; }
 .chamber-switch button { border: 0; border-radius: 0; padding: 4px 12px; font-size: 13px; font-weight: 600; background: var(--surface); color: var(--muted); }
 .chamber-switch button + button { border-left: 1px solid var(--border); }
 .chamber-switch button.on { background: var(--accent); color: #fff; }
