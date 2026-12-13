@@ -3550,6 +3550,25 @@
     ["Follow up with the agency on a stalled case", "Every 10 business days"],
     ["Close a case", "Only after telling the constituent the outcome"],
   ];
+  // Best practice for the two roles that run a district office day to day. Each item is one habit, not a rule of the chamber.
+  const NX_CHIEF = [
+    ["Agree on three to five priorities with the member each month", "Put the issues, the bills behind them and the district asks in one list. Staff work from it, and anything outside it waits for a decision."],
+    ["Hold one weekly staff meeting with a fixed agenda", "Open cases, deadlines for the week, calendar changes and any mail or press going out. Keep notes so decisions are not made twice."],
+    ["Check every outgoing mailing and newsletter against the blackout rules first", "Mass mail with a candidate's name or likeness is limited in the weeks before an election (see the rules on this page). Check the date before anything is printed."],
+    ["Track the money monthly against the report's categories", "Compare payroll, office costs and travel with last period. Check any trip against the per diem and mileage rules before it is booked."],
+    ["Write a job description and a 30-day plan for every district role", "Say what the person owns, who they report to and how their work is measured. Check any pay offer against the Salaries page for that job family."],
+    ["Keep the official and campaign work apart", "Separate email, phones and time. Ask before anyone uses an office device, list or staff time for a campaign."],
+    ["Review the office with the member every quarter", "What got done, what is stuck, which casework kept coming back, and what to change in the rotation or the staffing."],
+  ];
+  const NX_CONST = [
+    ["Sort every request by deadline before anything else", "A cutoff, an eviction date, a shutoff or an appeal window goes to the top of the queue, even if the person called about something else."],
+    ["Get the signed release on the first call, and log the date", "No agency will discuss a person's case without it. Note the date it was signed in the tracker."],
+    ["Give the constituent a next step and a date, not \"we're looking into it\"", "Say who has the case, what happens next and when they will hear again. Then do it."],
+    ["Escalate a repeat problem instead of solving it one case at a time", "When the same agency error hits many people, send the pattern to policy staff with the case count and examples."],
+    ["Make a warm handoff for local problems", "Call the town, village or county office, name the person you reached, and give the constituent that name and number."],
+    ["Close a case only after telling the constituent the outcome", "Record what was recovered, such as back benefits, refunds or a reinstated payment, and report it in the quarterly numbers."],
+    ["Keep case files private and report only totals", "Public reports use counts, agencies and days to resolve, never names or the details of a case."],
+  ];
   const NX_RULES = [
     "Constituent services are nonpartisan: everyone gets the same help, however they voted.",
     "Official and campaign work stay apart: separate email, phones and time. Senate and Assembly rules and the Public Officers Law apply.",
@@ -4020,6 +4039,15 @@
           <table class="sheet-table"><tbody>${NX_STANDARDS.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table>
         </section>
         <section class="card"><h2>Ground rules</h2><ul>${NX_RULES.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></section>
+      </div>
+
+      <div class="grid two nx-roles">
+        <section class="card"><div class="card-head"><h2>Chief of staff: what works</h2><span class="summary">running the office, not just the calendar</span></div>
+          <ol class="plainlist">${NX_CHIEF.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ol>
+        </section>
+        <section class="card"><div class="card-head"><h2>Constituent services: what works</h2><span class="summary">casework from first call to closed file</span></div>
+          <ol class="plainlist">${NX_CONST.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ol>
+        </section>
       </div>
 
       <section class="card nx-comms"><div class="card-head"><h2>Communications plan</h2><span class="summary">who the office talks to, how and how often</span></div>
