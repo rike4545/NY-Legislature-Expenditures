@@ -3570,16 +3570,17 @@
     ["Close a case only after telling the constituent the outcome", "Record what was recovered, such as back benefits, refunds or a reinstated payment, and report it in the quarterly numbers."],
     ["Keep case files private and report only totals", "Public reports use counts, agencies and days to resolve, never names or the details of a case."],
   ];
-  // Scheduled session days, January to June 2026, from the Assembly's 2026 Legislative Session Calendar.
-  const SESSION_CAL = {
-    source: "Assembly 2026 Legislative Session Calendar",
-    url: "https://assembly.state.ny.us/write/upload/leg/session_cal/session_calendar_2026.pdf",
-    months: [["Jan", [7, 12, 13, 20, 21, 26, 27, 28]], ["Feb", [3, 4, 5, 9, 10, 11, 23, 24, 25, 26]], ["Mar", [4, 5, 9, 10, 11, 12, 16, 17, 18, 19, 23, 24, 25, 26, 30, 31]], ["Apr", [1, 20, 21, 22, 27, 28, 29]], ["May", [4, 5, 6, 7, 11, 12, 13, 14, 18, 19, 20, 21, 26, 27, 28, 29]], ["Jun", [1, 2, 3, 4]]],
-  };
+  // Scheduled session days, January to June, from the Assembly's legislative session calendars.
+  const SESSION_CALS = [
+    { year: 2026, convenes: "January 7", lastDay: "June 4", url: "https://assembly.state.ny.us/write/upload/leg/session_cal/session_calendar_2026.pdf", months: [["Jan", [7, 12, 13, 20, 21, 26, 27, 28]], ["Feb", [3, 4, 5, 9, 10, 11, 23, 24, 25, 26]], ["Mar", [4, 5, 9, 10, 11, 12, 16, 17, 18, 19, 23, 24, 25, 26, 30, 31]], ["Apr", [1, 20, 21, 22, 27, 28, 29]], ["May", [4, 5, 6, 7, 11, 12, 13, 14, 18, 19, 20, 21, 26, 27, 28, 29]], ["Jun", [1, 2, 3, 4]]] },
+    { year: 2027, convenes: "January 6", lastDay: "June 9", url: "https://assembly.state.ny.us/write/upload/leg/session_cal/session_calendar_2027.pdf", months: [["Jan", [6, 11, 12, 19, 20, 25, 26]], ["Feb", [1, 2, 3, 8, 9, 10, 22, 23, 24]], ["Mar", [1, 2, 3, 4, 10, 11, 15, 16, 17, 18, 24, 25, 29, 30, 31]], ["Apr", [1, 5, 6, 7, 8, 12, 13, 14, 15]], ["May", [3, 4, 5, 6, 10, 11, 12, 13, 18, 19, 20, 24, 25, 26, 27]], ["Jun", [1, 2, 3, 4, 7, 8, 9]]] },
+  ];
   function sessionCalHTML() {
-    const total = SESSION_CAL.months.reduce((n, [, days]) => n + days.length, 0);
-    const byMonth = SESSION_CAL.months.map(([m, days]) => `${m} ${days.length}`).join(" · ");
-    return `<div class="callout nx-session"><strong>Session days in 2026: ${total}.</strong> The Legislature convened January 7 and the last scheduled session day in this calendar is June 4. Scheduled days by month: ${byMonth}. Source: <a href="${SESSION_CAL.url}" target="_blank" rel="noopener">${esc(SESSION_CAL.source)}</a>. This is the Assembly's calendar; the Senate's own 2026 schedule was not available to check, so the Senate may differ. Scheduled days are not the same as days a member was present.</div>`;
+    return SESSION_CALS.map((cal) => {
+      const total = cal.months.reduce((n, [, days]) => n + days.length, 0);
+      const byMonth = cal.months.map(([m, days]) => `${m} ${days.length}`).join(" · ");
+      return `<div class="callout nx-session"><strong>Session days in ${cal.year}: ${total}.</strong> The Legislature convened ${cal.convenes} and the last scheduled session day in this calendar is ${cal.lastDay}. Scheduled days by month: ${byMonth}. Source: <a href="${cal.url}" target="_blank" rel="noopener">Assembly ${cal.year} Legislative Session Calendar</a>. This is the Assembly's calendar; the Senate's own ${cal.year} schedule was not available to check, so the Senate may differ. Scheduled days are not the same as days a member was present.</div>`;
+    }).join("");
   }
 
   const NX_RULES = [
