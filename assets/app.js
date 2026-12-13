@@ -1784,6 +1784,25 @@
   }
 
   /* State budget appropriations vs. what the expenditure reports show for the same fiscal year. */
+  // Statewide context from the Assembly Ways and Means Committee's Mid-Year Update, November 2026 (posted November 5, 2026).
+  const QUICKSTART = {
+    title: "Mid-Year Update, November 2026",
+    url: "https://nyassembly.gov/write/upload/postings/2026/pdfs/20261104_0119697.pdf?v=1794236366",
+    items: [
+      ["General Fund receipts, first six months of 2026-27", "$68.0 billion, up $7.1 billion (11.6%) from the same period last year"],
+      ["General Fund closing cash, September 30, 2026", "$63.9 billion (All Funds: $87.3 billion)"],
+      ["School aid, 2026-27 school year", "$39.6 billion in General Support for Public Schools; Foundation Aid $27.4 billion"],
+      ["School aid, 2027-28 (Assembly estimate)", "About $41.3 billion, up $1.7 billion (4.3%); the official state database was not yet out"],
+      ["Local assistance grants, first six months", "Up $5.8 billion, led by Medicaid (+$2.3 billion) and Public Welfare (+$1.3 billion)"],
+    ],
+  };
+  function quickstartCard() {
+    return `<section class="card statewide"><div class="card-head"><h2>Statewide context</h2><span class="summary">for every district, not one district's share</span></div>
+      <ul class="plainlist">${QUICKSTART.items.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ul>
+      <p class="summary">Source: Assembly Ways and Means Committee staff, <a href="${QUICKSTART.url}" target="_blank" rel="noopener">${esc(QUICKSTART.title)}</a>. These are state totals and the Assembly's own estimates. School aid is distributed by a need-based formula, so no district's aid can be read from these figures.</p>
+    </section>`;
+  }
+
   function budgetCard() {
     const b = BUDGET && BUDGET.chambers[CH.id];
     if (!b) return "";
@@ -1986,6 +2005,7 @@
       <h2 class="section-title">Budgets, seats and the record over time</h2>
       ${budgetHistoryCard()}
       ${budgetCard()}
+      ${quickstartCard()}
       ${makeupCard()}
       ${CH.id === "senate" ? (() => { const pr = payroll(); return pr ? payrollYearsCard(pr).replace("<h2>Senate payroll by year</h2>", `<h2><a href="${buildHash("payroll", {})}">Senate payroll by year</a></h2>`) : ""; })() : ""}
       ${periodsCard()}`;
@@ -3409,6 +3429,7 @@
     return `<div class="about">
       <h1>About the data</h1>
       <p class="lede">Twice a year the New York State Assembly and Senate each publish an Expenditure Report: every paycheck, rent payment, vendor bill and travel reimbursement for six months. This site shows every line of those reports, with nothing added or removed. You're viewing the <strong>${esc(CH.name)}</strong>; switch chambers or periods at the top of the page.</p>
+      ${isA ? `<p class="summary">The most recent report covers October 1, 2025 to March 31, 2026 and was posted September 4, 2026. The next one, covering April to September 2026, is not yet posted. Reports are posted on the <a href="https://nyassembly.gov/Reports/?report=leg#reports-sec" target="_blank" rel="noopener">Assembly reports page</a>.</p>` : ""}
       <section class="card disclosures" id="rules" aria-labelledby="rules-h">
         <h2 id="rules-h">The chambers' rules behind the numbers</h2>
         <p>Each house adopts its own rules every two years, and the two share a set of joint rules. These are the ones that shape what this site shows; each also appears on the pages it affects. Read the full texts: <a href="${escUrl(RULEBOOK.assembly.url)}" target="_blank" rel="noopener">${esc(RULEBOOK.assembly.name)} ${I.ext}</a> · <a href="${escUrl(RULEBOOK.senate.url)}" target="_blank" rel="noopener">${esc(RULEBOOK.senate.name)} ${I.ext}</a>.</p>
