@@ -27,4 +27,4 @@ Expected: each script exits 0 — the same build steps as `pages.yml`. Fetch scr
 ## Pick up here
 Work issue #16 (Senate reports).
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-18_
