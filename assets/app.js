@@ -23,9 +23,9 @@
   let DISTRICTS = [];  // districts of the current chamber
   let DISTRICT_BY_UNIT = new Map();
   const BALLOTPEDIA = {}; // chamber id -> {office name: profile url}
-  const CAMPAIGN = {};
-  const MAKEUP = {};
-  const DONATIONS = {};
+  const CAMPAIGN = {}; // chamber id -> campaign finance by district (State Board of Elections, 2025-26)
+  const MAKEUP = {}; // chamber id -> party makeup now and after the Nov 3, 2026 count
+  const DONATIONS = {}; // chamber id -> donations in depth by district (2025-26)
   const DEMOG = {}; // chamber id -> Census ACS 2020-24 by district
   const ENROLL = {}; // chamber id -> State Board of Elections enrollment (registered voters) by district
   const PUBFIN = {}; // chamber id -> Public Campaign Finance Program participants by district (2026)
@@ -38,7 +38,7 @@
   const LEG = {}; // chamber id -> bills each legislator sponsored in the 2025-26 session (Open Legislation)
   const RESULTS = {}; // chamber id -> unofficial 2026 general election results (State Board)
   const ENDORSE = {}; // chamber id -> where to find each 2026 candidate's endorsements
-  let VENDOR_DONORS = null; // chamber id -> donations in depth by district (2025-26) // chamber id -> party makeup now and after the Nov 3, 2026 count // chamber id -> campaign finance by district (State Board of Elections, 2025-26)
+  let VENDOR_DONORS = null; // vendors that also donate, from data/vendor_donors.json
   let BUDGET = null; // Legislature appropriations from the FY 2027 Executive Budget
   let BUDGET_HIST = null; // appropriations by fiscal year, FY 2020-21 on
   const MEMBERS = {};     // chamber id -> {office name: {district, contact, roles, offices, assumedOffice, election}}
@@ -555,7 +555,7 @@
         if (!rows.length) return "";
         return `<section class="card stat"><div class="card-head"><h2>${esc(label)}</h2><span class="summary">box = middle half (25th-75th percentile) · line = median · dot = mean · whiskers = 10th-90th</span></div>
           ${box(rows, fmt)}
-          <div class="table-wrap"><table><caption class="sr-only">${esc(label)}: descriptive statistics by chamber</caption>
+          <div class="table-wrap"><table class="stack-sm"><caption class="sr-only">${esc(label)}: descriptive statistics by chamber</caption>
             <thead><tr><th scope="col">Chamber</th>${cols.map(([, l]) => `<th scope="col" class="num">${l}</th>`).join("")}</tr></thead>
             <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.c.name)}</th>${cols.map(([k, , f]) => `<td class="num">${(f || fmt)(r.d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
       }).join("")}
@@ -2318,7 +2318,7 @@
         <tbody>${list.length ? list.map((s, i) => `<tr>
           <td class="num">${i + 1}</td>
           <td class="namecell"><a href="${unitHref(s.id)}">${highlight(s.name, tokens)}</a>${pinMini(s.name)}</td>
-          <td class="nowrap">${dist(s) ? `${CH.abbr} ${dist(s).district}` : ""}</td>
+          <td class="nowrap">${dist(s) ? `${CH.abbr} ${dist(s).district}` : `<span class="summary">None</span>`}</td>
           <td>${kindChip(s.kind)} ${electionChip(s, true)}</td>
           <td class="num">${money0(s.byType.ps || 0)}</td>
           <td class="num">${money0(s.byType.mo || 0)}</td>

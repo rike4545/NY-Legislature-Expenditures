@@ -1239,3 +1239,16 @@ details.roles table td { white-space: normal; }
  .member-hero h1 { font-size:23px; }
  .member-links { gap:7px 11px; }
 }
+
+/* ---------- Dense tables: the members table fits a laptop; long tables keep names in view ---------- */
+table.units-table td, table.units-table th:not(.sortable) { padding-left: 8px; padding-right: 8px; }
+table.units-table td.namecell { min-width: 150px; }
+@media (max-width: 640px) {
+  table.units-table td, table.units-table th:not(.sortable) { padding-left: 6px; padding-right: 6px; }
+  table.units-table th { white-space: normal; }
+}
+/* Scorecard: the member column stays put while the measure columns scroll sideways. */
+table.scorecard th:first-child, table.scorecard td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--border); }
+table.scorecard thead th:first-child { z-index: 2; }
+table.scorecard tbody tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--surface) 97.5%, var(--text)); }
+table.scorecard tbody tr:hover td:first-child { background: var(--accent-soft); }
