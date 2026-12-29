@@ -1940,7 +1940,7 @@
 ,{"filer_id":"16900","filer_name":"Friends Of Adam R. Bermudez","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"16901","filer_name":"Ramos For State Senate","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"16902","filer_name":"Friends Of Guillermo A. Perez","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"16903","filer_name":"Rosado For Supreme Court 2018","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"16903","filer_name":"Rosado For Supreme Court 2018","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"16904","filer_name":"Doran 4 Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"16905","filer_name":"Committee To Elect Judge Elizabeth Burns Supreme Court Justice","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"16913","filer_name":"Friends Of Joe Sackman","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -3393,7 +3393,7 @@
 ,{"filer_id":"216947","filer_name":"John Scott for Queens","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"216948","filer_name":"Cunningham for NY","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"216950","filer_name":"IWEN for New York","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"216952","filer_name":"Volunteers for Versaci","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"216952","filer_name":"Volunteers for Versaci","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"216955","filer_name":"Salas for New York","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"216956","filer_name":"Jasmin Sanchez NY","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"216958","filer_name":"May Malik for New York","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4324,6 +4324,7 @@
 ,{"filer_id":"370","filer_name":"Friends Of Judge J. Emmett Murphy","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3700","filer_name":"Friends For Rulison","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3702","filer_name":"Committee To Elect Bill Scheuerman","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"371370","filer_name":"Neighbors and Friends of Shear 2024","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"371389","filer_name":"Schwartz For State Senate","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"371418","filer_name":"Brian Kavanagh for Senate","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"371436","filer_name":"Krueger for New York","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4341,6 +4342,7 @@
 ,{"filer_id":"371758","filer_name":"Hirsch for Assembly","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"371761","filer_name":"Budow For Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"371763","filer_name":"Friends of Chloe Pierce","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"371811","filer_name":"Jimmy Li for Brooklyn","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3719","filer_name":"Comm To Elect Dr. Frimerman","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"371918","filer_name":"Koons for NYS Assembly 2024","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"371920","filer_name":"Friends of Deborah Glick","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4352,6 +4354,7 @@
 ,{"filer_id":"3720","filer_name":"Comm For Peter Tom","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"372011","filer_name":"Zohran for NY","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"372070","filer_name":"GUS FOR NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"372080","filer_name":"Committee to Elect Lisa OKeefe","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"372123","filer_name":"Committee to Elect Alison J. Napolitano","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3722","filer_name":"Ny Salutes Senator Tarky Lombardi Jr.","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3723","filer_name":"Comm. To Re-Elect Terence Zaleski","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4381,6 +4384,7 @@
 ,{"filer_id":"382158","filer_name":"Friends of Karen Ostberg for Justice","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"382160","filer_name":"Friends of Tariq Ali","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"382184","filer_name":"Marcela for Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"382255","filer_name":"People For Larinda","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"382260","filer_name":"Friends of John McGowan","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"382324","filer_name":"Friends of Diana Gonzalez","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3824","filer_name":"Committee To Elect Randy Reid","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4396,6 +4400,7 @@
 ,{"filer_id":"383","filer_name":"Sandra Lee Wirth For Assembly","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3830","filer_name":"Tonia Ettinger For Supreme Court","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3833","filer_name":"Judge Peter G. Crummey For Nys Supreme Court","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"383415","filer_name":"Juan For Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3835","filer_name":"Uptown For Kyle Ishmael","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"3836","filer_name":"Zugibe4justice","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"383641","filer_name":"Fernandez for NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4463,12 +4468,14 @@
 ,{"filer_id":"4033","filer_name":"Committee To Elect Janice A. Taylor","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"4034","filer_name":"Friends Of Henry Spallone","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"403936","filer_name":"Bichotte For New York","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"403954","filer_name":"Nick Paro for State Senate","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"403960","filer_name":"Re-Elect Chimes for Supreme Court","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"404036","filer_name":"Friends of James Meyers","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"404039","filer_name":"Sepulveda for Senate","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"4041","filer_name":"Committee For The Election Of Eugene L. Weisbein","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"404119","filer_name":"Friends of Johanna Carmona","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"404121","filer_name":"Elect Prerna Deer","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"404128","filer_name":"Friends of James Meyers","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"404166","filer_name":"New Yorkers for Pineyro","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"4042","filer_name":"Jim Tallon/1990 Comm","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"4062","filer_name":"Friends Of Assemblyman Tedisco","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4492,11 +4499,14 @@
 ,{"filer_id":"414275","filer_name":"Nugent-Panepinto for Supreme Court","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414279","filer_name":"Hawley for NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414288","filer_name":"Dweck 2024","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414290","filer_name":"Micah Lasher for Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414295","filer_name":"Anna Kelles For NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414299","filer_name":"Vito LaBella for New York","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"4143","filer_name":"Committee To Elect Forrest Strauss","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414306","filer_name":"Anathea2024","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414307","filer_name":"Committee to Re-Elect Judge Henry Nowak","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414327","filer_name":"Anthony Jones Miller for NY","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414330","filer_name":"Friends for Justin Brown","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414350","filer_name":"Landon Dais for NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414352","filer_name":"Friends of Harry Bittker","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414365","filer_name":"Sarah Anker for NYS Senate","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4519,11 +4529,13 @@
 ,{"filer_id":"414522","filer_name":"ROB 2024","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414532","filer_name":"Friends of JVB","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414536","filer_name":"Jindal for NYS","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414545","filer_name":"Friends of Ted Danz","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414547","filer_name":"Ryan for Senate","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414551","filer_name":"Friends of Aamir","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414554","filer_name":"Alvin Gamble for Senate","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414557","filer_name":"Friends of Teresa Bryant","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414572","filer_name":"Steven Basileo for Assembly","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414573","filer_name":"Friends of Joe Seeman","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414582","filer_name":"Friends of Anthony Beckford","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414594","filer_name":"Friends of Deb Kilbourn","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414596","filer_name":"Friends of Jeremy Messina","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4533,16 +4545,18 @@
 ,{"filer_id":"414614","filer_name":"Friends of Orlando J. Rivera","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414631","filer_name":"Sam Picardi for New York","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414633","filer_name":"Friends of Brian Manktelow","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414635","filer_name":"Paula for Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414643","filer_name":"Ronald Diz For NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414645","filer_name":"Friends of Ramses Frias","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414652","filer_name":"Jeffrey Elder for Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414657","filer_name":"Committee of DL Felix Ceballos","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414661","filer_name":"America Deserves Moore","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414676","filer_name":"Suzanne Adams for Supreme Court 2024","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414688","filer_name":"Tony Herbert For Assembly 41","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414704","filer_name":"Committee to Elect Racquel A. Williams","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414707","filer_name":"Kalman Yeger NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414723","filer_name":"Tori For Brooklyn","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"414725","filer_name":"Diallo for State Committee","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414725","filer_name":"Diallo for State Committee","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414741","filer_name":"Friends of Michael Rosendary","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414742","filer_name":"Committee to Elect Jack Flynn","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414745","filer_name":"Friends of Judge Romeo","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -4570,7 +4584,7 @@
 ,{"filer_id":"414959","filer_name":"Friends of Dan Mitola","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414961","filer_name":"Zack Couzens for NY","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414964","filer_name":"Friends of Garrett Petersen","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"414965","filer_name":"Friends of Michael Henry","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"414965","filer_name":"Friends of Michael Henry","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414976","filer_name":"Judy Kim for Supreme Court 2024","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414991","filer_name":"Friends of Toor","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"414994","filer_name":"Misbaah For New York","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -5160,7 +5174,7 @@
 ,{"filer_id":"580440","filer_name":"Jesse Greenwald for NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"580489","filer_name":"Jakub Vacin Committee to Elect","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"580546","filer_name":"Leslie for NY","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"580563","filer_name":"Re-Elect Justice Maria Rosa","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"580563","filer_name":"Re-Elect Justice Maria Rosa","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"580577","filer_name":"Friends of Anthony Micaroni","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"580581","filer_name":"Joseph Foley for New York","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"580602","filer_name":"Neider For Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -5200,13 +5214,13 @@
 ,{"filer_id":"5863","filer_name":"Committee To Elect Margaret Walsh To Supreme Court","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"5871","filer_name":"Friends Of Madelyn Thorne","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590835","filer_name":"Fannie Ip for New York","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"590851","filer_name":"Manfredi for Supreme Court","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"590851","filer_name":"Manfredi for Supreme Court","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590858","filer_name":"Friends of Christina Van Valkenburgh","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590860","filer_name":"Graham For Assembly","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590864","filer_name":"Wang 2026","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590873","filer_name":"Friends of Xavier A. Santiago","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590889","filer_name":"Roque for New Yorkers","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"590894","filer_name":"Accountability For NYS","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"590894","filer_name":"Accountability For NYS","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590914","filer_name":"Stanley Scutt For District Leader","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590929","filer_name":"Freedom to New Horizon 2026","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590938","filer_name":"Committee to Elect Judge Kate Hogan","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -5215,8 +5229,8 @@
 ,{"filer_id":"590966","filer_name":"Walis for Assembly 9","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590967","filer_name":"Christina Cover for State Committee","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"590992","filer_name":"Amber Jeunegens For Governor","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"590993","filer_name":"Christopher Chin for Supreme Court","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"590994","filer_name":"Kate Waterman-Marshall for Supreme Court","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"590993","filer_name":"Christopher Chin for Supreme Court","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"590994","filer_name":"Kate Waterman-Marshall for Supreme Court","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"5910","filer_name":"Friends Of Alicia Hyndman","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"591022","filer_name":"Sandy for Brooklyn","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"591025","filer_name":"LaToya Benjamin for Assembly","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -5226,7 +5240,7 @@
 ,{"filer_id":"5911","filer_name":"Friends Of Sara Niccoli","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"591124","filer_name":"Ronen For Governor","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"591172","filer_name":"Davon and Friends INC","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"591177","filer_name":"Heshy Tischler for NYS","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"591177","filer_name":"Heshy Tischler for NYS","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"591185","filer_name":"Linda for NY","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"591188","filer_name":"Yahemia Harris Village","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"5912","filer_name":"Alice Cancel Progressive For Assembly","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -6063,7 +6077,7 @@
 ,{"filer_id":"8671","filer_name":"Friends Of Anndrea Starzak","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"8672","filer_name":"Committee To Elect Berneda Jackson","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"869","filer_name":"Friends Of Judge Amy Fricano","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
-,{"filer_id":"870","filer_name":"Citizens For Dan Burling","filer_status":"ACTIVE","committee_type_desc":"Authorized Single Candidate Committee"}
+,{"filer_id":"870","filer_name":"Citizens For Dan Burling","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"8700","filer_name":"Glickman For Senate","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"8702","filer_name":"Friends Of Ali","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
 ,{"filer_id":"8703","filer_name":"Zumbluskas 2016","filer_status":"TERMINATED","committee_type_desc":"Authorized Single Candidate Committee"}
@@ -6519,7 +6533,6 @@
 ,{"filer_id":"361141","filer_name":"Friends of Robert Smullen","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"361220","filer_name":"Lea Webb For State Senate","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371310","filer_name":"Friends of Patricia Canzoneri-Fitzpatrick","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"371370","filer_name":"Neighbors and Friends of Shear 2024","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371471","filer_name":"Friends of Tom Sullivan 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371483","filer_name":"Maria Ordonez for New York","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371492","filer_name":"Committee to Elect Patrick Sheehan","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6535,8 +6548,7 @@
 ,{"filer_id":"371776","filer_name":"Hiram 24","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371800","filer_name":"Manny for NY","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371803","filer_name":"Gina Arena for Senate","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"371808","filer_name":"Claire for Queens","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"371811","filer_name":"Jimmy Li for Brooklyn","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
+,{"filer_id":"371808","filer_name":"Claire for Queens","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371915","filer_name":"Beephan 4 NY","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371916","filer_name":"Claire Cousin for Assembly","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"371927","filer_name":"Senator Alexis Weik","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6553,7 +6565,6 @@
 ,{"filer_id":"372072","filer_name":"Gomez and Friends","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"372073","filer_name":"Friends of Demond Meeks","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"372079","filer_name":"a Guy From The Bronx","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"372080","filer_name":"Committee to Elect Lisa OKeefe","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"372082","filer_name":"Gonzalez for New York","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382182","filer_name":"Ma for New York","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382183","filer_name":"John Liu New York 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6563,7 +6574,6 @@
 ,{"filer_id":"382221","filer_name":"Saban for Brooklyn","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382222","filer_name":"Drumm for Senate","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382229","filer_name":"OReilly for Senate","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"382255","filer_name":"People For Larinda","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382266","filer_name":"Eric Ari Brown For Assembly","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382267","filer_name":"George Alvarez for NY","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382292","filer_name":"Monica for NY","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6583,7 +6593,6 @@
 ,{"filer_id":"382675","filer_name":"Tedisco for Senate","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382938","filer_name":"Ron Kim 2024","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"382942","filer_name":"Vittoria 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"383415","filer_name":"Juan For Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"383588","filer_name":"Lafazan for Senate","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"383729","filer_name":"Ian for CNY","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"393761","filer_name":"Yi Andy Chen for New York","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6594,7 +6603,6 @@
 ,{"filer_id":"403928","filer_name":"Chris Ryan for CNY","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"403932","filer_name":"Harmongoff 4 NY 2024","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"403935","filer_name":"Eon Huntley For Assembly","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"403954","filer_name":"Nick Paro for State Senate","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"403958","filer_name":"Friends of Edward Braunstein 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"403962","filer_name":"Friends of Melissa Rosenberg","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"403979","filer_name":"Yvette 4 NY","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6606,7 +6614,6 @@
 ,{"filer_id":"404075","filer_name":"Siela for Senate","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"404101","filer_name":"Mike Becallo For Assembly","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"404127","filer_name":"Steven Wang","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"404128","filer_name":"Friends of James Meyers","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"404130","filer_name":"Friends of Segura","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"404132","filer_name":"Lewis Kaminski for New York 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"404136","filer_name":"Friends of Jake Blumencranz","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6623,18 +6630,15 @@
 ,{"filer_id":"414266","filer_name":"Berger for Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414278","filer_name":"Friends of Gabi Madden","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414282","filer_name":"Friends of AKB","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"414290","filer_name":"Micah Lasher for Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414294","filer_name":"Friends of Bill Colton 24","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414297","filer_name":"ABK For Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414298","filer_name":"Friends of Chloe Pierce","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"414299","filer_name":"Vito LaBella for New York","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414302","filer_name":"Tricia Lindsay for State Senate","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414303","filer_name":"Reilly for New York","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414320","filer_name":"HELEN4NYS","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414322","filer_name":"WRIGHT FOR NY","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414323","filer_name":"Pam Helming For Senate","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414328","filer_name":"Rolison for NY","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"414330","filer_name":"Friends for Justin Brown","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414335","filer_name":"Friends of Chris Tague","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414336","filer_name":"Beard for Assembly 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414338","filer_name":"Ken Li For NY","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6701,7 +6705,6 @@
 ,{"filer_id":"414540","filer_name":"Steve Chan for NY Senate","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414542","filer_name":"Friends of Noah Burroughs","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414543","filer_name":"Lester for NY 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"414545","filer_name":"Friends of Ted Danz","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414546","filer_name":"Kiely for Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414548","filer_name":"Friends of Judy Griffin 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414549","filer_name":"Tim Kelly for the People","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6715,7 +6718,6 @@
 ,{"filer_id":"414567","filer_name":"United with Bella","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414569","filer_name":"Reelect Michael for New York","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414570","filer_name":"Vicki Davis for Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"414573","filer_name":"Friends of Joe Seeman","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414577","filer_name":"Friends of LaToya Renee Benjamin","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414578","filer_name":"Friends of Steve Stern 2024","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414580","filer_name":"Friends of Ellen Lederer-DeFrancesco","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6737,7 +6739,6 @@
 ,{"filer_id":"414619","filer_name":"Sergio for Assembly 109","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414621","filer_name":"Seson Adams For NY","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414632","filer_name":"Melissa For Assembly","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"414635","filer_name":"Paula for Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414636","filer_name":"Friends of Tina Posterli","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414638","filer_name":"Norber For Assembly","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414640","filer_name":"Katie Manger for New York","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -6746,7 +6747,6 @@
 ,{"filer_id":"414647","filer_name":"Friends of Zak Constantine 2024","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414649","filer_name":"Friends for David Furlin","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414651","filer_name":"Patrick Burke for Assembly","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
-,{"filer_id":"414661","filer_name":"America Deserves Moore","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414663","filer_name":"Friends Of Michael Capalbo","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414666","filer_name":"Brandon Castro for State Assembly","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"414669","filer_name":"Friends of Michelle Roman","filer_status":"TERMINATED","committee_type_desc":"Public Campaign Finance Committee"}
@@ -7084,6 +7084,8 @@
 ,{"filer_id":"602705","filer_name":"Chloe for NY","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"602714","filer_name":"Ron Kim New York","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"602716","filer_name":"Gustavo Rivera for State Senate","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
+,{"filer_id":"602737","filer_name":"Webb for State Senate 52","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
+,{"filer_id":"602747","filer_name":"Friends of Diana Ayala","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"8056","filer_name":"Stec for Senate","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"8345","filer_name":"Friends Of Robert Carroll","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
 ,{"filer_id":"9728","filer_name":"Friends Of Jen Lunsford","filer_status":"ACTIVE","committee_type_desc":"Public Campaign Finance Committee"}
